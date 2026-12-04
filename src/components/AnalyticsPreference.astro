@@ -3,16 +3,51 @@
   <span>Allow optional analytics</span>
 </label>
 
+<section class="consent" data-consent aria-label="Analytics choice" hidden>
+  <p>Can we use cookies to count visits? Google Analytics would tell us which pages people use. We never send it form entries. <a href="/privacy/">Privacy</a></p>
+  <div class="consent-actions">
+    <button class="btn btn-quiet btn-sm" type="button" data-consent-choice="declined">No thanks</button>
+    <button class="btn btn-primary btn-sm" type="button" data-consent-choice="allowed">Allow</button>
+  </div>
+</section>
+
 <style>
-  [hidden] { display: none; }
+  [hidden] { display: none !important; }
+
+  .consent {
+    position: fixed;
+    z-index: 40;
+    inset: auto 16px 16px auto;
+    width: min(420px, calc(100vw - 32px));
+    display: grid;
+    gap: 14px;
+    padding: 18px 20px;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+    font-size: 15px;
+    line-height: 1.45;
+    text-align: left;
+  }
+
+  .consent p { margin: 0; }
+
+  .consent-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
 </style>
 
 <script>
   const preference = document.querySelector<HTMLLabelElement>("[data-analytics]");
   const checkbox = preference?.querySelector("input");
+  const banner = document.querySelector<HTMLElement>("[data-consent]");
   const measurementId = preference?.dataset.analytics;
 
-  if (preference && checkbox && measurementId) {
+  if (preference && checkbox && banner && measurementId) {
     const storageKey = "echelon-analytics";
     const disableKey = `ga-disable-${measurementId}`;
     const analyticsWindow = window as Window & {
@@ -47,26 +82,34 @@
       document.head.append(tag);
     }
 
-    try {
-      checkbox.checked = localStorage.getItem(storageKey) === "allowed";
-      preference.hidden = false;
-      if (checkbox.checked) startAnalytics(measurementId);
+    // Stored values: "allowed" or "declined". No value means the visitor hasn't chosen yet.
+    function choose(choice: "allowed" | "declined") {
+      try {
+        localStorage.setItem(storageKey, choice);
+      } catch {
+        // Without storage the choice lasts for this page only.
+      }
+      checkbox!.checked = choice === "allowed";
+      banner!.hidden = true;
+      if (choice === "allowed") startAnalytics(measurementId!);
+      else analyticsWindow[disableKey] = true;
+    }
 
-      checkbox.addEventListener("change", () => {
-        if (!checkbox.checked) analyticsWindow[disableKey] = true;
-        try {
-          if (checkbox.checked) {
-            localStorage.setItem(storageKey, "allowed");
-            startAnalytics(measurementId);
-          } else {
-            localStorage.removeItem(storageKey);
-          }
-        } catch {
-          checkbox.checked = false;
-        }
-      });
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem(storageKey);
     } catch {
       // The site works without analytics when browser storage is unavailable.
     }
+
+    checkbox.checked = stored === "allowed";
+    preference.hidden = false;
+    if (stored === "allowed") startAnalytics(measurementId);
+    else if (stored !== "declined") banner.hidden = false;
+
+    checkbox.addEventListener("change", () => choose(checkbox.checked ? "allowed" : "declined"));
+    banner.querySelectorAll<HTMLButtonElement>("[data-consent-choice]").forEach((button) => {
+      button.addEventListener("click", () => choose(button.dataset.consentChoice as "allowed" | "declined"));
+    });
   }
 </script>

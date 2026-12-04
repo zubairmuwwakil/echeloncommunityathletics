@@ -95,4 +95,4 @@ Spam protection is a honeypot field plus a minimum fill time. Add Cloudflare Tur
 
 1. Create a dedicated Echelon Community Athletics Google Analytics 4 property and a web data stream for `https://echeloncommunity.ca`. Turn off enhanced measurement and leave Google signals disabled.
 2. Set `PUBLIC_GA4_MEASUREMENT_ID` in the GitHub `production` environment variables to the new stream's `G-` ID. Run the deployment workflow. Builds without an ID leave analytics off.
-3. Open the website, enable optional analytics in the footer, and check for the page view in the Echelon property's Realtime report. Clear the checkbox and open another page to confirm the Google tag stays unloaded.
+3. Open the website in a private window. A consent prompt appears on the first visit; nothing from Google loads until you choose **Allow**. After allowing, check for the page view in the Echelon property's Realtime report. Choosing **No thanks**, or clearing the footer checkbox later, keeps the Google tag unloaded on later pages. The footer checkbox stays available to change the choice.

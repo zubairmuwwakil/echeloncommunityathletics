@@ -6,7 +6,7 @@ import { site } from "../data/site";
   <section class="page-head">
     <div class="wrap">
       <h1 class="display">Privacy</h1>
-      <p class="lede">Last updated November 2026</p>
+      <p class="lede">Last updated December 2026</p>
     </div>
   </section>
 
@@ -19,7 +19,7 @@ import { site } from "../data/site";
     {process.env.PUBLIC_GA4_MEASUREMENT_ID ? (
       <>
         <h2>Optional website analytics</h2>
-        <p>If you allow analytics in the footer, Google Analytics uses cookies and collects information about your visit, such as the pages you view and your device type. We use this data to understand how visitors use the site. We keep form entries out of Analytics. To stop future collection, clear the analytics checkbox in the footer. You can remove existing cookies in your browser settings.</p>
+        <p>On your first visit, the site asks whether you allow analytics. Nothing loads until you choose Allow. If you do, Google Analytics uses cookies and collects information about your visit, such as the pages you view and your device type. We use this data to understand how visitors use the site. We keep form entries out of Analytics. You can change your choice at any time with the analytics checkbox in the footer. Clearing it stops future collection. You can remove existing cookies in your browser settings.</p>
       </>
     ) : <p>The site uses no analytics or tracking cookies.</p>}
 
