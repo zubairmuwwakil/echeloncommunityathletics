@@ -2,10 +2,14 @@
 import Layout from "../layouts/Layout.astro";
 import Glyph from "../components/Glyph.astro";
 import { site, lines, programs } from "../data/site";
+import { pickleballLocalDate, pickleballSeries } from "../data/pickleball-series";
 
 const featured = programs.find((p) => p.id === "pickleball-learn")!;
-const upcoming = programs.filter((p) => p.status === "interest");
 const where = featured.where;
+const today = pickleballLocalDate();
+const openSeries = pickleballSeries.filter((s) => s.endsOn >= today && s.action.startsWith("Register"));
+const openTowns = [...new Set(openSeries.map((s) => s.name.split(" ").slice(0, -1).join(" ").replace(/ (Learn-to-Play|Beginner|Advanced)$/, "")))];
+const homeSeries = openSeries.slice(0, 6);
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -30,10 +34,10 @@ const jsonLd = {
       <h1 class="display">Come play with us.</h1>
       <p class="lede">
         Echelon is a Canadian not-for-profit on a mission to make sport and recreation open to everyone, whatever
-        their age, ability or budget. We started with pickleball in Durham Region. We're just getting started.
+        their age, ability or budget. Right now we run coached pickleball programs in school gyms across Durham Region.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="/programs/">Find a program</a>
+        <a class="btn btn-primary" href={site.registerUrl}>Register for pickleball</a>
         <a class="more" href="/support/">Help more people play</a>
       </div>
 
@@ -46,7 +50,7 @@ const jsonLd = {
             <Glyph line={line.id} />
             <h2>{line.name}</h2>
             <p>{line.short}</p>
-            <span class:list={["status", { open: line.open }]}>{line.open ? "Current focus" : "Being explored"}</span>
+            <span class:list={["status", { open: line.open }]}>{line.open ? "Running now" : "Coming later"}</span>
           </a>
         ))}
       </nav>
@@ -102,33 +106,36 @@ const jsonLd = {
           </div>
         </dl>
       </article>
+
+      {openSeries.length > 0 && (
+        <div class="mt-lg">
+          <div class="section-head">
+            <h2 class="h3">Winter 2027 registration is open</h2>
+            <p>{openSeries.length} programs in {openTowns.length} towns. Each meets once a week through February.</p>
+          </div>
+          <div class="series-grid">
+            {homeSeries.map((s) => (
+              <article class="panel">
+                <h3 class="h3">{s.name}</h3>
+                <p>{s.venue}</p>
+                <p>{s.schedule}</p>
+                <p>{s.fee}</p>
+                <p class="mt"><a class="more" href={s.url}>{s.action}</a></p>
+              </article>
+            ))}
+          </div>
+          <p class="mt"><a class="btn btn-primary" href={site.registerUrl}>See all {openSeries.length} programs</a></p>
+        </div>
+      )}
     </div>
   </section>
 
-  <section class="section reveal">
-    <div class="wrap split">
-      <div class="section-head">
-        <p class="kicker">Coming next</p>
-        <h2 class="h2">Help decide what we launch.</h2>
-        <p class="lede">
-          These programs are in the works. Tell us which one you'd join, and where. The ones with the most interest
-          open first.
-        </p>
-      </div>
-      <div class="rows" data-verify={upcoming[0].verify}>
-        {upcoming.map((p) => (
-          <div class={`row tone-${p.line}`}>
-            <span class="glyph-chip"><Glyph line={p.line} /></span>
-            <div>
-              <h3>{p.title}</h3>
-              <p>{p.facts[0]?.value}</p>
-            </div>
-            <button class="btn btn-quiet btn-sm" type="button" data-interest={p.id}>
-              I'm interested<span class="visually-hidden"> in {p.title}</span>
-            </button>
-          </div>
-        ))}
-      </div>
+  <section class="section-tight reveal">
+    <div class="wrap">
+      <p class="lede">
+        Coming later: youth camps, Active 55+ daytime play, adult leagues and community events.
+        <button class="more" type="button" data-interest>Tell us what you'd join</button>
+      </p>
     </div>
   </section>
 
@@ -141,11 +148,11 @@ const jsonLd = {
       <ol class="how how-list">
         <li>
           <h3>Find your program</h3>
-          <p>Explore activities by age and sport, then ask about availability in your town.</p>
+          <p>Pick a pickleball program by town, night and level. Beginners are welcome.</p>
         </li>
         <li>
-          <h3>Confirm your session</h3>
-          <p>Contact Echelon for confirmed dates, fees and the correct registration link when a session is available.</p>
+          <h3>Register online</h3>
+          <p>Each program links to its registration page with dates, fees and spots left. Questions? Email us.</p>
         </li>
         <li>
           <h3>Show up and play</h3>

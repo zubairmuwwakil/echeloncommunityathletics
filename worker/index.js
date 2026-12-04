@@ -3,11 +3,16 @@ import { sendInquiry } from "./mailer.js";
 
 /**
  * Serves the static site from ./dist and handles the one dynamic route.
- * Static files never reach this code: wrangler.jsonc runs the Worker first only for /api/*.
+ * Requests on www.echeloncommunity.ca redirect to the apex domain; wrangler.jsonc
+ * runs the Worker first for every request so that redirect can happen.
  */
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.hostname.startsWith("www.")) {
+      url.hostname = url.hostname.slice(4);
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.pathname === "/api/inquiry") {
       const send = env.GOOGLE_SCRIPT_URL && env.INQUIRY_SIGNING_KEY
         ? (email) => sendInquiry(email, env.GOOGLE_SCRIPT_URL, env.INQUIRY_SIGNING_KEY)

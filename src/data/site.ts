@@ -97,8 +97,8 @@ export const programs: Program[] = [
     where: PICKLEBALL_TOWNS,
     facts: [
       { label: "Format", value: "1 hr coaching + 1 hr games" },
-      { label: "Length", value: "See current program details" },
-      { label: "Price", value: "Ask about current pricing" },
+      { label: "Season", value: "7–8 weekly sessions, Jan–Feb 2027" },
+      { label: "Price", value: "$161–$215 per season" },
       { label: "Venue", value: "School gymnasiums" },
     ],
     href: "/programs/pickleball/",
