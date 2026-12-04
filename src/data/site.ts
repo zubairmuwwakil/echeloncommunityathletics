@@ -49,10 +49,13 @@ export const lines: Line[] = [
 
 export const towns = [
   "Ajax",
+  "Blackstock",
   "Bowmanville",
   "Courtice",
+  "Newcastle",
   "Oshawa",
   "Pickering",
+  "Port Hope",
   "Port Perry",
   "Uxbridge",
   "Whitby",
@@ -79,7 +82,7 @@ export interface Program {
   verify?: string;
 }
 
-const PICKLEBALL_TOWNS = ["Whitby", "Ajax", "Oshawa", "Courtice", "Bowmanville", "Port Perry"];
+const PICKLEBALL_TOWNS = ["Whitby", "Ajax", "Pickering", "Oshawa", "Courtice", "Bowmanville", "Newcastle", "Blackstock", "Port Hope", "Port Perry", "Uxbridge"];
 
 export const programs: Program[] = [
   {
