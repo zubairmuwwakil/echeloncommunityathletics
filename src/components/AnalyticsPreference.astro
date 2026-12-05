@@ -1,13 +1,13 @@
 <label class="check" data-analytics={process.env.PUBLIC_GA4_MEASUREMENT_ID} hidden>
   <input type="checkbox" />
-  <span>Allow optional analytics</span>
+  <span>Allow analytics</span>
 </label>
 
-<section class="consent" data-consent aria-label="Analytics choice" hidden>
-  <p>Can we use cookies to count visits? Google Analytics would tell us which pages people use. We never send it form entries. <a href="/privacy/">Privacy</a></p>
+<section class="consent" data-consent aria-label="Analytics notice" hidden>
+  <p>We use Google Analytics cookies to count visits and see which pages people use. We never send it form entries. <a href="/privacy/">Privacy</a></p>
   <div class="consent-actions">
-    <button class="btn btn-quiet btn-sm" type="button" data-consent-choice="declined">No thanks</button>
-    <button class="btn btn-primary btn-sm" type="button" data-consent-choice="allowed">Allow</button>
+    <button class="btn btn-quiet btn-sm" type="button" data-consent-choice="declined">Turn off</button>
+    <button class="btn btn-primary btn-sm" type="button" data-consent-choice="allowed">OK</button>
   </div>
 </section>
 
@@ -48,11 +48,17 @@
   const measurementId = preference?.dataset.analytics;
 
   if (preference && checkbox && banner && measurementId) {
+    // Analytics is on by default (opt-out). Stored values: "allowed" once the visitor
+    // dismisses the notice, "declined" once they turn analytics off.
     const storageKey = "echelon-analytics";
     const disableKey = `ga-disable-${measurementId}`;
     const analyticsWindow = window as Window & {
       dataLayer?: IArguments[];
     } & Partial<Record<`ga-disable-${string}`, boolean>>;
+    const dataLayer = analyticsWindow.dataLayer ??= [];
+    function gtag(..._parameters: unknown[]) {
+      dataLayer.push(arguments);
+    }
     let started = false;
 
     function startAnalytics(id: string) {
@@ -60,20 +66,13 @@
       if (started) return;
       started = true;
 
-      const dataLayer = analyticsWindow.dataLayer ??= [];
-      function gtag(..._parameters: unknown[]) {
-        dataLayer.push(arguments);
-      }
-      const referrer = document.referrer ? new URL(document.referrer).origin : "";
-
       gtag("js", new Date());
+      // Full page URLs keep campaign tags (utm_*) and program filters in reports.
       gtag("config", id, {
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
         cookie_domain: window.location.hostname,
         cookie_prefix: "eca",
-        page_location: window.location.origin + window.location.pathname,
-        page_referrer: referrer,
       });
 
       const tag = document.createElement("script");
@@ -82,7 +81,10 @@
       document.head.append(tag);
     }
 
-    // Stored values: "allowed" or "declined". No value means the visitor hasn't chosen yet.
+    function track(name: string, params: Record<string, string>) {
+      if (started && !analyticsWindow[disableKey]) gtag("event", name, params);
+    }
+
     function choose(choice: "allowed" | "declined") {
       try {
         localStorage.setItem(storageKey, choice);
@@ -99,17 +101,33 @@
     try {
       stored = localStorage.getItem(storageKey);
     } catch {
-      // The site works without analytics when browser storage is unavailable.
+      // Storage is unavailable: analytics still runs and the notice shows on each page.
     }
 
-    checkbox.checked = stored === "allowed";
     preference.hidden = false;
-    if (stored === "allowed") startAnalytics(measurementId);
-    else if (stored !== "declined") banner.hidden = false;
+    checkbox.checked = stored !== "declined";
+    if (stored !== "declined") startAnalytics(measurementId);
+    if (stored === null) banner.hidden = false;
 
     checkbox.addEventListener("change", () => choose(checkbox.checked ? "allowed" : "declined"));
     banner.querySelectorAll<HTMLButtonElement>("[data-consent-choice]").forEach((button) => {
       button.addEventListener("click", () => choose(button.dataset.consentChoice as "allowed" | "declined"));
+    });
+
+    // A delivered inquiry or waitlist form, sent by site.ts. Only the form type is recorded.
+    document.addEventListener("echelon:lead", (event) => {
+      const kind = (event as CustomEvent<{ kind?: string }>).detail?.kind ?? "unknown";
+      track("generate_lead", { form_kind: kind });
+    });
+
+    // Clicks through to PB Social registration.
+    document.addEventListener("click", (event) => {
+      const link = (event.target as HTMLElement).closest<HTMLAnchorElement>("a[href]");
+      if (!link || !/(^|\.)pbsocial\.ca$/.test(link.hostname)) return;
+      track("begin_registration", {
+        link_url: link.origin + link.pathname,
+        link_text: (link.textContent ?? "").trim().slice(0, 100),
+      });
     });
   }
 </script>

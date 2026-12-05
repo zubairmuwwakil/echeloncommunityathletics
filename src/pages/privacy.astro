@@ -15,11 +15,12 @@ import { site } from "../data/site";
     <p>This website is run by {site.legalName}, a federally incorporated Canadian not-for-profit corporation (no. {site.corporationNumber}). Questions about this notice: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
 
     <h2>What this website collects</h2>
-    <p>The site has no accounts or advertising. Fonts are served from our own domain. Our hosting provider, Cloudflare, processes standard technical data such as IP address and browser type to deliver pages and block abuse. We don't use that data to identify visitors.</p>
+    <p>The site has no accounts or advertising. Fonts are served from our own domain. Our hosting provider, Cloudflare, processes standard technical data such as IP address and browser type to deliver pages and block abuse. Cloudflare Web Analytics also counts page views without cookies. We don't use that data to identify visitors.</p>
     {process.env.PUBLIC_GA4_MEASUREMENT_ID ? (
       <>
-        <h2>Optional website analytics</h2>
-        <p>On your first visit, the site asks whether you allow analytics. Nothing loads until you choose Allow. If you do, Google Analytics uses cookies and collects information about your visit, such as the pages you view and your device type. We use this data to understand how visitors use the site. We keep form entries out of Analytics. You can change your choice at any time with the analytics checkbox in the footer. Clearing it stops future collection. You can remove existing cookies in your browser settings.</p>
+        <h2>Website analytics</h2>
+        <p>We use Google Analytics to understand how visitors use the site. It uses cookies and collects information about your visit, such as the pages you view, the link or campaign that brought you here, your approximate location and your device type. We also record when a form is sent and when you follow a link to register, but never what you type into a form.</p>
+        <p>To turn analytics off, choose Turn off in the notice shown on your first visit, or clear the analytics checkbox in the footer at any time. This stops future collection. You can remove existing cookies in your browser settings.</p>
       </>
     ) : <p>The site uses no analytics or tracking cookies.</p>}
 

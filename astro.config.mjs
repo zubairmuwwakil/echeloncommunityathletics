@@ -21,14 +21,15 @@ export default defineConfig({
   security: {
     csp: {
       algorithm: "SHA-256",
-      ...(analytics && {
-        scriptDirective: { resources: ["'self'", "https://www.googletagmanager.com"] },
-      }),
+      // Cloudflare Web Analytics is cookieless and counts every visit; Cloudflare injects its beacon.
+      scriptDirective: {
+        resources: ["'self'", "https://static.cloudflareinsights.com", ...(analytics ? ["https://www.googletagmanager.com"] : [])],
+      },
       directives: [
         "default-src 'self'",
         `img-src 'self' data:${analytics ? " https://*.google-analytics.com" : ""}`,
         "font-src 'self'",
-        `connect-src 'self'${analytics ? " https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com" : ""}`,
+        `connect-src 'self' https://cloudflareinsights.com${analytics ? " https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com" : ""}`,
         "form-action 'self'",
         "base-uri 'self'",
         "object-src 'none'",

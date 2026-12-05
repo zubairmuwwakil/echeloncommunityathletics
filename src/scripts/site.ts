@@ -135,6 +135,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>("form[data-inquiry
       if (!res.ok) throw new Error(String(res.status));
       if (status) status.textContent = "";
       form.classList.add("sent");
+      document.dispatchEvent(new CustomEvent("echelon:lead", { detail: { kind: form.dataset.kind } }));
       form.querySelector<HTMLElement>(".form-done")?.focus();
     } catch {
       showError(form, "That didn't send.", true);
