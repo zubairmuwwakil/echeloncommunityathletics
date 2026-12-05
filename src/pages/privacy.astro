@@ -19,7 +19,7 @@ import { site } from "../data/site";
     {process.env.PUBLIC_GA4_MEASUREMENT_ID ? (
       <>
         <h2>Website analytics</h2>
-        <p>We use Google Analytics to understand how visitors use the site. It uses cookies and collects information about your visit, such as the pages you view, the link or campaign that brought you here, your approximate location and your device type. We also record when a form is sent and when you follow a link to register, but never what you type into a form.</p>
+        <p>We use Google Analytics to understand how visitors use the site. It uses cookies and collects information about your visit, such as the pages you view, the link or campaign that brought you here, your approximate location and your device type. We also record when a form is sent and when you follow a link to register, but never what you type into a form. When you follow a registration link to PB Social, the link carries your anonymous Analytics ID, so that if you complete a paid registration PB Social can report it back to our Analytics as a sale with the program and amount, without your name, email or other contact details.</p>
         <p>To turn analytics off, choose Turn off in the notice shown on your first visit, or clear the analytics checkbox in the footer at any time. This stops future collection. You can remove existing cookies in your browser settings.</p>
       </>
     ) : <p>The site uses no analytics or tracking cookies.</p>}

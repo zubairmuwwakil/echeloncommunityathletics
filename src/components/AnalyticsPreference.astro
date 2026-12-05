@@ -60,6 +60,8 @@
       dataLayer.push(arguments);
     }
     let started = false;
+    // GA IDs handed to PB Social so a completed registration can be reported back to this property.
+    const gaIds: { cid?: string; sid?: string } = {};
 
     function startAnalytics(id: string) {
       analyticsWindow[`ga-disable-${id}`] = false;
@@ -79,6 +81,9 @@
       tag.async = true;
       tag.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
       document.head.append(tag);
+
+      gtag("get", id, "client_id", (value: unknown) => { if (value) gaIds.cid = String(value); });
+      gtag("get", id, "session_id", (value: unknown) => { if (value) gaIds.sid = String(value); });
     }
 
     function track(name: string, params: Record<string, string>) {
@@ -120,14 +125,25 @@
       track("generate_lead", { form_kind: kind });
     });
 
-    // Clicks through to PB Social registration.
-    document.addEventListener("click", (event) => {
+    // Clicks through to PB Social registration. PB Social reads ga_cid/ga_sid, removes them
+    // from the URL, and reports a paid registration to this property without personal data.
+    function followRegistration(event: MouseEvent) {
       const link = (event.target as HTMLElement).closest<HTMLAnchorElement>("a[href]");
       if (!link || !/(^|\.)pbsocial\.ca$/.test(link.hostname)) return;
-      track("begin_registration", {
-        link_url: link.origin + link.pathname,
-        link_text: (link.textContent ?? "").trim().slice(0, 100),
-      });
-    });
+      if (started && !analyticsWindow[disableKey] && gaIds.cid) {
+        const url = new URL(link.href);
+        url.searchParams.set("ga_cid", gaIds.cid);
+        if (gaIds.sid) url.searchParams.set("ga_sid", gaIds.sid);
+        link.href = url.href;
+      }
+      if (event.type === "click") {
+        track("begin_registration", {
+          link_url: link.origin + link.pathname,
+          link_text: (link.textContent ?? "").trim().slice(0, 100),
+        });
+      }
+    }
+    document.addEventListener("click", followRegistration);
+    document.addEventListener("auxclick", followRegistration);
   }
 </script>
