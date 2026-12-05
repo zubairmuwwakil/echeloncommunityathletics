@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Glyph from "../components/Glyph.astro";
-import { site, lines, programs } from "../data/site";
+import { site, lines, programs, instagramUrl } from "../data/site";
 import { pickleballLocalDate, pickleballSeries } from "../data/pickleball-series";
 
 const featured = programs.find((p) => p.id === "pickleball-learn")!;
@@ -21,6 +21,7 @@ const jsonLd = {
   nonprofitStatus: "Nonprofit",
   areaServed: { "@type": "AdministrativeArea", name: "Durham Region, Ontario, Canada" },
   sport: ["Pickleball"],
+  ...(instagramUrl ? { sameAs: [instagramUrl] } : {}),
   founder: {
     "@type": "Person",
     name: "Zubair Muwwakil",

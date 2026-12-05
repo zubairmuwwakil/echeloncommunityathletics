@@ -3,7 +3,7 @@ import "../styles/global.css";
 import BrandMark from "../components/BrandMark.astro";
 import InquiryForm from "../components/InquiryForm.astro";
 import AnalyticsPreference from "../components/AnalyticsPreference.astro";
-import { site, lines } from "../data/site";
+import { site, lines, instagramUrl } from "../data/site";
 
 interface Props {
   title?: string;
@@ -112,6 +112,7 @@ const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
             <h2>Get in touch</h2>
             <ul>
               <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+              {instagramUrl && <li><a href={instagramUrl} rel="noopener">Instagram @{site.instagram}</a></li>}
               <li><button class="more" type="button" data-interest>Join a program waitlist</button></li>
             </ul>
           </div>
