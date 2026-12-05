@@ -20,7 +20,7 @@ export const site = {
     "Echelon Community Athletics Inc. promotes physical health, active living, and community connection through accessible recreational sports programs.",
   registerUrl: "/programs/pickleball/#current-programs",
   /** Instagram handle without the @. Leave "" until the account exists: links stay hidden. */
-  instagram: "",
+  instagram: "echeloncommunity.ca",
 };
 
 /** The Instagram profile URL, or null while no handle is set. */
