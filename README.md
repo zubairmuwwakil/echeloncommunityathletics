@@ -93,8 +93,8 @@ Spam protection is a honeypot field plus a minimum fill time. Add Cloudflare Tur
 
 ## Website analytics
 
-1. Create a dedicated Echelon Community Athletics Google Analytics 4 property and a web data stream for `https://echeloncommunity.ca`. Turn off enhanced measurement and leave Google signals disabled.
+1. Create a dedicated Echelon Community Athletics Google Analytics 4 property and a web data stream for `https://echeloncommunity.ca`. Turn on enhanced measurement (scrolls, outbound clicks, site search, form interactions, video, file downloads), set event data retention to 14 months, and leave Google signals disabled. The property is linked to the `https://echeloncommunity.ca/` Search Console property (linked 2026-12-04).
 2. Set `PUBLIC_GA4_MEASUREMENT_ID` in the GitHub `production` environment variables to the new stream's `G-` ID. Run the deployment workflow. Builds without an ID leave analytics off.
 3. Analytics is opt-out. Open the website in a private window: the Google tag loads at once and a notice offers **OK** or **Turn off**. Check for the page view in the Echelon property's Realtime report. Choosing **Turn off**, or clearing the footer checkbox, keeps the Google tag unloaded on later pages.
-4. The site sends `generate_lead` (with `form_kind`) when an inquiry or waitlist form is delivered, and `begin_registration` when a visitor follows a PB Social link. Mark `generate_lead` as a key event in GA Admin → Events.
+4. The site sends `generate_lead` (with `form_kind`) when an inquiry or waitlist form is delivered, and `begin_registration` when a visitor follows a PB Social link. GA only lists an event after it first arrives: once a form has been delivered, star `generate_lead` in GA Admin → Data display → Events to make it a key event.
 5. Cloudflare Web Analytics (cookieless) is allowed by the Content-Security-Policy and counts every visit, including people who turn Google Analytics off.
