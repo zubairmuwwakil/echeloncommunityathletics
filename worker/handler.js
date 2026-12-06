@@ -5,6 +5,8 @@
  * delivers a validated inquiry through Echelon's Google Workspace script.
  */
 
+import { consentRecord } from "./consent.js";
+
 const KINDS = new Set(["interest", "partner", "contact"]);
 const EMAIL = /^[^\s@<>"',;:\\]+@[^\s@<>"',;:\\]+\.[a-z]{2,}$/i;
 const MAX_BODY = 12_000;
@@ -86,7 +88,12 @@ export function compose({ kind, values }, env, now = new Date()) {
   };
 }
 
-export async function handleInquiry(request, env, send) {
+/**
+ * `subscribe(record)` is optional and adds a waitlist sign-up to the audience. It runs only
+ * after `send` succeeds, and its failure never reaches the visitor: the inquiry email is
+ * the backup record of the sign-up.
+ */
+export async function handleInquiry(request, env, send, subscribe) {
   if (request.method !== "POST") return json(405, { error: "method" });
   if (!(request.headers.get("content-type") ?? "").includes("application/json")) return json(415, { error: "type" });
 
@@ -115,6 +122,15 @@ export async function handleInquiry(request, env, send) {
     await send(compose(result, env));
   } catch {
     return json(502, { error: "send_failed" });
+  }
+
+  const record = consentRecord(result);
+  if (record && subscribe) {
+    try {
+      await subscribe(record);
+    } catch (err) {
+      console.error("audience write failed", err);
+    }
   }
   return json(200, { ok: true });
 }

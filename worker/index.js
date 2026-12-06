@@ -1,5 +1,6 @@
 import { handleInquiry } from "./handler.js";
 import { sendInquiry } from "./mailer.js";
+import { addSubscriber } from "./subscriber.js";
 
 /**
  * Serves the static site from ./dist and handles the one dynamic route.
@@ -17,7 +18,10 @@ export default {
       const send = env.GOOGLE_SCRIPT_URL && env.INQUIRY_SIGNING_KEY
         ? (email) => sendInquiry(email, env.GOOGLE_SCRIPT_URL, env.INQUIRY_SIGNING_KEY)
         : null;
-      return handleInquiry(request, env, send);
+      const subscribe = env.RESEND_API_KEY
+        ? (record) => addSubscriber(record, env.RESEND_API_KEY)
+        : undefined;
+      return handleInquiry(request, env, send, subscribe);
     }
     if (url.pathname.startsWith("/api/")) return new Response("Not found", { status: 404 });
     return env.ASSETS.fetch(request);

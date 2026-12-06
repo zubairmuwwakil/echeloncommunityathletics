@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { handleInquiry, validate } from "./handler.js";
+import { INTEREST_CONSENT_TEXT } from "./consent.js";
 
 const env = {
   SITE_ORIGIN: "https://echeloncommunity.ca",
@@ -92,4 +93,72 @@ test("preserves non-ASCII subjects in JSON email payloads", async () => {
   const { sent, send } = capture();
   await handleInquiry(post({ ...interest, town: "Port Perry — Scugog" }), env, send);
   assert.equal(sent[0].subject, "Waitlist: youth-camps (Port Perry — Scugog)");
+});
+
+const audience = () => {
+  const added = [];
+  return { added, subscribe: async (record) => void added.push(record) };
+};
+
+test("a waitlist sign-up is added to the audience after the email is sent", async () => {
+  const { sent, send } = capture();
+  const { added, subscribe } = audience();
+  const res = await handleInquiry(post(interest), env, send, subscribe);
+  assert.equal(res.status, 200);
+  assert.equal(sent.length, 1);
+  assert.equal(added.length, 1);
+  assert.equal(added[0].email, "ama@example.com");
+  assert.equal(added[0].consentText, INTEREST_CONSENT_TEXT);
+});
+
+test("a failed audience write still returns ok and still emails Echelon", async () => {
+  const { sent, send } = capture();
+  const log = console.error;
+  console.error = () => {};
+  try {
+    const res = await handleInquiry(post(interest), env, send, async () => {
+      throw new Error("resend down");
+    });
+    assert.equal(res.status, 200);
+    assert.equal(sent.length, 1);
+  } finally {
+    console.error = log;
+  }
+});
+
+test("partner and contact forms never reach the audience", async () => {
+  const { added, subscribe } = audience();
+  const base = { name: "Kofi", email: "kofi@example.com", consent: "yes", elapsed: 9000 };
+  const partner = { ...base, kind: "partner", partnerType: "School", organization: "Ajax High", message: "Hi" };
+  const contact = { ...base, kind: "contact", message: "Hello" };
+  for (const body of [partner, contact]) {
+    const res = await handleInquiry(post(body), env, capture().send, subscribe);
+    assert.equal(res.status, 200);
+  }
+  assert.equal(added.length, 0);
+});
+
+test("a honeypot or instant submit never reaches the audience", async () => {
+  const { added, subscribe } = audience();
+  for (const body of [{ ...interest, website: "http://spam.example" }, { ...interest, elapsed: 100 }]) {
+    const res = await handleInquiry(post(body), env, capture().send, subscribe);
+    assert.equal(res.status, 200);
+  }
+  assert.equal(added.length, 0);
+});
+
+test("works with no subscribe function configured", async () => {
+  const { sent, send } = capture();
+  const res = await handleInquiry(post(interest), env, send, undefined);
+  assert.equal(res.status, 200);
+  assert.equal(sent.length, 1);
+});
+
+test("a failed inquiry email does not add to the audience", async () => {
+  const { added, subscribe } = audience();
+  const res = await handleInquiry(post(interest), env, async () => {
+    throw new Error("mail down");
+  }, subscribe);
+  assert.equal(res.status, 502);
+  assert.equal(added.length, 0);
 });
