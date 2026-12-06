@@ -7,6 +7,7 @@ const EXPORT_FOLDER_NAME = 'Email audience exports';
 const RESEND_CONTACTS_URL = 'https://api.resend.com/contacts';
 const PAGE_SIZE = 100; // Resend's maximum for "limit"
 const MAX_ATTEMPTS = 5;
+const REQUEST_GAP_MS = 150; // Resend allows 10 requests/second per team
 const EXPORT_COLUMNS = [
   'email', 'first_name', 'unsubscribed', 'created_at',
   'consent_text', 'consent_source', 'consent_at', 'program', 'town',
@@ -17,8 +18,8 @@ function csvField_(value) {
   return '"' + text.replace(/"/g, '""') + '"';
 }
 
-// Consent fields are custom contact properties. Accept them at the top level
-// or inside a `properties` object, and leave them blank when absent.
+// Consent fields are custom contact properties. "Get contact" returns them as
+// properties: { name: { value, type } }; blank when absent.
 function contactValue_(contact, column) {
   if (contact[column] !== undefined) return contact[column];
   const properties = contact.properties;
@@ -30,9 +31,7 @@ function contactValue_(contact, column) {
   return '';
 }
 
-function fetchPage_(key, after) {
-  let url = RESEND_CONTACTS_URL + '?limit=' + PAGE_SIZE;
-  if (after) url += '&after=' + encodeURIComponent(after);
+function getJson_(key, url) {
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     const response = UrlFetchApp.fetch(url, {
       method: 'get',
@@ -46,8 +45,19 @@ function fetchPage_(key, after) {
       continue;
     }
     // Status only: never put the key or contact data in the error.
-    throw new Error('Resend list contacts failed with HTTP ' + status);
+    throw new Error('Resend request failed with HTTP ' + status);
   }
+}
+
+function fetchPage_(key, after) {
+  let url = RESEND_CONTACTS_URL + '?limit=' + PAGE_SIZE;
+  if (after) url += '&after=' + encodeURIComponent(after);
+  return getJson_(key, url);
+}
+
+// The list endpoint omits custom properties; only "Get contact" returns them.
+function fetchContact_(key, id) {
+  return getJson_(key, RESEND_CONTACTS_URL + '/' + encodeURIComponent(id));
 }
 
 function fetchAllContacts_(key) {
@@ -56,10 +66,13 @@ function fetchAllContacts_(key) {
   while (true) {
     const page = fetchPage_(key, after);
     const batch = page && Array.isArray(page.data) ? page.data : [];
-    for (let i = 0; i < batch.length; i++) contacts.push(batch[i]);
+    for (let i = 0; i < batch.length; i++) {
+      Utilities.sleep(REQUEST_GAP_MS);
+      contacts.push(fetchContact_(key, batch[i].id));
+    }
     if (!page || !page.has_more || batch.length === 0) break;
     after = batch[batch.length - 1].id;
-    Utilities.sleep(600); // stay under Resend's request rate limit
+    Utilities.sleep(REQUEST_GAP_MS);
   }
   return contacts;
 }
