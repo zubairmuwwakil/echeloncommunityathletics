@@ -100,6 +100,15 @@ function showError(form: HTMLFormElement, message: string, withEmail = false) {
   }
 }
 
+/* Cloudflare Turnstile: load its script only on pages whose forms carry the widget. */
+if (document.querySelector(".cf-turnstile")) {
+  const script = document.createElement("script");
+  script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+  script.async = true;
+  script.defer = true;
+  document.head.append(script);
+}
+
 for (const form of document.querySelectorAll<HTMLFormElement>("form[data-inquiry]")) {
   form.addEventListener("input", (e) => {
     const el = e.target as HTMLInputElement;
@@ -139,6 +148,8 @@ for (const form of document.querySelectorAll<HTMLFormElement>("form[data-inquiry
       form.querySelector<HTMLElement>(".form-done")?.focus();
     } catch {
       showError(form, "That didn't send.", true);
+      // A Turnstile token works once, so a retry needs a fresh one.
+      (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
     } finally {
       button?.removeAttribute("disabled");
     }

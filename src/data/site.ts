@@ -8,6 +8,8 @@
 
 export const site = {
   review: false,
+  // Public Cloudflare Turnstile site key (safe to commit). Empty turns the challenge off.
+  turnstileSiteKey: "",
   name: "Echelon Community Athletics",
   legalName: "Echelon Community Athletics Inc.",
   url: "https://echeloncommunity.ca",

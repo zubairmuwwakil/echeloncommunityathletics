@@ -92,8 +92,14 @@ export function compose({ kind, values }, env, now = new Date()) {
  * `subscribe(record)` is optional and adds a waitlist sign-up to the audience. It runs only
  * after `send` succeeds, and its failure never reaches the visitor: the inquiry email is
  * the backup record of the sign-up.
+ *
+ * `guards` are optional abuse checks. `allow(ip)` is a rate limiter that resolves false when the
+ * visitor is over the limit; `verify(token, ip)` resolves false when the Turnstile challenge fails.
+ * If `verify` throws (Cloudflare unreachable) the visitor is let through, because the rate limit
+ * and honeypot still apply and the owner's inbox is the record.
  */
-export async function handleInquiry(request, env, send, subscribe) {
+export async function handleInquiry(request, env, send, subscribe, guards = {}) {
+  const { allow, verify } = guards;
   if (request.method !== "POST") return json(405, { error: "method" });
   if (!(request.headers.get("content-type") ?? "").includes("application/json")) return json(415, { error: "type" });
 
@@ -113,8 +119,21 @@ export async function handleInquiry(request, env, send, subscribe) {
   // Bots: a filled honeypot or an instant submit gets a quiet "ok" and no email.
   if (oneLine(input?.website) || Number(input?.elapsed) < MIN_ELAPSED_MS) return json(200, { ok: true });
 
+  const ip = request.headers.get("cf-connecting-ip") ?? "";
+  if (allow && !(await allow(ip))) return json(429, { error: "rate_limited" });
+
   const result = validate(input);
   if (result.error) return json(422, result);
+
+  if (verify) {
+    let human = true;
+    try {
+      human = await verify(String(input["cf-turnstile-response"] ?? ""), ip);
+    } catch (err) {
+      console.error("turnstile check failed", err);
+    }
+    if (!human) return json(403, { error: "captcha" });
+  }
 
   if (!send) return json(503, { error: "not_configured" });
 

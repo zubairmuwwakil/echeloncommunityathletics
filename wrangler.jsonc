@@ -16,8 +16,12 @@
     { "pattern": "echeloncommunity.ca", "custom_domain": true },
     { "pattern": "www.echeloncommunity.ca", "custom_domain": true }
   ],
+  // Per-visitor limit on /api/inquiry: 5 submissions a minute per IP address.
+  "ratelimits": [
+    { "name": "INQUIRY_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ],
   "vars": {
     "SITE_ORIGIN": "https://echeloncommunity.ca"
   }
-  // Set GOOGLE_SCRIPT_URL and INQUIRY_SIGNING_KEY as Worker secrets; see README, "Forms".
+  // Set GOOGLE_SCRIPT_URL, INQUIRY_SIGNING_KEY, RESEND_API_KEY and TURNSTILE_SECRET_KEY as Worker secrets; see README, "Forms".
 }

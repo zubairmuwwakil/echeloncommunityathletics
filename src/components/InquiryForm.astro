@@ -112,6 +112,8 @@ const done = {
     <label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label>
   </div>
 
+  {site.turnstileSiteKey && <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey}></div>}
+
   <p class="form-status" role="status" aria-live="polite"></p>
   <div><button class="btn btn-primary" type="submit">{submitLabel}</button></div>
 

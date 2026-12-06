@@ -85,7 +85,12 @@ This file is the migration file: to move to another email provider, import the l
 
 Waitlist sign-ups reach the email provider through one adapter, `worker/subscriber.js`. To change provider, replace that file and import the latest export.
 
-Spam protection is a honeypot field plus a minimum fill time. Add Cloudflare Turnstile if spam gets through.
+Spam protection has four layers:
+
+- A honeypot field and a minimum fill time, which get a quiet "ok" and nothing else.
+- A rate limit of 5 submissions a minute per IP address (the `INQUIRY_LIMITER` binding in `wrangler.jsonc`; over the limit answers `429`).
+- Cloudflare Turnstile. In the Cloudflare dashboard (Turnstile → Add widget, hostname `echeloncommunity.ca`, managed mode), put the public site key in `turnstileSiteKey` in `src/data/site.ts` and set the secret key as the Worker secret `TURNSTILE_SECRET_KEY`. Without the secret the check is skipped; without the site key the widget is not shown. If Cloudflare's check is unreachable the visitor is let through.
+- Waitlist sign-ups are single opt-in: the form's consent checkbox is the consent record, with its wording, source and time stored on the contact.
 
 ## Boundaries
 

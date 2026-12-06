@@ -162,3 +162,64 @@ test("a failed inquiry email does not add to the audience", async () => {
   assert.equal(res.status, 502);
   assert.equal(added.length, 0);
 });
+
+const guard = (overrides = {}) => ({ allow: async () => true, verify: async () => true, ...overrides });
+
+test("a rate-limited visitor gets 429 and nothing is sent", async () => {
+  const { sent, send } = capture();
+  const { added, subscribe } = audience();
+  const res = await handleInquiry(post(interest), env, send, subscribe, guard({ allow: async () => false }));
+  assert.equal(res.status, 429);
+  assert.equal(sent.length, 0);
+  assert.equal(added.length, 0);
+});
+
+test("the rate limiter is keyed by the visitor's IP", async () => {
+  const keys = [];
+  const res = await handleInquiry(
+    post(interest, { "cf-connecting-ip": "203.0.113.9" }), env, capture().send, undefined,
+    guard({ allow: async (key) => (keys.push(key), true) }),
+  );
+  assert.equal(res.status, 200);
+  assert.deepEqual(keys, ["203.0.113.9"]);
+});
+
+test("a failed human check gets 403 and nothing is sent or added", async () => {
+  const { sent, send } = capture();
+  const { added, subscribe } = audience();
+  const res = await handleInquiry(post({ ...interest, "cf-turnstile-response": "bad" }), env, send, subscribe, guard({ verify: async () => false }));
+  assert.equal(res.status, 403);
+  assert.deepEqual(await res.json(), { error: "captcha" });
+  assert.equal(sent.length, 0);
+  assert.equal(added.length, 0);
+});
+
+test("the Turnstile token and visitor IP reach the verifier", async () => {
+  const seen = [];
+  const res = await handleInquiry(
+    post({ ...interest, "cf-turnstile-response": "tok123" }, { "cf-connecting-ip": "203.0.113.9" }), env, capture().send, undefined,
+    guard({ verify: async (token, ip) => (seen.push([token, ip]), true) }),
+  );
+  assert.equal(res.status, 200);
+  assert.deepEqual(seen, [["tok123", "203.0.113.9"]]);
+});
+
+test("if Cloudflare's check errors, the visitor is not blocked", async () => {
+  const { sent, send } = capture();
+  const log = console.error;
+  console.error = () => {};
+  try {
+    const res = await handleInquiry(post(interest), env, send, undefined, guard({ verify: async () => { throw new Error("cf down"); } }));
+    assert.equal(res.status, 200);
+    assert.equal(sent.length, 1);
+  } finally {
+    console.error = log;
+  }
+});
+
+test("bots tripping the honeypot do not consume Turnstile or rate-limit calls", async () => {
+  let calls = 0;
+  const count = async () => (calls++, true);
+  await handleInquiry(post({ ...interest, website: "x" }), env, capture().send, undefined, { allow: count, verify: count });
+  assert.equal(calls, 0);
+});

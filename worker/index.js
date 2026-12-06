@@ -1,6 +1,7 @@
 import { handleInquiry } from "./handler.js";
 import { sendInquiry } from "./mailer.js";
 import { addSubscriber } from "./subscriber.js";
+import { verifyTurnstile } from "./turnstile.js";
 
 /**
  * Serves the static site from ./dist and handles the one dynamic route.
@@ -21,7 +22,12 @@ export default {
       const subscribe = env.RESEND_API_KEY
         ? (record) => addSubscriber(record, env.RESEND_API_KEY)
         : undefined;
-      return handleInquiry(request, env, send, subscribe);
+      // Both guards are optional: without the binding or the secret that check is skipped.
+      const guards = {
+        allow: env.INQUIRY_LIMITER ? async (ip) => (await env.INQUIRY_LIMITER.limit({ key: ip || "unknown" })).success : undefined,
+        verify: env.TURNSTILE_SECRET_KEY ? (token, ip) => verifyTurnstile(token, env.TURNSTILE_SECRET_KEY, ip) : undefined,
+      };
+      return handleInquiry(request, env, send, subscribe, guards);
     }
     if (url.pathname.startsWith("/api/")) return new Response("Not found", { status: 404 });
     return env.ASSETS.fetch(request);
