@@ -73,6 +73,16 @@ Until email is configured, the endpoint answers `503` and the page offers a mail
 3. In Cloudflare's `echelon-site` Worker, set `GOOGLE_SCRIPT_URL` to the web app's `/exec` URL and `INQUIRY_SIGNING_KEY` to the same value as Worker secrets. Deploy the Worker.
 4. Submit a test from each form and verify that the messages reach Gmail. Check that the public `hello@echeloncommunity.ca` address also receives mail.
 
+### Monthly audience export
+
+`google-apps-script/Export.gs` copies Echelon's whole email audience from its own Resend account to Drive. Add it to the same Apps Script project as `Code.gs`, then:
+
+1. Add `RESEND_API_KEY` (the key for Echelon's Resend account, never PB Social's) in Project Settings → Script properties.
+2. Add a time-driven trigger for `exportAudience`, monthly. Run it once by hand to authorize Drive access.
+3. Each run writes `echelon-audience-YYYY-MM-DD.csv` to the Drive folder **Email audience exports** (created if missing). Columns: `email, first_name, unsubscribed, created_at, consent_text, consent_source, consent_at, program, town`, every field quoted. Unsubscribed contacts are included.
+
+This file is the migration file: to move to another email provider, import the latest CSV, including its unsubscribes. It holds personal data, so keep the folder private to Echelon and never commit it.
+
 Spam protection is a honeypot field plus a minimum fill time. Add Cloudflare Turnstile if spam gets through.
 
 ## Boundaries
