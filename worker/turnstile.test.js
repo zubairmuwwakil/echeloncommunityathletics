@@ -39,3 +39,9 @@ test("rejects a missing token without calling Cloudflare", async () => {
 test("throws when Cloudflare itself fails, so the caller can decide", async () => {
   await assert.rejects(verifyTurnstile("tok", "s", undefined, fake(500, {}).fetcher));
 });
+
+test("rejects an oversized token without calling Cloudflare", async () => {
+  const { calls, fetcher } = fake(200, { success: true });
+  assert.equal(await verifyTurnstile("x".repeat(2049), "s", "1.2.3.4", fetcher), false);
+  assert.equal(calls.length, 0);
+});
