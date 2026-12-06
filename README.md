@@ -70,7 +70,7 @@ Until email is configured, the endpoint answers `503` and the page offers a mail
 
 1. Under `zubair@echeloncommunity.ca`, create a Google Apps Script project with the code in `google-apps-script/Code.gs`. Add a random 32-byte or longer `INQUIRY_SIGNING_KEY` in Project Settings → Script properties. Keep that value out of this repository.
 2. Deploy the script as a web app, **execute as me**, accessible to **anyone**. The script accepts only recent requests carrying a valid signature and sends only to the hardcoded Echelon inbox. Authorize Google's `script.send_mail` permission when prompted; it cannot read the inbox.
-3. In Cloudflare's `echelon-site` Worker, set `GOOGLE_SCRIPT_URL` to the web app's `/exec` URL and `INQUIRY_SIGNING_KEY` to the same value as Worker secrets. Deploy the Worker.
+3. In Cloudflare's `echelon-site` Worker, set `GOOGLE_SCRIPT_URL` to the web app's `/exec` URL and `INQUIRY_SIGNING_KEY` to the same value as Worker secrets. Also set `RESEND_API_KEY` (the key for Echelon's Resend account, never PB Social's) as a Worker secret, so waitlist sign-ups are added to the audience. Without it that step is skipped. Deploy the Worker.
 4. Submit a test from each form and verify that the messages reach Gmail. Check that the public `hello@echeloncommunity.ca` address also receives mail.
 
 ### Monthly audience export
@@ -82,6 +82,8 @@ Until email is configured, the endpoint answers `503` and the page offers a mail
 3. Each run writes `echelon-audience-YYYY-MM-DD.csv` to the Drive folder **Email audience exports** (created if missing). Columns: `email, first_name, unsubscribed, created_at, consent_text, consent_source, consent_at, program, town`, every field quoted. Unsubscribed contacts are included.
 
 This file is the migration file: to move to another email provider, import the latest CSV, including its unsubscribes. It holds personal data, so keep the folder private to Echelon and never commit it.
+
+Waitlist sign-ups reach the email provider through one adapter, `worker/subscriber.js`. To change provider, replace that file and import the latest export.
 
 Spam protection is a honeypot field plus a minimum fill time. Add Cloudflare Turnstile if spam gets through.
 
