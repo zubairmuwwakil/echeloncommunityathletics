@@ -1,5 +1,6 @@
 ---
 import { programs, towns, site } from "../data/site";
+import { INTEREST_CONSENT_TEXT } from "../../worker/consent.js";
 
 interface Props {
   kind: "interest" | "partner" | "contact";
@@ -101,7 +102,7 @@ const done = {
     <input type="checkbox" name="consent" value="yes" required />
     <span>
       {kind === "interest"
-        ? "Email me about this program. I can unsubscribe at any time."
+        ? INTEREST_CONSENT_TEXT
         : "Echelon can use these details to reply to me."}{" "}
       <a href="/privacy/">Privacy</a>
     </span>
