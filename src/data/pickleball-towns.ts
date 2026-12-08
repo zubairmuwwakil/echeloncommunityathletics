@@ -1,0 +1,103 @@
+/**
+ * Town-level views of `pickleballSeries`, used by the /programs/pickleball/<town>/ pages.
+ *
+ * The town, level, day, time and dates are all parsed from the series data, and the build
+ * fails loudly if a series doesn't fit the pattern, so a new series can't silently end up
+ * on the wrong page. Add a series to `pickleball-series.ts` and its town page appears.
+ */
+import { pickleballSeries } from "./pickleball-series";
+
+export type Series = (typeof pickleballSeries)[number];
+
+export interface ParsedSeries extends Series {
+  town: string;
+  level: string;
+  day: string;
+  time: string;
+  dates: string;
+}
+
+const NAME = /^(.+?) (Learn-to-Play|Advanced Beginner|Beginner)$/;
+const SCHEDULE = /^(\w+), (.+?) · (.+)$/;
+
+export const slugify = (town: string) => town.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+function parse(series: Series): ParsedSeries {
+  const name = NAME.exec(series.name);
+  const schedule = SCHEDULE.exec(series.schedule);
+  if (!name || !schedule) {
+    throw new Error(`Cannot read town, level or schedule from pickleball series "${series.name}" (${series.schedule}).`);
+  }
+  return { ...series, town: name[1], level: name[2], day: schedule[1], time: schedule[2], dates: schedule[3] };
+}
+
+export const parsedSeries = pickleballSeries.map(parse);
+
+/**
+ * Nearby venue towns, judged conservatively (roughly 30 minutes' drive or less).
+ * Listed once per pair; `nearbyTowns` makes it symmetric. A town only appears on another
+ * town's page while it has a current series, so nothing is claimed for a town with none.
+ */
+const NEAR_PAIRS: [string, string][] = [
+  ["Bowmanville", "Newcastle"],
+  ["Bowmanville", "Courtice"],
+  ["Bowmanville", "Port Hope"],
+  ["Newcastle", "Courtice"],
+  ["Newcastle", "Port Hope"],
+  ["Courtice", "Whitby"],
+  ["Whitby", "Pickering"],
+  ["Port Perry", "Blackstock"],
+  ["Port Perry", "Uxbridge"],
+];
+
+export const nearbyTowns = (town: string) =>
+  NEAR_PAIRS.flatMap(([a, b]) => (a === town ? [b] : b === town ? [a] : []));
+
+export interface TownInfo {
+  town: string;
+  slug: string;
+  /** Series that have not ended, in data order. */
+  current: ParsedSeries[];
+  /** Series that have ended. */
+  past: ParsedSeries[];
+  venues: string[];
+  days: string[];
+  levels: string[];
+  /** Lowest to highest dollar amount across the current series' fees, or null. */
+  priceRange: { low: number; high: number } | null;
+}
+
+const unique = <T>(items: T[]) => [...new Set(items)];
+
+/** "Mondays and Thursdays", "Mondays, Tuesdays and Thursdays" */
+export const joinList = (items: string[]) =>
+  items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+
+const money = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
+export const formatPriceRange = (range: NonNullable<TownInfo["priceRange"]>) =>
+  range.low === range.high ? money(range.low) : `${money(range.low)}–${money(range.high)}`;
+
+const dayOrder = ["Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays"];
+
+export function townInfo(town: string, today: string): TownInfo {
+  const all = parsedSeries.filter((s) => s.town === town);
+  const current = all.filter((s) => s.endsOn >= today);
+  const past = all.filter((s) => s.endsOn < today);
+  const amounts = current.flatMap((s) => [...s.fee.matchAll(/\$(\d+(?:\.\d+)?)/g)].map((m) => Number(m[1])));
+  return {
+    town,
+    slug: slugify(town),
+    current,
+    past,
+    venues: unique(current.map((s) => s.venue)),
+    days: unique(current.map((s) => s.day)).sort((a, b) => dayOrder.indexOf(a) - dayOrder.indexOf(b)),
+    levels: unique(current.map((s) => s.level)),
+    priceRange: amounts.length ? { low: Math.min(...amounts), high: Math.max(...amounts) } : null,
+  };
+}
+
+/** Every town with at least one series in the data, in the order it first appears. */
+export const seriesTowns = unique(parsedSeries.map((s) => s.town));
+
+/** Level names are shown exactly as they appear in the series data. */
+export const levelLabel = (level: string) => level;

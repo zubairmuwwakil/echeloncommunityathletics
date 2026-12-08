@@ -1,0 +1,334 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import Glyph from "../../../components/Glyph.astro";
+import SeriesList from "../../../components/SeriesList.astro";
+import { site } from "../../../data/site";
+import { pickleballLocalDate } from "../../../data/pickleball-series";
+import {
+  seriesTowns,
+  slugify,
+  townInfo,
+  nearbyTowns,
+  joinList,
+  formatPriceRange,
+  levelLabel,
+  type ParsedSeries,
+} from "../../../data/pickleball-towns";
+
+export function getStaticPaths() {
+  return seriesTowns.map((town) => ({ params: { town: slugify(town) }, props: { town } }));
+}
+
+const { town } = Astro.props as { town: string };
+const today = pickleballLocalDate();
+const info = townInfo(town, today);
+const hasCurrent = info.current.length > 0;
+const pageUrl = new URL(`/programs/pickleball/${info.slug}/`, site.url).href;
+
+// Nearby towns that have a current series right now. A town with none is never claimed.
+const nearby = nearbyTowns(town)
+  .map((t) => townInfo(t, today))
+  .filter((t) => t.current.length > 0);
+const nearbyLearn = nearby.filter((t) => t.levels.includes("Learn-to-Play"));
+
+const venueText = info.venues.length === 1 ? info.venues[0] : `${info.venues.length} school gyms`;
+const price = info.priceRange ? formatPriceRange(info.priceRange) : "";
+
+const title = `Pickleball lessons in ${town}`;
+const descriptionOptions = hasCurrent
+  ? [
+      `Pickleball lessons in ${town}, Ontario: an hour of coaching plus an hour of games at ${venueText}, ${joinList(info.days)}. Fees ${price}. Register on PB Social.`,
+      `Pickleball lessons in ${town}, Ontario: coaching plus games at ${venueText}, ${joinList(info.days)}. Fees ${price}. Register on PB Social.`,
+      `Pickleball lessons in ${town}, Ontario: coaching plus games at ${venueText}, ${joinList(info.days)}. Fees ${price}.`,
+    ]
+  : [`Pickleball lessons in ${town}, Ontario: no sessions are open right now. Join Echelon's interest list for the next coached learn-to-play series.`];
+const description = descriptionOptions.find((d) => d.length <= 160) ?? descriptionOptions[descriptionOptions.length - 1];
+
+const lede = hasCurrent
+  ? `Coached pickleball classes in ${town}, run by Echelon Community Athletics. ${info.current.length === 1 ? "There is one series" : `There are ${info.current.length} series`} open at ${joinList(info.venues)}, on ${joinList(info.days)}. Each session is an hour of coaching and an hour of games.`
+  : `Echelon has run pickleball sessions in ${town}, but none are open for registration right now. Join the interest list and we'll tell you when new dates are set.`;
+
+// Level options at this town, for the "which session" answer.
+const levelLines = ["Learn-to-Play", "Beginner", "Advanced Beginner"]
+  .map((level) => ({ level, list: info.current.filter((s) => s.level === level) }))
+  .filter((x) => x.list.length > 0)
+  .map(({ level, list }) => `${levelLabel(level)}: ${joinList(list.map((s) => `${s.day}, ${s.time} at ${s.venue}`))}`);
+
+const nearbyNames = joinList(nearby.map((t) => t.town));
+const learnNames = joinList(nearbyLearn.map((t) => t.town));
+const hasLearn = info.levels.includes("Learn-to-Play");
+
+const faqs: { q: string; a: string }[] = [
+  {
+    q: "I've never played. Is this for me?",
+    a: hasLearn
+      ? `Yes. Learn-to-Play is designed for people who have never played. The first hour covers the basics step by step, and the games afterwards are grouped so everyone gets good rallies.`
+      : hasCurrent && nearbyLearn.length > 0
+        ? `The ${town} sessions are listed at the ${joinList(info.levels.map(levelLabel))} level. If you have never played, Learn-to-Play is the starting point, and it is running near ${town} in ${learnNames}.`
+        : `Learn-to-Play is the starting point for people who have never played. Ask Echelon where the next one is running near ${town}.`,
+  },
+  ...(hasCurrent
+    ? [
+        {
+          q: `Which pickleball session should I choose in ${town}?`,
+          a: `${levelLines.join(". ")}. If you are not sure which fits, contact Echelon before you register.`,
+        },
+        {
+          q: `Where do I play in ${town}?`,
+          a: `Sessions run in school gymnasiums: ${joinList(info.venues)}. Ask about the exact entrance to the gym before your first night.`,
+        },
+        {
+          q: `How much does it cost, and how do I register?`,
+          a: `${info.priceRange && info.priceRange.low === info.priceRange.high ? `The current ${town} fee is ${price}` : `Current ${town} fees run ${price}, depending on the series`}. Registration and payment are handled through PB Social, a separate service, where you can see current availability and final prices.`,
+        },
+      ]
+    : []),
+  {
+    q: "What should I bring?",
+    a: "Comfortable clothes, clean indoor court shoes and a water bottle. If you own a paddle, bring it.",
+  },
+  {
+    q: "Can I sign up with a friend or partner?",
+    a: "Of course. Each person registers separately, and you're welcome to play together on the night.",
+  },
+  {
+    q: "Who coaches the sessions?",
+    a: "Learn-to-play sessions are led by Zubair Muwwakil, a Pickleball Canada–certified coach.",
+  },
+  {
+    q: "Is Echelon a charity?",
+    a: "Echelon Community Athletics Inc. is a federally incorporated not-for-profit. It is not a registered charity, so it can't issue charitable tax receipts.",
+  },
+  ...(nearby.length > 0
+    ? [
+        {
+          q: `I don't live in ${town}. Where else can I play?`,
+          a: `Echelon also has sessions in ${nearbyNames}, which are the closest venues to ${town}. The full list of towns is on the main pickleball page.`,
+        },
+      ]
+    : []),
+];
+
+// Structured data: a Course with one weekly instance per current series (no fixed premises, so no
+// SportsActivityLocation). Only values that are parseable from the series data are included.
+const MONTHS: Record<string, string> = { Jan: "01", Feb: "02", Mar: "03", Apr: "04", May: "05", Jun: "06", Jul: "07", Aug: "08", Sep: "09", Oct: "10", Nov: "11", Dec: "12" };
+const DAYS: Record<string, string> = { Mondays: "Monday", Tuesdays: "Tuesday", Wednesdays: "Wednesday", Thursdays: "Thursday", Fridays: "Friday", Saturdays: "Saturday", Sundays: "Sunday" };
+const iso = (m: string, d: string, y: string) => `${y}-${MONTHS[m]}-${d.padStart(2, "0")}`;
+const clock = (h: string, min = "00") => `${String(Number(h) + 12).padStart(2, "0")}:${min}`;
+
+function instance(s: ParsedSeries) {
+  const range = /^([A-Z][a-z]{2}) (\d+)–(?:([A-Z][a-z]{2}) )?(\d+), (\d{4})$/.exec(s.dates);
+  const through = /^Through ([A-Z][a-z]{2}) (\d+), (\d{4})$/.exec(s.dates);
+  const time = /^(\d+)(?::(\d+))?–(\d+)(?::(\d+))? p\.m\.$/.exec(s.time);
+  const schedule: Record<string, unknown> = { "@type": "Schedule", repeatFrequency: "P1W", byDay: `https://schema.org/${DAYS[s.day]}` };
+  if (!DAYS[s.day]) return null;
+  if (time) {
+    schedule.startTime = clock(time[1], time[2]);
+    schedule.endTime = clock(time[3], time[4]);
+  }
+  if (range) {
+    schedule.startDate = iso(range[1], range[2], range[5]);
+    schedule.endDate = iso(range[3] ?? range[1], range[4], range[5]);
+  } else if (through) {
+    schedule.endDate = iso(through[1], through[2], through[3]);
+  } else {
+    return null;
+  }
+  return {
+    "@type": "CourseInstance",
+    name: s.name,
+    courseMode: "Onsite",
+    courseSchedule: schedule,
+    location: {
+      "@type": "Place",
+      name: s.venue,
+      address: { "@type": "PostalAddress", addressLocality: town, addressRegion: "ON", addressCountry: "CA" },
+    },
+  };
+}
+
+const provider = { "@type": "Organization", name: site.legalName, url: site.url };
+const courses = info.current.flatMap((s) => {
+  const inst = instance(s);
+  if (!inst) return [];
+  return [
+    {
+      "@type": "Course",
+      name: `${s.name} pickleball`,
+      description: `Coached pickleball in ${town}: one hour of coaching and one hour of games. ${levelLabel(s.level)} level.`,
+      url: s.url,
+      provider,
+      hasCourseInstance: [inst],
+    },
+  ];
+});
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Programs", item: new URL("/programs/", site.url).href },
+        { "@type": "ListItem", position: 2, name: "Pickleball", item: new URL("/programs/pickleball/", site.url).href },
+        { "@type": "ListItem", position: 3, name: `Pickleball lessons in ${town}`, item: pageUrl },
+      ],
+    },
+    ...courses,
+  ],
+};
+---
+<Layout title={title} description={description} jsonLd={jsonLd}>
+  <section class="page-head">
+    <div class="wrap">
+      <div class="detail-hero tone-pickleball">
+        <Glyph line="pickleball" />
+        <p class="kicker"><a href="/programs/pickleball/">All pickleball towns</a></p>
+        <h1 class="display mt">{title}</h1>
+        <p class="lede">{lede}</p>
+        <div class="feature-actions">
+          {hasCurrent ? (
+            <a class="btn btn-primary" href="#sessions">See dates and venues</a>
+          ) : (
+            <button class="btn btn-primary" type="button" data-interest="pickleball-learn">Join the interest list</button>
+          )}
+          <a class="more" href="/programs/pickleball/">Pickleball in other towns</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight" id="sessions">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h2">Pickleball sessions in {town}</h2>
+        <p class="lede">{hasLearn ? `Learn to play pickleball in ${town}` : `Coached pickleball in ${town}`} with Echelon Community Athletics. Registration and payment are handled through PB Social.</p>
+      </div>
+      <div data-has-current hidden={!hasCurrent}>
+        <SeriesList series={info.current} attrs={{ "data-current-series": true }} />
+      </div>
+      {hasCurrent ? (
+        <template data-no-current-template>
+        <div class="panel" data-no-current>
+          <h3 class="h3">No sessions are open in {town} right now</h3>
+          <p>Join the interest list and we'll email you when new {town} dates are set.</p>
+          <p class="mt"><button class="more" type="button" data-interest="pickleball-learn">Join the interest list</button></p>
+        </div>
+        </template>
+      ) : (
+        <div class="panel" data-no-current>
+          <h3 class="h3">No sessions are open in {town} right now</h3>
+          <p>Join the interest list and we'll email you when new {town} dates are set.</p>
+          <p class="mt"><button class="more" type="button" data-interest="pickleball-learn">Join the interest list</button></p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section-tight" id="recent-programs" data-recent-section hidden={info.past.length === 0}>
+    <div class="wrap">
+      <div class="section-head"><h2 class="h2">Recent sessions in {town}</h2></div>
+      <SeriesList series={info.past} ended attrs={{ "data-recent-series": true }} />
+    </div>
+  </section>
+
+  {hasCurrent && (
+    <section class="section-tight reveal" id="details">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">At a glance</p>
+          <h2 class="h2">Pickleball in {town}.</h2>
+          <p class="lede mt">Each session is two hours: an hour of coaching on the basics, then an hour of games with people at your level. Same group each week, so it starts to feel like a club. PB Social shows current availability and final prices. For help with a booking, <a href="/contact/">contact Echelon</a>.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Format</dt><dd>1 hr coaching + 1 hr games</dd></div>
+          <div><dt>Fees</dt><dd>{price}</dd></div>
+          <div><dt>Days</dt><dd>{joinList(info.days)}</dd></div>
+          <div><dt>Levels</dt><dd>{joinList(info.levels.map(levelLabel))}</dd></div>
+          <div class="wide"><dt>{info.venues.length === 1 ? "Venue" : "Venues"}</dt><dd>{joinList(info.venues)}</dd></div>
+        </dl>
+      </div>
+    </section>
+  )}
+
+  {nearby.length > 0 && (
+    <section class="section-tight reveal" id="nearby">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="h2">Pickleball near {town}</h2>
+          <p class="lede">These nearby towns also have pickleball sessions, so you can pick the venue and night that suit you.</p>
+        </div>
+        <div class="nearby-grid">
+          {nearby.map((t) => (
+            <article class="panel">
+              <h3 class="h3"><a href={`/programs/pickleball/${t.slug}/`}>Pickleball in {t.town}</a></h3>
+              <p>{t.venues.join(", ")}</p>
+              <p>{joinList(t.levels.map(levelLabel))} · {joinList(t.days)}</p>
+              <p class="mt"><a class="more" href={`/programs/pickleball/${t.slug}/`}>Lessons in {t.town}</a></p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section reveal">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Questions</p>
+        <h2 class="h2">Pickleball in {town}: good to know.</h2>
+      </div>
+      <div class="faq">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight reveal">
+    <div class="wrap">
+      <div class="band">
+        <h2 class="h2">{hasCurrent ? "Want a different night or town?" : `Pickleball in ${town}, when it's back.`}</h2>
+        <p class="lede">Tell us your closest town on the interest form. We use it to plan where to run the next sessions.</p>
+        <div class="feature-actions">
+          <button class="btn btn-quiet" type="button" data-interest="pickleball-learn">Get pickleball updates</button>
+          <a class="btn btn-quiet" href="/programs/pickleball/">All pickleball towns</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  [data-has-current][hidden], [data-recent-section][hidden] { display: none; }
+  .nearby-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+  .nearby-grid .panel p + p { margin-top: 6px; }
+  .nearby-grid .h3 a { color: inherit; text-decoration: none; }
+  .nearby-grid .h3 a:hover { text-decoration: underline; }
+</style>
+
+<script>
+  import { pickleballLocalDate } from "../../../data/pickleball-series";
+
+  // A series that ended after the site was built moves out of the open list.
+  const today = pickleballLocalDate();
+  const current = document.querySelector("[data-current-series]");
+  const recent = document.querySelector("[data-recent-series]");
+  const recentSection = document.querySelector<HTMLElement>("[data-recent-section]");
+  current?.querySelectorAll<HTMLElement>("[data-series-end]").forEach((article) => {
+    if (recent && article.dataset.seriesEnd! < today) {
+      article.querySelectorAll("[data-series-registration]").forEach((item) => item.remove());
+      recent.append(article);
+      if (recentSection) recentSection.hidden = false;
+    }
+  });
+  if (current && !current.querySelector("[data-series-end]")) {
+    document.querySelector<HTMLElement>("[data-has-current]")!.hidden = true;
+    const template = document.querySelector<HTMLTemplateElement>("[data-no-current-template]");
+    if (template) template.replaceWith(template.content.cloneNode(true));
+  }
+</script>

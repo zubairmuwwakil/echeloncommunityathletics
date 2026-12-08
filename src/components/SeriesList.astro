@@ -1,0 +1,32 @@
+---
+/**
+ * A grid of pickleball series cards, worded exactly as on the hub page.
+ * Cards carry data-series-end so a page script can move a series that ended
+ * after the site was built out of the "open" list.
+ */
+import type { Series } from "../data/pickleball-towns";
+
+interface Props {
+  series: Series[];
+  /** Ended sessions: show venue and schedule only, with no fee or registration link. */
+  ended?: boolean;
+  attrs?: Record<string, string | boolean>;
+}
+const { series, ended = false, attrs = {} } = Astro.props;
+---
+<div class="series-grid" {...attrs}>
+  {series.map((s) => (
+    <article class="panel" data-series-end={s.endsOn}>
+      <h3 class="h3">{s.name}</h3>
+      <p>{s.venue}</p>
+      <p>{s.schedule}</p>
+      {!ended && <p data-series-registration>{s.fee}</p>}
+      {!ended && <p class="mt" data-series-registration><a class="more" href={s.url}>{s.action}</a></p>}
+    </article>
+  ))}
+</div>
+
+<style>
+  .series-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+  .series-grid .panel p + p { margin-top: 6px; }
+</style>
