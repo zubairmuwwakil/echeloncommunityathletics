@@ -74,11 +74,15 @@ const done = {
     <Fragment>
       <label class="field">
         <span>Closest town</span>
-        <select class="input" name="town" required>
+        <select class="input" name="town" required data-town>
           <option value="" disabled selected>Choose a town</option>
           {towns.map((t) => <option>{t}</option>)}
           <option>Somewhere else</option>
         </select>
+      </label>
+      <label class="field" data-town-other hidden>
+        <span>Town or city <span class="hint">(optional)</span></span>
+        <input class="input" name="townOther" autocomplete="address-level2" maxlength="60" placeholder="e.g. Kingston, ON" />
       </label>
       <fieldset class="field">
         <legend>Who's it for?</legend>
@@ -124,3 +128,7 @@ const done = {
   </div>
   <input type="hidden" name="fallback" value={site.email} disabled />
 </form>
+
+<style>
+  [data-town-other][hidden] { display: none; }
+</style>

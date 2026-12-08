@@ -223,3 +223,25 @@ test("bots tripping the honeypot do not consume Turnstile or rate-limit calls", 
   await handleInquiry(post({ ...interest, website: "x" }), env, capture().send, undefined, { allow: count, verify: count });
   assert.equal(calls, 0);
 });
+
+test("a town typed after choosing Somewhere else replaces it", async () => {
+  const { sent, send } = capture();
+  const { added, subscribe } = audience();
+  await handleInquiry(post({ ...interest, town: "Somewhere else", townOther: "Kamloops, BC" }), env, send, subscribe);
+  assert.equal(sent[0].subject, "Waitlist: youth-camps (Kamloops, BC)");
+  assert.match(sent[0].body, /Town: Kamloops, BC/);
+  assert.doesNotMatch(sent[0].body, /Somewhere else/);
+  assert.equal(added[0].town, "Kamloops, BC");
+});
+
+test("a typed town is ignored when a listed town is chosen", () => {
+  assert.equal(validate({ ...interest, townOther: "Kamloops" }).values.town, "Whitby");
+});
+
+test("Somewhere else stays when no town is typed", () => {
+  assert.equal(validate({ ...interest, town: "Somewhere else", townOther: "  " }).values.town, "Somewhere else");
+});
+
+test("rejects an overlong typed town", () => {
+  assert.deepEqual(validate({ ...interest, town: "Somewhere else", townOther: "x".repeat(61) }), { error: "too_long", field: "townOther" });
+});

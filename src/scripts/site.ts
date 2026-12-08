@@ -63,7 +63,10 @@ document.addEventListener("click", (e) => {
   // A trigger may also name the visitor's likely town (data-interest-town); otherwise leave it unchosen.
   const townSelect = sheet.querySelector<HTMLSelectElement>("select[name=town]");
   const town = trigger.dataset.interestTown;
-  if (townSelect) townSelect.value = town && [...townSelect.options].some((o) => o.value === town) ? town : "";
+  if (townSelect) {
+    townSelect.value = town && [...townSelect.options].some((o) => o.value === town) ? town : "";
+    townSelect.dispatchEvent(new Event("change"));
+  }
   sheet.showModal();
 });
 sheet?.addEventListener("click", (e) => {
@@ -88,7 +91,7 @@ function showError(form: HTMLFormElement, message: string, withEmail = false) {
   if (withEmail) {
     const email = form.querySelector<HTMLInputElement>("input[name=fallback]")?.value ?? "";
     const labels: Record<string, string> = {
-      program: "Program", town: "Town", for: "For", partnerType: "About",
+      program: "Program", town: "Town", townOther: "Town or city", for: "For", partnerType: "About",
       name: "Name", email: "Email", organization: "Organization",
       phone: "Phone", message: "Message",
     };
@@ -102,6 +105,16 @@ function showError(form: HTMLFormElement, message: string, withEmail = false) {
     link.textContent = email;
     status.append(" Open an email with your details addressed to ", link, " instead.");
   }
+}
+
+/* Interest forms: ask which town only when the visitor picks "Somewhere else". */
+for (const select of document.querySelectorAll<HTMLSelectElement>("select[data-town]")) {
+  const other = select.form?.querySelector<HTMLElement>("[data-town-other]");
+  if (!other) continue;
+  const sync = () => (other.hidden = select.value !== "Somewhere else");
+  select.addEventListener("change", sync);
+  select.form!.addEventListener("reset", () => setTimeout(sync));
+  sync();
 }
 
 /* Cloudflare Turnstile: load its script only on pages whose forms carry the widget. */

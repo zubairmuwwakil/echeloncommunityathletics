@@ -17,6 +17,8 @@ const LIMITS = {
   email: 160,
   program: 60,
   town: 60,
+  /** Typed by visitors who choose "Somewhere else" as their town. */
+  townOther: 60,
   for: 20,
   partnerType: 60,
   organization: 120,
@@ -55,6 +57,10 @@ export function validate(input) {
     if (raw.length > max) return { error: "too_long", field: key };
     v[key] = raw;
   }
+
+  // A typed town says where "Somewhere else" is; it replaces the placeholder everywhere downstream.
+  if (v.town === "Somewhere else" && v.townOther) v.town = v.townOther;
+  delete v.townOther;
 
   const required = ["name", "email"];
   if (kind === "interest") required.push("program", "town");
