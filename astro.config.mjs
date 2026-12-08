@@ -23,13 +23,17 @@ export default defineConfig({
       algorithm: "SHA-256",
       // Cloudflare Web Analytics is cookieless and counts every visit; Cloudflare injects its beacon.
       scriptDirective: {
-        resources: ["'self'", "https://static.cloudflareinsights.com", ...(analytics ? ["https://www.googletagmanager.com"] : [])],
+        // Turnstile's script is loaded by site.ts on pages with a form; its challenge runs in a frame (frame-src below).
+        resources: ["'self'", "https://static.cloudflareinsights.com", "https://challenges.cloudflare.com", ...(analytics ? ["https://www.googletagmanager.com"] : [])],
       },
       directives: [
         "default-src 'self'",
         `img-src 'self' data:${analytics ? " https://*.google-analytics.com" : ""}`,
         "font-src 'self'",
-        `connect-src 'self' https://cloudflareinsights.com${analytics ? " https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com" : ""}`,
+        // A GA4 property linked to Google Ads sends hits to analytics.google.com and www.google.com,
+        // which the *.analytics.google.com wildcard does not cover.
+        `connect-src 'self' https://cloudflareinsights.com${analytics ? " https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://www.googletagmanager.com" : ""}`,
+        "frame-src https://challenges.cloudflare.com",
         "form-action 'self'",
         "base-uri 'self'",
         "object-src 'none'",
