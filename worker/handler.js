@@ -7,7 +7,7 @@
 
 import { consentRecord } from "./consent.js";
 
-const KINDS = new Set(["interest", "partner", "contact"]);
+const KINDS = new Set(["interest", "request", "partner", "contact"]);
 const EMAIL = /^[^\s@<>"',;:\\]+@[^\s@<>"',;:\\]+\.[a-z]{2,}$/i;
 const MAX_BODY = 12_000;
 const MIN_ELAPSED_MS = 2500;
@@ -16,10 +16,14 @@ const LIMITS = {
   name: 80,
   email: 160,
   program: 60,
+  /** The town-request form's sport, e.g. "Pickleball". */
+  activity: 40,
   town: 60,
   /** Typed by visitors who choose "Somewhere else" as their town. */
   townOther: 60,
   for: 20,
+  /** Town-request form: venue, coaching and/or volunteering, joined with commas by the page. */
+  help: 80,
   partnerType: 60,
   organization: 120,
   phone: 40,
@@ -28,8 +32,10 @@ const LIMITS = {
 
 const LABELS = {
   program: "Program",
+  activity: "Activity",
   town: "Town",
   for: "For",
+  help: "Can help with",
   partnerType: "About",
   organization: "Organization",
   phone: "Phone",
@@ -64,6 +70,7 @@ export function validate(input) {
 
   const required = ["name", "email"];
   if (kind === "interest") required.push("program", "town");
+  if (kind === "request") required.push("town", "activity");
   if (kind === "partner") required.push("partnerType", "organization", "message");
   if (kind === "contact") required.push("message");
   for (const key of required) if (!v[key]) return { error: "missing", field: key };
@@ -77,6 +84,7 @@ export function validate(input) {
 export function compose({ kind, values }, env, now = new Date()) {
   const subjects = {
     interest: `Waitlist: ${values.program} (${values.town})`,
+    request: `Town request: ${values.activity} (${values.town})`,
     partner: `Partner inquiry: ${values.organization}`,
     contact: `Message from ${values.name}`,
   };

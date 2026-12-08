@@ -1,0 +1,88 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import InquiryForm from "../../components/InquiryForm.astro";
+import { seriesTowns, slugify } from "../../data/pickleball-towns";
+
+// Towns with a pickleball page today, the same list /programs/pickleball/ links to.
+const townsToday = [...seriesTowns].sort((a, b) => a.localeCompare(b));
+
+const needs = [
+  {
+    title: "A gym",
+    body: "Our programs run in school gymnasiums. A new location starts with a gym we can book every week of a season.",
+  },
+  {
+    title: "A coach",
+    body: "Each session starts with an hour of coaching, then an hour of games. A new location needs a coach who can lead it.",
+  },
+  {
+    title: "Enough interested players",
+    body: "A program runs only when enough people will come each week. Requests from your town are how we see that.",
+  },
+];
+---
+<Layout
+  title="Ask for Echelon in your town"
+  description="Echelon runs coached community sport in Durham Region and Port Hope, Ontario. Not in your town yet? Tell us where you are and what you'd play."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1 class="display">Ask for Echelon in your town.</h1>
+      <p class="lede">Echelon Community Athletics runs coached programs in Durham Region and Port Hope, Ontario. If you live somewhere else, we're not in your town yet. Tell us where you are and what you'd play, and your request counts when we choose where to go next.</p>
+      <div class="feature-actions">
+        <a class="btn btn-primary" href="#request">Ask for your town</a>
+        <a class="more" href="/programs/pickleball/">Near Durham or Port Hope? See pickleball sessions</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="needs-title">
+    <div class="section-head">
+      <h2 id="needs-title" class="h2">How a new location starts</h2>
+      <p class="lede">Three things have to come together in the same town.</p>
+    </div>
+    <ol class="how how-list">
+      {needs.map((n) => (
+        <li>
+          <h3>{n.title}</h3>
+          <p>{n.body}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="muted mt">If you can help with a gym, coaching or volunteering, say so in the form. A town that comes with a gym or a coach is easier to start.</p>
+  </section>
+
+  <section class="section-tight" aria-labelledby="today-title">
+    <div class="wrap">
+      <h2 id="today-title" class="h3">Where we run today</h2>
+      <p class="muted today-intro">Coached learn-to-play pickleball in school gyms in these towns. We're also gauging interest in camps, after-school sport, 55+ play and adult leagues across Durham Region.</p>
+      <ul class="places">
+        {townsToday.map((t) => (
+          <li><a href={`/programs/pickleball/${slugify(t)}/`}>{t}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-tight" id="request">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Not in your town yet</p>
+        <h2 class="h2">Tell us where you'd play.</h2>
+        <p class="lede mt">It takes a minute. Every request is counted by town.</p>
+        <div class="note-card mt-lg">
+          <h3>What happens next</h3>
+          <p>We read every request. We can't say when, or whether, a program will open in a particular town. If we plan one near you, we'll email you, and you can unsubscribe at any time.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <InquiryForm kind="request" id="request-form" />
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .today-intro { margin: 10px 0 20px; max-width: 680px; }
+  .places a { color: var(--ink); }
+</style>

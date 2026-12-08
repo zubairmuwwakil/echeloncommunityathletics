@@ -91,7 +91,8 @@ function showError(form: HTMLFormElement, message: string, withEmail = false) {
   if (withEmail) {
     const email = form.querySelector<HTMLInputElement>("input[name=fallback]")?.value ?? "";
     const labels: Record<string, string> = {
-      program: "Program", town: "Town", townOther: "Town or city", for: "For", partnerType: "About",
+      program: "Program", activity: "Activity", town: "Town", townOther: "Town or city", for: "For",
+      help: "Can help with", partnerType: "About",
       name: "Name", email: "Email", organization: "Organization",
       phone: "Phone", message: "Message",
     };
@@ -146,7 +147,9 @@ for (const form of document.querySelectorAll<HTMLFormElement>("form[data-inquiry
     }
 
     const button = form.querySelector<HTMLButtonElement>("button[type=submit]");
-    const data = Object.fromEntries(new FormData(form));
+    // Repeated names (the town request's "help" checkboxes) are sent as one comma-separated value.
+    const formData = new FormData(form);
+    const data = Object.fromEntries([...new Set(formData.keys())].map((key) => [key, formData.getAll(key).map(String).join(", ")]));
     const body = { ...data, kind: form.dataset.kind, elapsed: Date.now() - opened };
     button?.setAttribute("disabled", "");
     const status = form.querySelector<HTMLElement>(".form-status");

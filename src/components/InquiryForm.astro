@@ -1,9 +1,9 @@
 ---
-import { programs, towns, site } from "../data/site";
+import { programs, towns, site, activities, whoLabels } from "../data/site";
 import { INTEREST_CONSENT_TEXT } from "../../worker/consent.js";
 
 interface Props {
-  kind: "interest" | "partner" | "contact";
+  kind: "interest" | "request" | "partner" | "contact";
   id: string;
   partnerType?: string;
 }
@@ -19,9 +19,14 @@ const partnerTypes = [
   "Giving to the Play Fund",
   "Something else",
 ];
-const submitLabel = { interest: "Keep me posted", partner: "Send inquiry", contact: "Send message" }[kind];
+// The town-request form (/programs/request/) asks for activities Echelon runs or is gauging, by sport.
+const requestActivities = [...activities.filter((a) => a !== "Movement" && a !== "Events"), "Something else"];
+const requestHelp = ["A gym or venue", "Coaching", "Volunteering"];
+const optIn = kind === "interest" || kind === "request";
+const submitLabel = { interest: "Keep me posted", request: "Ask for Echelon", partner: "Send inquiry", contact: "Send message" }[kind];
 const done = {
   interest: ["You're on the list.", "We'll email you when this program has dates. One email, no spam."],
+  request: ["Request received.", "Thank you. We count every request by town when we decide where to go next. If we plan a program near you, we'll email you."],
   partner: ["Thanks. We'll be in touch.", "Someone from Echelon will reply within a few business days."],
   contact: ["Message sent.", "We'll reply by email, usually within a few business days."],
 }[kind];
@@ -37,6 +42,37 @@ const done = {
     </label>
   )}
 
+  {kind === "request" && (
+    <Fragment>
+      <div class="two">
+        <label class="field">
+          <span>Your town or city</span>
+          <input class="input" name="town" autocomplete="address-level2" required maxlength="60" placeholder="e.g. Kingston, ON" />
+        </label>
+        <label class="field">
+          <span>What would you play?</span>
+          <select class="input" name="activity" required>
+            {requestActivities.map((a) => <option>{a}</option>)}
+          </select>
+        </label>
+      </div>
+      <fieldset class="field">
+        <legend>Who's it for?</legend>
+        <div class="segmented">
+          {[whoLabels.adults, whoLabels.older, whoLabels.kids].map((w, i) => (
+            <label><input type="radio" name="for" value={w} checked={i === 0} /><span>{w}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset class="field help">
+        <legend>Could you help? <span class="hint">(optional)</span></legend>
+        {requestHelp.map((h) => (
+          <label class="check"><input type="checkbox" name="help" value={h} /><span>{h}</span></label>
+        ))}
+      </fieldset>
+    </Fragment>
+  )}
+
   {kind === "partner" && (
     <label class="field">
       <span>I'm reaching out about</span>
@@ -48,8 +84,8 @@ const done = {
 
   <div class="two">
     <label class="field">
-      <span>{kind === "interest" ? "First name" : "Name"}</span>
-      <input class="input" name="name" autocomplete={kind === "interest" ? "given-name" : "name"} required maxlength="80" />
+      <span>{optIn ? "First name" : "Name"}</span>
+      <input class="input" name="name" autocomplete={optIn ? "given-name" : "name"} required maxlength="80" />
     </label>
     <label class="field">
       <span>Email</span>
@@ -95,7 +131,7 @@ const done = {
     </Fragment>
   )}
 
-  {kind !== "interest" && (
+  {!optIn && (
     <label class="field">
       <span>{kind === "partner" ? "What do you have in mind?" : "Message"}</span>
       <textarea class="input" name="message" required maxlength="3000" rows="5"></textarea>
@@ -105,7 +141,7 @@ const done = {
   <label class="check">
     <input type="checkbox" name="consent" value="yes" required />
     <span>
-      {kind === "interest"
+      {optIn
         ? INTEREST_CONSENT_TEXT
         : "Echelon can use these details to reply to me."}{" "}
       <a href="/privacy/">Privacy</a>
@@ -131,4 +167,5 @@ const done = {
 
 <style>
   [data-town-other][hidden] { display: none; }
+  .help { gap: 10px; }
 </style>

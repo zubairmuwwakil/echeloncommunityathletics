@@ -245,3 +245,45 @@ test("Somewhere else stays when no town is typed", () => {
 test("rejects an overlong typed town", () => {
   assert.deepEqual(validate({ ...interest, town: "Somewhere else", townOther: "x".repeat(61) }), { error: "too_long", field: "townOther" });
 });
+
+const request = {
+  kind: "request",
+  name: "Lee",
+  email: "lee@example.com",
+  town: "Kingston, ON",
+  activity: "Pickleball",
+  for: "55+",
+  help: "Venue, Coaching",
+  consent: "yes",
+  elapsed: 9000,
+};
+
+test("a town request is emailed with its town, activity and offer of help", async () => {
+  const { sent, send } = capture();
+  const res = await handleInquiry(post(request), env, send);
+  assert.equal(res.status, 200);
+  assert.equal(sent[0].subject, "Town request: Pickleball (Kingston, ON)");
+  assert.match(sent[0].body, /Activity: Pickleball/);
+  assert.match(sent[0].body, /For: 55\+/);
+  assert.match(sent[0].body, /Can help with: Venue, Coaching/);
+  assert.match(sent[0].body, /via the request form/);
+});
+
+test("a town request needs a town and an activity, but not an offer of help", () => {
+  assert.equal(validate({ ...request, town: " " }).field, "town");
+  assert.equal(validate({ ...request, activity: "" }).field, "activity");
+  assert.equal(validate({ ...request, help: undefined }).kind, "request");
+});
+
+test("a town request is added to the audience with its own source", async () => {
+  const { added, subscribe } = audience();
+  await handleInquiry(post(request), env, capture().send, subscribe);
+  assert.equal(added.length, 1);
+  assert.equal(added[0].program, "town-request: Pickleball");
+  assert.equal(added[0].town, "Kingston, ON");
+  assert.equal(added[0].consentSource, "echeloncommunity.ca town request form");
+});
+
+test("rejects an overlong offer of help", () => {
+  assert.deepEqual(validate({ ...request, help: "x".repeat(81) }), { error: "too_long", field: "help" });
+});
