@@ -190,7 +190,7 @@ const jsonLd = {
           {hasCurrent ? (
             <a class="btn btn-primary" href="#sessions">See dates and venues</a>
           ) : (
-            <button class="btn btn-primary" type="button" data-interest="pickleball-learn">Join the interest list</button>
+            <button class="btn btn-primary" type="button" data-interest="pickleball-learn" data-interest-town={town}>Join the interest list</button>
           )}
           <a class="more" href="/programs/pickleball/">Pickleball in other towns</a>
         </div>
@@ -212,14 +212,14 @@ const jsonLd = {
         <div class="panel" data-no-current>
           <h3 class="h3">No sessions are open in {town} right now</h3>
           <p>Join the interest list and we'll email you when new {town} dates are set.</p>
-          <p class="mt"><button class="more" type="button" data-interest="pickleball-learn">Join the interest list</button></p>
+          <p class="mt"><button class="more" type="button" data-interest="pickleball-learn" data-interest-town={town}>Join the interest list</button></p>
         </div>
         </template>
       ) : (
         <div class="panel" data-no-current>
           <h3 class="h3">No sessions are open in {town} right now</h3>
           <p>Join the interest list and we'll email you when new {town} dates are set.</p>
-          <p class="mt"><button class="more" type="button" data-interest="pickleball-learn">Join the interest list</button></p>
+          <p class="mt"><button class="more" type="button" data-interest="pickleball-learn" data-interest-town={town}>Join the interest list</button></p>
         </div>
       )}
     </div>
@@ -295,7 +295,7 @@ const jsonLd = {
         <h2 class="h2">{hasCurrent ? "Want a different night or town?" : `Pickleball in ${town}, when it's back.`}</h2>
         <p class="lede">Tell us your closest town on the interest form. We use it to plan where to run the next sessions.</p>
         <div class="feature-actions">
-          <button class="btn btn-quiet" type="button" data-interest="pickleball-learn">Get pickleball updates</button>
+          <button class="btn btn-quiet" type="button" data-interest="pickleball-learn" data-interest-town={town}>Get pickleball updates</button>
           <a class="btn btn-quiet" href="/programs/pickleball/">All pickleball towns</a>
         </div>
       </div>

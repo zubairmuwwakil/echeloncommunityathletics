@@ -60,6 +60,10 @@ document.addEventListener("click", (e) => {
   const program = trigger.dataset.interest;
   const select = sheet.querySelector<HTMLSelectElement>("select[name=program]");
   if (select) select.value = program && [...select.options].some((o) => o.value === program) ? program : select.options[0].value;
+  // A trigger may also name the visitor's likely town (data-interest-town); otherwise leave it unchosen.
+  const townSelect = sheet.querySelector<HTMLSelectElement>("select[name=town]");
+  const town = trigger.dataset.interestTown;
+  if (townSelect) townSelect.value = town && [...townSelect.options].some((o) => o.value === town) ? town : "";
   sheet.showModal();
 });
 sheet?.addEventListener("click", (e) => {
