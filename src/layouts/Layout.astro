@@ -94,6 +94,7 @@ const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
             <h2>Programs</h2>
             <ul>
               <li><a href="/programs/pickleball/">Pickleball</a></li>
+              <li><a href="/guides/">Beginner guides</a></li>
               {lines.slice(1).map((l) => <li><a href={`/programs/?line=${l.id}`}>{l.name}</a></li>)}
             </ul>
           </div>
