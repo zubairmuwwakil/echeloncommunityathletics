@@ -53,6 +53,23 @@ const NEAR_PAIRS: [string, string][] = [
 export const nearbyTowns = (town: string) =>
   NEAR_PAIRS.flatMap(([a, b]) => (a === town ? [b] : b === town ? [a] : []));
 
+/**
+ * Nearby communities without their own Echelon venue that are within an easy drive
+ * (roughly 10–30 minutes) of an active venue town. Surfaced on the host town's page
+ * instead of creating thin placeholder pages for towns without venues.
+ */
+const SERVED_NEIGHBOURS: Record<string, string[]> = {
+  Pickering: ["Ajax", "Markham", "Whitchurch-Stouffville", "east Scarborough"],
+  Whitby: ["Brooklin", "Oshawa", "Ajax"],
+  Courtice: ["Oshawa"],
+  Bowmanville: ["Oshawa"],
+  "Port Hope": ["Cobourg"],
+  Uxbridge: ["Whitchurch-Stouffville"],
+  "Port Perry": ["Brooklin"],
+};
+
+export const nearbyCommunities = (town: string) => SERVED_NEIGHBOURS[town] ?? [];
+
 export interface TownInfo {
   town: string;
   slug: string;

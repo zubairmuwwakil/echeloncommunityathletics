@@ -9,6 +9,7 @@ import {
   slugify,
   townInfo,
   nearbyTowns,
+  nearbyCommunities,
   joinList,
   formatPriceRange,
   levelLabel,
@@ -57,6 +58,8 @@ const levelLines = ["Learn-to-Play", "Beginner", "Advanced Beginner"]
 const nearbyNames = joinList(nearby.map((t) => t.town));
 const learnNames = joinList(nearbyLearn.map((t) => t.town));
 const hasLearn = info.levels.includes("Learn-to-Play");
+const communities = nearbyCommunities(town);
+const communitiesText = joinList(communities);
 
 const faqs: { q: string; a: string }[] = [
   {
@@ -99,6 +102,14 @@ const faqs: { q: string; a: string }[] = [
     q: "Is Echelon a charity?",
     a: "Echelon Community Athletics Inc. is a federally incorporated not-for-profit. It is not a registered charity, so it can't issue charitable tax receipts.",
   },
+  ...(communities.length > 0
+    ? [
+        {
+          q: `I live in ${communitiesText} — can I join?`,
+          a: `Yes. The ${town} venues are a short drive from ${communitiesText}, and anyone is welcome. Register for an open session above on PB Social, or join the interest list with your town if you'd like Echelon to open a gym closer to home.`,
+        },
+      ]
+    : []),
   ...(nearby.length > 0
     ? [
         {
@@ -202,7 +213,7 @@ const jsonLd = {
     <div class="wrap">
       <div class="section-head">
         <h2 class="h2">Pickleball sessions in {town}</h2>
-        <p class="lede">{hasLearn ? `Learn to play pickleball in ${town}` : `Coached pickleball in ${town}`} with Echelon Community Athletics. Registration and payment are handled through PB Social.</p>
+        <p class="lede">{hasLearn ? `Learn to play pickleball in ${town}` : `Coached pickleball in ${town}`} with Echelon Community Athletics.{hasCurrent && communities.length > 0 ? ` Also a short drive from ${communitiesText}.` : ""} Registration and payment are handled through PB Social.</p>
       </div>
       <div data-has-current hidden={!hasCurrent}>
         <SeriesList series={info.current} attrs={{ "data-current-series": true }} />
@@ -246,6 +257,9 @@ const jsonLd = {
           <div><dt>Days</dt><dd>{joinList(info.days)}</dd></div>
           <div><dt>Levels</dt><dd>{joinList(info.levels.map(levelLabel))}</dd></div>
           <div class="wide"><dt>{info.venues.length === 1 ? "Venue" : "Venues"}</dt><dd>{joinList(info.venues)}</dd></div>
+          {communities.length > 0 && (
+            <div class="wide"><dt>Convenient from</dt><dd>{communitiesText}</dd></div>
+          )}
         </dl>
       </div>
     </section>
