@@ -48,3 +48,7 @@ export const guideHref = (slug: string) => `/guides/${slug}/`;
 
 /** Month and year the rules in these guides were last checked against the rulebook. */
 export const rulesCheckedOn = "December 2026";
+
+/** ISO dates for structured data. Update `guidesModified` whenever guide content changes. */
+export const guidesPublished = "2026-12-07";
+export const guidesModified = "2026-12-07";

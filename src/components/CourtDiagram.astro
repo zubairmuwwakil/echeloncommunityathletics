@@ -1,0 +1,107 @@
+---
+/**
+ * A pickleball court drawn to scale (10 units = 1 foot), seen from above, with
+ * the parts a beginner needs named. Portrait so the labels stay readable on phones.
+ */
+interface Props {
+  /** Show the diagonal serve from the bottom team's right service court. */
+  serve?: boolean;
+  caption?: string;
+}
+const { serve = true, caption } = Astro.props;
+const id = `court-${Math.random().toString(36).slice(2, 8)}`;
+
+// Court: 20 ft wide (x 30–230), 44 ft long (y 50–490). Net at y 270; kitchen lines 7 ft either side.
+const L = 30, R = 230, T = 50, B = 490, NET = 270, KT = 200, KB = 340, MID = 130;
+---
+<figure class="court">
+  <svg viewBox="0 0 480 540" role="img" aria-labelledby={`${id}-t ${id}-d`}>
+    <title id={`${id}-t`}>Pickleball court from above</title>
+    <desc id={`${id}-d`}>
+      A rectangle 20 feet wide and 44 feet long with a net across the middle. On each side of the net is a 7-foot
+      kitchen, or non-volley zone. Behind each kitchen, a centreline splits the area into right and left service courts.
+      {serve && " An arrow shows a serve going diagonally from behind one baseline into the opposite service court."}
+    </desc>
+
+    <rect class="surface" x={L} y={T} width={R - L} height={B - T} />
+    <rect class="kitchen" x={L} y={KT} width={R - L} height={KB - KT} />
+
+    <g class="lines">
+      <rect x={L} y={T} width={R - L} height={B - T} />
+      <line x1={L} y1={KT} x2={R} y2={KT} />
+      <line x1={L} y1={KB} x2={R} y2={KB} />
+      <line x1={MID} y1={T} x2={MID} y2={KT} />
+      <line x1={MID} y1={KB} x2={MID} y2={B} />
+    </g>
+    <line class="net" x1={L - 12} y1={NET} x2={R + 12} y2={NET} />
+
+    <g class="zone">
+      <text x={182} y={NET - 34}>Kitchen</text>
+      <text class="sub" x={182} y={NET - 17}>non-volley zone</text>
+      <text x={78} y={NET + 30}>Kitchen</text>
+      <text class="sub" x={78} y={NET + 47}>non-volley zone</text>
+    </g>
+
+    <g class="zone court-names">
+      <text x={80} y={78}>Right</text>
+      <text x={180} y={78}>Left</text>
+      <text x={80} y={390}>Left</text>
+      <text x={200} y={390}>Right</text>
+    </g>
+
+    {serve && (
+      <g class="serve">
+        <line x1={190} y1={508} x2={88} y2={136} marker-end={`url(#${id}-arrow)`} />
+        <circle cx={190} cy={512} r={7} />
+        <text x={206} y={520}>Server</text>
+        <defs>
+          <marker id={`${id}-arrow`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" />
+          </marker>
+        </defs>
+      </g>
+    )}
+
+    <g class="callouts">
+      <line x1={R} y1={T} x2={258} y2={T} /><text x={264} y={T + 5}>Baseline</text>
+      <line x1={MID} y1={100} x2={258} y2={100} /><text x={264} y={105}>Centreline</text>
+      <line x1={R} y1={160} x2={258} y2={160} /><text x={264} y={165}>Sideline</text>
+      <line x1={R} y1={KT} x2={258} y2={KT} /><text x={264} y={KT + 5}>Kitchen line</text>
+      <text class="note" x={264} y={KT + 23}>(part of the kitchen)</text>
+      <line x1={R + 12} y1={NET} x2={258} y2={NET} /><text x={264} y={NET + 5}>Net</text>
+      <text class="note" x={264} y={NET + 23}>34 in (86 cm) in the middle,</text>
+      <text class="note" x={264} y={NET + 41}>36 in (91 cm) at the sides</text>
+      <path class="bracket" d={`M240 ${NET + 3} h6 V${KB} h-6`} />
+      <text class="note" x={258} y={KB + 20}>Kitchen: 7 ft (2.13 m) deep</text>
+      <line x1={R} y1={B} x2={258} y2={B} /><text x={264} y={B + 5}>Baseline</text>
+    </g>
+
+    <g class="dims">
+      <text x={MID} y={T - 18}>20 ft (6.10 m)</text>
+      <text x={L - 14} y={(T + B) / 2} transform={`rotate(-90 ${L - 14} ${(T + B) / 2})`}>44 ft (13.41 m)</text>
+    </g>
+  </svg>
+  <figcaption>{caption ?? "Right and left service courts are named from the point of view of a player facing the net, so each team's right court is diagonally opposite the other team's right court."}</figcaption>
+</figure>
+
+<style>
+  .court { margin: 24px 0 0; max-width: 480px; }
+  .court svg { width: 100%; height: auto; overflow: visible; }
+  .surface { fill: var(--pickleball-tint); }
+  .kitchen { fill: var(--events-tint); }
+  .lines { fill: none; stroke: var(--ink); stroke-width: 2; }
+  .net { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+  text { font-family: var(--font); fill: var(--ink); font-size: 15px; }
+  .zone text { text-anchor: middle; font-weight: 700; }
+  .zone .sub { font-weight: 500; font-size: 12.5px; fill: var(--ink-2); }
+  .court-names text { font-size: 14px; font-weight: 650; fill: var(--ink-2); }
+  .callouts line { stroke: var(--ink-3); stroke-width: 1; }
+  .callouts text { fill: var(--ink); font-size: 14px; font-weight: 600; }
+  .callouts .note { fill: var(--ink-2); font-weight: 400; font-size: 13px; }
+  .bracket { fill: none; stroke: var(--ink-3); stroke-width: 1; }
+  .dims text { text-anchor: middle; fill: var(--ink-3); font-size: 13px; font-weight: 600; }
+  .serve line { stroke: var(--leagues); stroke-width: 2.5; stroke-dasharray: 7 5; }
+  .serve circle, .serve path { fill: var(--leagues); }
+  .serve text { font-size: 14px; font-weight: 650; fill: var(--leagues); }
+  figcaption { margin-top: 10px; font-size: 14px; color: var(--ink-3); }
+</style>

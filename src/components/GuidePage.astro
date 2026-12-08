@@ -5,7 +5,8 @@
  */
 import Layout from "../layouts/Layout.astro";
 import GuideNextStep from "./GuideNextStep.astro";
-import { guides, guideHref, rulesCheckedOn } from "../data/guides";
+import { site } from "../data/site";
+import { guides, guideHref, rulesCheckedOn, guidesPublished, guidesModified } from "../data/guides";
 
 interface Props {
   slug: string;
@@ -21,8 +22,36 @@ interface Props {
 
 const { slug, title, description, h1, lede, rules = false } = Astro.props;
 const others = guides.filter((g) => g.slug !== slug);
+
+const url = new URL(guideHref(slug), site.url).href;
+const echelon = { "@type": "SportsOrganization", name: site.legalName, url: site.url };
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      headline: h1,
+      description,
+      url,
+      mainEntityOfPage: url,
+      inLanguage: "en-CA",
+      datePublished: guidesPublished,
+      dateModified: guidesModified,
+      author: echelon,
+      publisher: echelon,
+      about: { "@type": "Thing", name: "Pickleball" },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Pickleball guides", item: new URL("/guides/", site.url).href },
+        { "@type": "ListItem", position: 2, name: h1, item: url },
+      ],
+    },
+  ],
+};
 ---
-<Layout title={title} description={description}>
+<Layout title={title} description={description} jsonLd={jsonLd}>
   <section class="page-head">
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/guides/">Pickleball guides</a></nav>
