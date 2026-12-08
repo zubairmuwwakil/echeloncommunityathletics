@@ -1,0 +1,91 @@
+---
+import GuidePage from "../../components/GuidePage.astro";
+---
+<GuidePage
+  slug="pickleball-scoring"
+  title="Pickleball scoring explained, with a worked example"
+  description="How pickleball scoring works: what the three numbers mean, why games start at 0–0–2, and a rally-by-rally example. Plus singles and rally scoring."
+  h1="Pickleball scoring, explained"
+  lede="In doubles, only the serving team can score, and the server calls three numbers before each serve: their team's score, the other team's score, and 1 or 2 for first or second server. Games usually go to 11, and you must win by 2."
+  rules
+>
+  <h2>The three numbers</h2>
+  <table>
+    <caption>Reading a doubles score call</caption>
+    <thead><tr><th scope="col">Call</th><th scope="col">Serving team</th><th scope="col">Receiving team</th><th scope="col">Server</th></tr></thead>
+    <tbody>
+      <tr><td class="call">0–0–2</td><td>0</td><td>0</td><td>Start of the game (see below)</td></tr>
+      <tr><td class="call">4–2–1</td><td>4</td><td>2</td><td>First server</td></tr>
+      <tr><td class="call">4–2–2</td><td>4</td><td>2</td><td>Second server</td></tr>
+      <tr><td class="call">7–10–1</td><td>7</td><td>10</td><td>First server; the other team needs one more point</td></tr>
+    </tbody>
+  </table>
+  <p>The server's own team always comes first. So the same game can be “4–2” when one team serves and “2–4” when the other does.</p>
+
+  <h2>The rules behind the numbers</h2>
+  <ul>
+    <li><strong>Only the serving team scores.</strong> If the receiving team wins a rally, nobody gets a point; the receivers just move closer to getting the serve.</li>
+    <li><strong>Win a rally while serving:</strong> your team gets a point, and the server swaps sides with their partner and serves again, now from the other side.</li>
+    <li><strong>Lose a rally while serving:</strong> no points change. If you were the first server, your partner serves next from wherever they are standing. If you were the second server, the serve passes to the other team. That handover is called a <strong>side out</strong>.</li>
+    <li><strong>After a side out,</strong> the player standing on the right side, according to their team's score, is the first server.</li>
+    <li><strong>Receivers don't swap sides.</strong> Only the serving team switches, and only after winning a point.</li>
+  </ul>
+
+  <h2>Why games start at 0–0–2</h2>
+  <p>Serving is the only way to score, so serving first is an advantage. To even it out, the team that serves first gets only one server in its first turn instead of two. Calling the start “0–0–2” treats that player as if they were already the second server: when they lose a rally, the serve goes straight to the other team.</p>
+
+  <h2 id="example">Worked example: calling the score rally by rally</h2>
+  <p>Ana and Ben play Chloe and Dev. Ana and Ben serve first, and Ana starts on the right.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">Rally</th><th scope="col">Server</th><th scope="col">Call</th><th scope="col">Result</th><th scope="col">What happens next</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Ana, from the right</td><td class="call">0–0–2</td><td>Ana &amp; Ben win</td><td>They score 1. Ana and Ben swap sides; Ana serves again, now from the left.</td></tr>
+        <tr><td>2</td><td>Ana, from the left</td><td class="call">1–0–2</td><td>Chloe &amp; Dev win</td><td>Side out. Ana was the only server this turn, so the serve passes to Chloe and Dev.</td></tr>
+        <tr><td>3</td><td>Chloe, from the right</td><td class="call">0–1–1</td><td>Chloe &amp; Dev win</td><td>They score 1. Chloe and Dev swap sides; Chloe serves again from the left.</td></tr>
+        <tr><td>4</td><td>Chloe, from the left</td><td class="call">1–1–1</td><td>Ana &amp; Ben win</td><td>No point. Dev becomes the second server, serving from the right, where Dev now stands.</td></tr>
+        <tr><td>5</td><td>Dev, from the right</td><td class="call">1–1–2</td><td>Ana &amp; Ben win</td><td>Side out. The serve goes back to Ana and Ben.</td></tr>
+        <tr><td>6</td><td>Ben, from the right</td><td class="call">1–1–1</td><td>…</td><td>Ben serves first this time, because Ben is the one standing on the right.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Notice two things. In rally 3 Chloe calls “0–1”, her team's score first. And in rally 6 the first server is Ben, not Ana: after a side out, whoever should be on the right by the score serves first.</p>
+
+  <h2>How to check you're on the right side</h2>
+  <p>In doubles, remember who served first for your team at the start of the game. When your team's score is even (0, 2, 4…), that player should be on the right side; when it's odd, on the left. In the example, Ana started, Ana &amp; Ben have 1 point (odd), and in rally 6 Ana is on the left. If the positions don't match the score, someone is standing on the wrong side.</p>
+
+  <h2>Winning a game</h2>
+  <p>Most games go to 11 points, and you must win by 2: at 10–10 keep playing until one team leads by two. Tournaments also use single games to 15 or 21, and matches that are best two out of three games. In tournaments, teams switch ends partway through a deciding game, at 6 points in a game to 11; recreational groups usually just switch between games, if at all.</p>
+
+  <h2 id="singles">Singles scoring</h2>
+  <p>Singles works the same way, with two differences:</p>
+  <ul>
+    <li><strong>Two numbers, not three.</strong> There's only one server, so the call is the server's score, then the receiver's: “5–3”.</li>
+    <li><strong>Your score tells you where to serve.</strong> Serve from the right when your score is even, from the left when it's odd. Lose a rally on your serve and it's a side out.</li>
+  </ul>
+
+  <h2 id="rally">Rally scoring</h2>
+  <p>Rally scoring is an optional format in the rulebook, still marked provisional while USA Pickleball studies it. Some leagues and events use it.</p>
+  <ul>
+    <li><strong>Every rally scores a point</strong> for whoever wins it, whichever team served.</li>
+    <li><strong>The call is two numbers,</strong> server's score first, in singles and doubles.</li>
+    <li><strong>In doubles, only one partner serves per turn.</strong> Lose a rally and the serve goes straight to the other team, starting with their player on the right according to their score. The server still switches sides after each point won.</li>
+    <li><strong>Game length is set by the event.</strong> Games to 11, 15 or 21 are common, and since 2026 the receiving team can win the game on a rally it didn't serve.</li>
+  </ul>
+
+  <h2>Common questions</h2>
+  <div class="faq">
+    <details>
+      <summary>Can the receiving team score a point?</summary>
+      <p>Not in traditional side-out scoring. The receiving team has to win the serve first. In rally scoring, yes: every rally gives someone a point.</p>
+    </details>
+    <details>
+      <summary>Who calls the score?</summary>
+      <p>In recreational play, the server calls it out loud before serving, so both teams can hear it. If anyone disagrees, sort it out before the serve.</p>
+    </details>
+    <details>
+      <summary>What if we forget the score?</summary>
+      <p>Work back from the positions. The player who started serving for each team is on the right when their team's score is even. If you can't agree, many groups replay from the last score everyone agrees on.</p>
+    </details>
+  </div>
+</GuidePage>

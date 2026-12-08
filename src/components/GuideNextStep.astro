@@ -1,0 +1,25 @@
+---
+/** The one next step at the end of each guide: local sessions, or the interest list for everyone else. */
+---
+<section class="wrap guide-next" aria-labelledby="next-title">
+  <h2 id="next-title" class="h3">Want to learn with a coach?</h2>
+  <div class="next-grid">
+    <div class="note-card">
+      <h3>Near Durham Region, Ontario</h3>
+      <p>Echelon runs coached learn-to-play pickleball in school gyms across Durham Region: an hour of coaching, then an hour of games.</p>
+      <p><a class="more" href="/programs/pickleball/">See beginner sessions</a></p>
+    </div>
+    <div class="note-card">
+      <h3>Somewhere else in Canada</h3>
+      <p>We don't run programs outside Durham yet. Join the interest list and choose “Somewhere else” as your town. Interest from outside Durham helps us decide where to go next.</p>
+      <p><button class="more" type="button" data-interest="pickleball-learn">Join the interest list</button></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .guide-next { margin-top: clamp(56px, 8vw, 88px); }
+  .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; max-width: 900px; }
+  .next-grid .note-card p:last-child { margin-top: 14px; }
+  @media (max-width: 720px) { .next-grid { grid-template-columns: 1fr; } }
+</style>

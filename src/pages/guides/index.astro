@@ -1,0 +1,66 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import GuideNextStep from "../../components/GuideNextStep.astro";
+import { guides, guideHref, rulesCheckedOn } from "../../data/guides";
+
+const start = ["what-is-pickleball", "how-to-play-pickleball", "pickleball-for-beginners"];
+const reference = ["pickleball-rules", "pickleball-scoring", "pickleball-kitchen-rules"];
+const pick = (slugs: string[]) => slugs.map((s) => guides.find((g) => g.slug === s)!);
+---
+<Layout
+  title="Pickleball guides for beginners"
+  description="Plain-language pickleball guides for new players: what the game is, how to play, the rules, scoring and the kitchen. From a Canadian not-for-profit."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <h1 class="display">Pickleball guides for beginners</h1>
+      <p class="lede">Short, plain explanations of pickleball for people who have never played. Start with how the game works, then keep the rules and scoring guides open on your phone for your first few games.</p>
+    </div>
+  </section>
+
+  <section class="wrap">
+  <div class="hub">
+    <h2 class="h3">New to the game? Start here</h2>
+    <ol class="hub-list">
+      {pick(start).map((g) => (
+        <li><a href={guideHref(g.slug)}><b>{g.name}</b><span>{g.blurb}</span></a></li>
+      ))}
+    </ol>
+
+    <h2 class="h3">Look it up mid-game</h2>
+    <ul class="hub-list">
+      {pick(reference).map((g) => (
+        <li><a href={guideHref(g.slug)}><b>{g.name}</b><span>{g.blurb}</span></a></li>
+      ))}
+    </ul>
+
+    <div class="prose about-guides">
+      <h2>About these guides</h2>
+      <p>Echelon Community Athletics is a Canadian not-for-profit that runs coached learn-to-play pickleball in Durham Region, Ontario. We wrote these guides for the questions almost every new player has: where do I stand, why can't I hit it out of the air, and what do those three numbers mean?</p>
+      <p>The rules here follow the USA Pickleball Official Rulebook, which Pickleball Canada uses for play in Canada. We checked them in {rulesCheckedOn}. We describe doubles with traditional side-out scoring unless a section says otherwise, because it is still the most common format in recreational play.</p>
+    </div>
+  </div>
+  </section>
+
+  <GuideNextStep />
+</Layout>
+
+<style>
+  .hub { max-width: 860px; }
+  .hub h2 + .hub-list { margin-top: 16px; }
+  .hub-list + h2 { margin-top: clamp(40px, 6vw, 56px); }
+  .hub-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .hub-list a {
+    display: grid;
+    gap: 4px;
+    padding: 20px 24px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    color: var(--ink);
+  }
+  .hub-list a:hover { text-decoration: none; box-shadow: var(--shadow); }
+  .hub-list b { font-size: 20px; letter-spacing: -0.02em; color: var(--link); }
+  .hub-list span { color: var(--ink-2); font-size: 16px; }
+  .about-guides { margin-top: clamp(16px, 3vw, 24px); }
+</style>

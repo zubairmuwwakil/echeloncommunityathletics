@@ -1,0 +1,96 @@
+---
+/**
+ * Shell for one beginner guide: heading with a direct answer, the article,
+ * one honest next step, and links to the other guides.
+ */
+import Layout from "../layouts/Layout.astro";
+import GuideNextStep from "./GuideNextStep.astro";
+import { guides, guideHref, rulesCheckedOn } from "../data/guides";
+
+interface Props {
+  slug: string;
+  /** The <title> text before the site name. */
+  title: string;
+  description: string;
+  h1: string;
+  /** The direct answer: shown under the heading, first thing a reader sees. */
+  lede: string;
+  /** Whether the page states rules, so it should say when they were checked. */
+  rules?: boolean;
+}
+
+const { slug, title, description, h1, lede, rules = false } = Astro.props;
+const others = guides.filter((g) => g.slug !== slug);
+---
+<Layout title={title} description={description}>
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/guides/">Pickleball guides</a></nav>
+      <h1 class="display guide-title">{h1}</h1>
+      <p class="lede">{lede}</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+  <article class="prose guide">
+    <slot />
+    {rules && (
+      <p class="checked">
+        Rules checked against the USA Pickleball Official Rulebook, which Pickleball Canada uses, in {rulesCheckedOn}. Local
+        clubs and casual games sometimes play house rules; when in doubt, agree on them before you start.
+      </p>
+    )}
+  </article>
+  </div>
+
+  <GuideNextStep />
+
+  <nav class="wrap guide-more" aria-labelledby="more-title">
+    <h2 id="more-title" class="h3">More beginner guides</h2>
+    <ul>
+      {others.map((g) => (
+        <li><a href={guideHref(g.slug)}>{g.name}</a> <span>{g.blurb}</span></li>
+      ))}
+    </ul>
+  </nav>
+</Layout>
+
+<style>
+  .crumbs { font-size: 15px; font-weight: 600; margin-bottom: 14px; }
+  .crumbs a { color: var(--ink-3); }
+  .guide-title { font-size: clamp(38px, 5.6vw, 64px); max-width: 16ch; text-wrap: balance; }
+
+  .guide :global(h2) { scroll-margin-top: 80px; }
+  .guide :global(h3) { font-size: 19px; letter-spacing: -0.015em; margin: 28px 0 8px; }
+  .guide :global(h2 + h3) { margin-top: 12px; }
+  .guide :global(ol) { padding-left: 22px; }
+  .guide :global(ol li + li) { margin-top: 8px; }
+  .guide :global(:is(ul, ol, table, .note-card, dl)) { margin-top: 14px; }
+  .guide :global(:is(ul, ol, table, .note-card, dl) + p) { margin-top: 14px; }
+  .guide :global(strong) { color: var(--ink); }
+
+  .guide :global(.answer) { font-size: 18px; color: var(--ink); }
+  .guide :global(strong.ok) { color: var(--pickleball); }
+  .guide :global(strong.no) { color: var(--leagues); }
+
+  .guide :global(table) { width: 100%; border-collapse: collapse; font-size: 16px; }
+  .guide :global(caption) { text-align: left; font-weight: 650; color: var(--ink); padding-bottom: 8px; }
+  .guide :global(:is(th, td)) { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+  .guide :global(th) { color: var(--ink); font-weight: 650; }
+  .guide :global(td) { color: var(--ink-2); }
+  .guide :global(thead th) { font-size: 14px; color: var(--ink-3); border-bottom-color: var(--line-strong); }
+  .guide :global(.table-scroll) { overflow-x: auto; margin-top: 14px; }
+  .guide :global(.table-scroll table) { margin-top: 0; min-width: 480px; }
+  .guide :global(td.call) { font-weight: 700; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+
+  .guide :global(.faq) { margin-top: 14px; }
+  .guide :global(.faq summary) { font-size: 18px; }
+
+  .checked { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-3); }
+
+  .guide-more { margin-top: clamp(48px, 7vw, 72px); }
+  .guide-more ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; max-width: 720px; }
+  .guide-more a { font-weight: 650; }
+  .guide-more span { display: block; color: var(--ink-2); font-size: 15px; }
+</style>
