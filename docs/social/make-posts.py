@@ -37,3 +37,9 @@ towns=[("4","bowmanville","Bowmanville","Mondays","Charles Bowman Public School"
 for n,slug,t,day,venue,time,when in towns:
     extra = '<p style="font-size:36px;margin-top:40px;color:#a7d48f">Also: Pickering · Newcastle · Uxbridge</p>' if slug=="whitby" else ''
     page(top+f'<div class="main"><p style="margin:0 0 10px;color:#a7d48f;font-weight:700">Pickleball in</p><h1 style="font-size:130px">{t}</h1><p style="color:#fff;font-weight:800;font-size:56px">{day} · {time}</p><p>{venue}<br>{when}</p>{extra}</div><div class="foot">Link in bio for the schedule</div>'+BARS,f"post{n}-{slug}.png")
+
+# Pre-season reminders (schedule checked 12 Dec 2026)
+WEEK = [("Mon","Bowmanville · Pickering"),("Tue","Port Perry"),("Wed","Uxbridge"),("Thu","Courtice · Whitby"),("Fri","Newcastle")]
+rows = "".join(f'<div style="display:flex;gap:30px;font-size:46px;padding:18px 0;border-top:2px solid #2a5a4c"><b style="width:120px;color:#a7d48f">{d}</b><span>{t}</span></div>' for d,t in WEEK)
+for slug,h,sub in [("reminder-dec28","Winter season starts Jan 4","Learn-to-play and beginner pickleball, Jan–Feb 2027"),("reminder-jan2","We start this Monday","Register before your first night")]:
+    page(top+f'<div class="main"><h1 style="font-size:100px">{h}</h1><p style="margin:24px 0 40px">{sub}</p>{rows}</div><div class="foot">Link in bio to register</div>'+BARS,f"{slug}.png")
