@@ -1,7 +1,7 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
 import Glyph from "../../../components/Glyph.astro";
-import { programs } from "../../../data/site";
+import { programs, site } from "../../../data/site";
 import { pickleballLocalDate, pickleballSeries } from "../../../data/pickleball-series";
 import { seriesTowns, townInfo, joinList, levelLabel } from "../../../data/pickleball-towns";
 
@@ -52,6 +52,7 @@ const faqs: { q: string; a: string; verify?: string }[] = [
       <div class="section-head">
         <h2 class="h2">Current pickleball programs</h2>
         <p class="lede">Organized by Echelon Community Athletics. Learn-to-play sessions are led by Zubair Muwwakil, a Pickleball Canada–certified coach. Registration and payment are handled through PB Social.</p>
+        <p class="mt"><a class="btn btn-primary" href={site.scheduleUrl}>See the full schedule</a></p>
       </div>
       <div class="series-grid">
         {currentSeries.map((series) => (
