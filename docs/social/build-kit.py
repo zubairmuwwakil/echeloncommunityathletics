@@ -54,7 +54,7 @@ Bring comfortable clothes, clean indoor court shoes and a water bottle. """+BIO,
 Check which slot suits you at the link in our bio.""",
   tags="#Bowmanville #Clarington #DurhamRegion #DurhamPickleball #PickleballOntario #LearnToPlay #BeginnerPickleball"),
  dict(n=5, title="Session night: nets and shoes", kind="Photo",
-  visual="Shoot before or between games, so nobody's face is the subject. Wide shot of a gym with nets up and lines taped, then a close shot of paddles and balls on a bench or a row of court shoes along the sideline. Portrait 4:5, shot from chest height. Natural light from the gym is fine.",
+  visual="Use your photos: lead with the three paddles on a gym bag (private/photos/picks/post5-a-paddles-closeup), then the wide gym shot down the net line (post5-b-net-wide-gym). No faces to clear. Crop to 4:5. Make it a 2-photo carousel.",
   caption="""Session night starts before the first serve 🏫
 
 Nets up, lines down, paddles ready. Every week, a school gym becomes a pickleball court.
@@ -84,7 +84,7 @@ Pick your slot at the link in our bio.""",
 Find the right slot at the link in our bio.""",
   tags="#Courtice #Clarington #Oshawa #DurhamRegion #DurhamPickleball #PickleballOntario #LearnToPlay #BeginnerPickleball"),
  dict(n=8, title="Session night: the crowd", kind="Photo",
-  visual="Shoot at the end of a night, with players' OK. Ask a group at the net to hold their paddles up, or catch a doubles rally from behind the baseline (backs and paddles, no faces needed). Portrait 4:5, shot from chest height. Say “Is it OK if I post this?” before you put it up, and tag only people who ask to be tagged.",
+  visual="Use a group photo at the net: private/photos/picks/post8-a-group-at-net (liveliest) or post8-d-group-bright (clear school sign behind the group). Each shows 10–25 recognizable people, so get everyone's OK before posting, and take it down if someone asks. Crop to 4:5 or post as a 5:4 landscape.",
   caption="""This is what it's about 🧡
 
 Neighbours meeting at the net, laughing at the one that clipped the tape, going home a little more active than they arrived.
