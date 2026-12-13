@@ -145,5 +145,32 @@
     }
     document.addEventListener("click", followRegistration);
     document.addEventListener("auxclick", followRegistration);
+
+    // A real read of a guide or program page: 45 seconds with the tab in view and most of the page
+    // scrolled. Sent once per page view. Google Ads uses it as an early sign that an ad reached the
+    // right person, since sign-ups and registrations are too rare to steer bidding on their own.
+    if (/^\/(guides|programs)\//.test(window.location.pathname)) {
+      let seconds = 0;
+      let deepest = 0;
+      let sent = false;
+      const check = () => {
+        if (sent || seconds < 45 || deepest < 0.6) return;
+        sent = true;
+        window.clearInterval(timer);
+        track("engaged_read", { page_path: window.location.pathname });
+      };
+      const timer = window.setInterval(() => {
+        if (document.visibilityState !== "visible") return;
+        seconds += 1;
+        check();
+      }, 1000);
+      const measure = () => {
+        const room = document.documentElement.scrollHeight - window.innerHeight;
+        deepest = Math.max(deepest, room > 0 ? window.scrollY / room : 1);
+        check();
+      };
+      window.addEventListener("scroll", measure, { passive: true });
+      measure();
+    }
   }
 </script>
