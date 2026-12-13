@@ -146,31 +146,23 @@
     document.addEventListener("click", followRegistration);
     document.addEventListener("auxclick", followRegistration);
 
-    // A real read of a guide or program page: 45 seconds with the tab in view and most of the page
-    // scrolled. Sent once per page view. Google Ads uses it as an early sign that an ad reached the
-    // right person, since sign-ups and registrations are too rare to steer bidding on their own.
-    if (/^\/(guides|programs)\//.test(window.location.pathname)) {
-      let seconds = 0;
-      let deepest = 0;
-      let sent = false;
-      const check = () => {
-        if (sent || seconds < 45 || deepest < 0.6) return;
-        sent = true;
-        window.clearInterval(timer);
+    // A guide or program page read through to the end of its content. Sent once per page view.
+    // It is defined by the content reached, not by time on the page: Ad Grants only accepts
+    // engagement with content as a conversion, and Google Ads uses this as an early sign that an
+    // ad reached the right person while sign-ups and registrations are still rare.
+    const content = document.querySelector("main");
+    if (content && /^\/(guides|programs)\//.test(window.location.pathname)) {
+      // The reader has to pass through the page: a link or restored position that lands at the
+      // bottom is one scroll event at the end, which is not a read.
+      let passedThrough = false;
+      const onScroll = () => {
+        const bottom = content.getBoundingClientRect().bottom;
+        if (bottom > window.innerHeight * 1.5) passedThrough = true;
+        if (!passedThrough || bottom > window.innerHeight) return;
+        window.removeEventListener("scroll", onScroll);
         track("engaged_read", { page_path: window.location.pathname });
       };
-      const timer = window.setInterval(() => {
-        if (document.visibilityState !== "visible") return;
-        seconds += 1;
-        check();
-      }, 1000);
-      const measure = () => {
-        const room = document.documentElement.scrollHeight - window.innerHeight;
-        deepest = Math.max(deepest, room > 0 ? window.scrollY / room : 1);
-        check();
-      };
-      window.addEventListener("scroll", measure, { passive: true });
-      measure();
+      window.addEventListener("scroll", onScroll, { passive: true });
     }
   }
 </script>
