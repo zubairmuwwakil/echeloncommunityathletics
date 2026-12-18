@@ -50,10 +50,10 @@ rows = "".join(f'<div style="display:flex;gap:30px;font-size:46px;padding:18px 0
 for slug,h,sub in [("reminder-dec28","Winter season starts Jan 4","Learn-to-play and beginner pickleball, Jan–Feb 2027"),("reminder-jan2","We start this Monday","Register before your first night")]:
     page(top+f'<div class="main"><h1 style="font-size:100px">{h}</h1><p style="margin:24px 0 40px">{sub}</p>{rows}</div><div class="foot">Link in bio to register</div>'+BARS,f"{slug}.png")
 
-# Playbook town cards (schedule checked 18 Dec 2026). These say how many nights and when they
-# start, as the schedule does, because the six-night seasons end before the eight-night ones.
+# Playbook town cards (schedule checked 18 Dec 2026). Newcastle plays six nights spread between
+# its first and last dates, so its card gives the range rather than "from".
 more_towns=[("pickering","Pickering","Mondays","Altona Forest Public School","8–10 p.m.","8 nights from Jan 4 · $215"),
-("newcastle","Newcastle","Fridays","Newcastle Public School","6–8 p.m.","6 nights from Jan 8 · $161"),
+("newcastle","Newcastle","Fridays","Newcastle Public School","6–8 p.m.","6 nights, Jan 8 – Feb 26 · $161"),
 ("uxbridge","Uxbridge","Wednesdays","Scott Central Public School","8:15–10 p.m.","8 nights from Jan 6 · $215")]
 for slug,t,day,venue,time,when in more_towns:
     page(top+f'<div class="main"><p style="margin:0 0 10px;color:#a7d48f;font-weight:700">Pickleball in</p><h1 style="font-size:130px">{t}</h1><p style="color:#fff;font-weight:800;font-size:56px">{day} · {time}</p><p>{venue}<br>{when}</p></div><div class="foot">Link in bio for the schedule</div>'+BARS,f"town-{slug}.png")
@@ -62,7 +62,7 @@ for slug,t,day,venue,time,when in more_towns:
 tips=[("serve","Serve underhand, diagonally.","The ball has to land in the service box across from you, past the kitchen."),
 ("two-bounce","Let it bounce once on each side.","After the serve, the ball must bounce once on each side before anyone hits it out of the air."),
 ("kitchen","No volleys in the kitchen.","You can’t hit the ball out of the air while touching the 7-foot zone by the net, or its line."),
-("scoring","Three numbers before every serve.","Your score, their score, then server 1 or 2. Games usually go to 11, win by 2."),
+("scoring","Three numbers before every serve.","In doubles: your score, their score, then server 1 or 2. Games usually go to 11, win by 2."),
 ("first-night","Your first night.","Bring clean indoor court shoes, water, and a paddle if you have one. We’ll show you the rest.")]
 for slug,h,sub in tips:
     page(top+f'<div class="main"><p style="margin:0 0 24px;color:#a7d48f;font-weight:700">Beginner tip</p><h1 style="font-size:104px">{h}</h1><p>{sub}</p></div><div class="foot">More at echeloncommunity.ca/guides</div>'+BARS,f"tip-{slug}.png")

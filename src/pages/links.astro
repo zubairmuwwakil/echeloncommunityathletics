@@ -17,7 +17,7 @@ const townsToday = [...seriesTowns].sort((a, b) => a.localeCompare(b));
   <section class="page-head">
     <div class="wrap links">
       <h1 class="links-title">Learn-to-play pickleball in {site.region}.</h1>
-      <p class="links-lede">An hour of coaching, then an hour of games, in a school gym near you. No experience needed.</p>
+      <p class="links-lede">An hour of coaching, then an hour of games, in a school gym near you. Learn-to-play nights are built for first-timers.</p>
 
       <ul class="links-list">
         <li><a class="btn btn-primary" href={site.scheduleUrl}>See this season's schedule</a></li>
@@ -35,7 +35,7 @@ const townsToday = [...seriesTowns].sort((a, b) => a.localeCompare(b));
 
       {(instagramUrl || facebookUrl) && (
         <p class="links-follow">
-          Follow along:
+          Follow along:{" "}
           {instagramUrl && <a href={instagramUrl} rel="noopener">Instagram</a>}
           {instagramUrl && facebookUrl && <span aria-hidden="true"> · </span>}
           {facebookUrl && <a href={facebookUrl} rel="noopener">Facebook</a>}

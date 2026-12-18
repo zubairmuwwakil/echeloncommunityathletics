@@ -1,6 +1,6 @@
 # Social playbook: winter 2027
 
-What to post, where and when, from 18 December 2026 to the end of the winter season. The launch kit ([kit.md](kit.md)) got the first nine posts up on 12 December; this picks up from there. Accounts and their links are in [accounts.md](accounts.md).
+What to post, where and when, from 18 December 2026 to the end of the winter season. The nine launch posts from [kit.md](kit.md) went up on 12 December; this picks up from there. Accounts and their links are in [accounts.md](accounts.md).
 
 > Before you post: only use photos or video of people who have said yes. Ask on the night, and take a post down if someone asks.
 
@@ -19,8 +19,8 @@ Session facts in this file were read from the live schedule on 18 December 2026.
 
 | When | What | Time |
 |---|---|---|
-| Monday | Check the schedule, then post the week's town or "still time to join" post to Instagram and Facebook. | 20 min |
-| One session night | Film five short clips from a shot list in section 5. Post one or two Stories with the link sticker. | 15 min |
+| Monday | Check the schedule, then post Monday's item from the calendar to Instagram and Facebook. | 20 min |
+| One session night | Film five short clips from a shot list in section 5. Post one or two Stories with the link sticker set to the Story link in section 3. | 15 min |
 | The day after | Cut the clips into one 15–30 second video. Post it as a Reel with "Share to Facebook" on, then upload the same file to TikTok. | 40 min |
 | Friday | Post one tip graphic from `posts/`. | 10 min |
 | Every day | Reply to comments and messages. | 5 min |
@@ -38,12 +38,16 @@ Every profile points to the same page on the site with its own tag, so GA4 can t
 | Facebook Page | `https://echeloncommunity.ca/links/?utm_source=facebook&utm_medium=social&utm_campaign=bio` |
 | TikTok | `https://echeloncommunity.ca/links/?utm_source=tiktok&utm_medium=social&utm_campaign=bio` |
 | LinkedIn | `https://echeloncommunity.ca/links/?utm_source=linkedin&utm_medium=social&utm_campaign=bio` |
+| Instagram Story link sticker | `https://echeloncommunity.ca/links/?utm_source=instagram&utm_medium=social&utm_campaign=story` |
+| Inside a Facebook post | `https://echeloncommunity.ca/links/?utm_source=facebook&utm_medium=social&utm_campaign=post` |
 
-For a link inside a Facebook post, Event or group post, use the town's page with the campaign changed, for example `https://echeloncommunity.ca/programs/pickleball/pickering/?utm_source=facebook&utm_medium=social&utm_campaign=event`.
+These replace the link advice in the launch kit, which pointed profiles straight at the schedule. A link that goes straight to PB Social can't be traced back to a platform.
+
+For a Facebook Event or group post, use the town's page with the campaign changed, for example `https://echeloncommunity.ca/programs/pickleball/pickering/?utm_source=facebook&utm_medium=social&utm_campaign=event`.
 
 ## 4. Calendar
 
-Instagram captions say "link in bio". On Facebook, post the same words and replace that line with the full link.
+Instagram captions say "link in bio". On Facebook, post the same words and replace that line with the "Inside a Facebook post" link from section 3.
 
 ### Before the season: 18 December to 2 January
 
@@ -65,7 +69,7 @@ Coming to your first night? Here's all you need 🏓
 
 👟 Clean indoor court shoes
 💧 A water bottle
-🏓 A paddle if you have one
+🏓 A paddle if you have one. If not, borrow one of ours.
 
 You'll learn the underhand serve, why the ball has to bounce once on each side, and where to stand. Then you'll play short, friendly games.
 
@@ -97,7 +101,7 @@ Hashtags: #Pickering #Ajax #DurhamRegion #DurhamPickleball #PickleballOntario #L
 Newcastle, start your weekend on the court 🏓
 
 📍 Newcastle Public School
-🗓 Fridays, 6 nights from Jan 8
+🗓 Fridays, 6 nights between Jan 8 and Feb 26
 ⏰ 6–8 p.m.
 💲 $161 per season
 
@@ -146,7 +150,7 @@ Hashtags: #DurhamPickleball #PickleballOntario #DurhamRegion #LearnToPlay #Begin
 ```text
 We start this Monday 🏓
 
-If trying pickleball is on your list for 2027, this is the week. Seven towns, Monday to Friday, and you don't need any experience.
+If trying pickleball is on your list for 2027, this is the week. Seven towns, Monday to Friday, with learn-to-play nights for people who have never played.
 
 Register before your first night at the link in our bio.
 ```
@@ -155,11 +159,11 @@ Hashtags: #DurhamPickleball #PickleballOntario #DurhamRegion #LearnToPlay #Begin
 
 ### During the season: 4 January to 26 February
 
-Post a Story from every session night you attend, with the link sticker pointing at the schedule.
+Post a Story from every session night you attend, with the link sticker set to the Story link in section 3.
 
 | Week | Monday | Wednesday or Thursday | Friday |
 |---|---|---|---|
-| 4–8 Jan | Mon 4 Jan: "It starts tonight" | Wed 6 Jan: Reel R2, a first night | Fri 8 Jan: tip, the serve (`tip-serve.png`) |
+| 4–8 Jan | Mon 4 Jan: "It starts tonight" | Wed 6 Jan: Reel R2, a session night | Fri 8 Jan: tip, the serve (`tip-serve.png`) |
 | 11–15 Jan | Mon 11 Jan: "Still time to join" | Thu 14 Jan: Reel R3, the serve | Fri 15 Jan: tip, two bounces (`tip-two-bounce.png`) |
 | 18–22 Jan | Mon 18 Jan: session-night photo | Thu 21 Jan: Reel R4, the kitchen | Fri 22 Jan: tip, the kitchen (`tip-kitchen.png`) |
 | 25–29 Jan | Mon 25 Jan: session-night photo | Thu 28 Jan: Reel R5, calling the score | Fri 29 Jan: tip, scoring (`tip-scoring.png`) |
@@ -217,7 +221,7 @@ More in our guide: echeloncommunity.ca/guides
 ```text
 Beginner tip: let it bounce 🏓
 
-After the serve, the ball has to bounce once on each side before anyone can hit it out of the air. It's the rule new players forget most.
+After the serve, the ball has to bounce once on each side before anyone can hit it out of the air.
 
 More in our guide: echeloncommunity.ca/guides
 ```
@@ -262,12 +266,12 @@ A new location needs three things: a gym we can book every week, a coach, and en
 Ask for your town at echeloncommunity.ca/programs/request
 ```
 
-**Last week of the season** (22 February). Check the schedule first: the six-night seasons finish before the eight-night ones.
+**Last week of the season** (22 February). Check the schedule first for which nights are still to play.
 
 ```text
 Last week of the winter season 🏓
 
-A lot of people in these gyms picked up a paddle for the first time this winter. Thank you for making the nights what they are.
+Thank you to everyone who has made these nights what they are. Come out and finish strong.
 
 Follow along here for what's next.
 ```
@@ -289,9 +293,9 @@ Each one is five clips of three to five seconds, held steady, phone upright. Add
 | Reel | Clips, in order | Words on screen |
 |---|---|---|
 | **R1: A school gym becomes a court** | Empty gym. Net rolling out. Tape or lines going down. Paddles and balls on a bench. First ball hit over the net. | "Every week, a school gym becomes a pickleball court." |
-| **R2: A first night** | Players arriving. The coach showing a grip or serve. A slow practice rally. A game under way. Paddle taps at the net. | "Hour one: coaching." then "Hour two: real games." |
+| **R2: A session night** | Players arriving. The coach showing a grip or serve. A slow practice rally. A game under way. Paddle taps at the net. | "Hour one: coaching." then "Hour two: real games." |
 | **R3: The serve in 15 seconds** | Coach at the baseline. Underhand swing, slowed down. Ball landing in the diagonal box. A player trying it. The player getting it in. | "Underhand." "Diagonal." "Past the kitchen." |
-| **R4: The kitchen in 15 seconds** | The kitchen line, close up. Coach standing just behind it. A volley from behind the line. A foot on the line, shown as a fault. A soft shot dropping into the kitchen. | "No volleys while you're in the kitchen." |
+| **R4: The kitchen in 15 seconds** | The kitchen line, close up. Coach standing just behind it. A volley from behind the line. A volley with a foot on the line, shown as a fault. A soft shot dropping into the kitchen. | "No volleys while you're in the kitchen." |
 | **R5: Calling the score** | Server holding the ball. Server calling "zero, zero, two". The serve. A rally. The next score called. | "Your score. Their score. Server 1 or 2." |
 | **R6: The last night** | The gym full. A good rally. Laughing between points. The group at the net. Lights going off. | "Thank you for a great winter." |
 
@@ -315,7 +319,7 @@ From the Page, choose Events, then Create new event. Make one for each town's fi
 
 | Event name | Starts | Venue | Link |
 |---|---|---|---|
-| Learn-to-play pickleball in Bowmanville | Mon 4 Jan, 6 p.m. | Charles Bowman Public School | `https://echeloncommunity.ca/programs/pickleball/bowmanville/?utm_source=facebook&utm_medium=social&utm_campaign=event` |
+| Pickleball in Bowmanville | Mon 4 Jan, 6 p.m. | Charles Bowman Public School | `https://echeloncommunity.ca/programs/pickleball/bowmanville/?utm_source=facebook&utm_medium=social&utm_campaign=event` |
 | Learn-to-play pickleball in Pickering | Mon 4 Jan, 8 p.m. | Altona Forest Public School | `https://echeloncommunity.ca/programs/pickleball/pickering/?utm_source=facebook&utm_medium=social&utm_campaign=event` |
 | Learn-to-play pickleball in Port Perry | Tue 5 Jan, 6 p.m. | RH Cornish Public School | `https://echeloncommunity.ca/programs/pickleball/port-perry/?utm_source=facebook&utm_medium=social&utm_campaign=event` |
 | Pickleball in Uxbridge | Wed 6 Jan, 8:15 p.m. | Scott Central Public School | `https://echeloncommunity.ca/programs/pickleball/uxbridge/?utm_source=facebook&utm_medium=social&utm_campaign=event` |
@@ -328,7 +332,9 @@ Description for each, with the town's details filled in:
 ```text
 A weekly pickleball night in [town], run by Echelon Community Athletics, a Canadian not-for-profit.
 
-Each night is an hour of coaching, then an hour of real games. It's built for people who have never played, and for anyone who wants their game to feel easier.
+Each night is an hour of coaching, then an hour of real games.
+
+[Only where the town has a learn-to-play night: Never played? The learn-to-play night is built for you.]
 
 🗓 [Day]s, [number] nights from [date]
 ⏰ [time]
@@ -340,14 +346,18 @@ Bring clean indoor court shoes and water. This event marks the first night; regi
 Register: [the town's link from the table]
 ```
 
+On 18 December the learn-to-play nights were in Bowmanville (8:15 p.m.), Pickering, Port Perry (6 p.m.) and Newcastle. The other slots, and all of Uxbridge, Courtice and Whitby, are for people who have played at least a little. Keep the "never played" line out of those.
+
 ### Town community groups
 
 Most towns have a community or "what's happening" group. Search Facebook for the town's name plus "community", and read each group's rules before posting; many allow local programs only on set days or in a weekly thread. If the rules are unclear, message an admin and ask. Post from your own profile, once per group per season, and reply to every comment.
 
 ```text
-Hi neighbours. I run Echelon Community Athletics, a local not-for-profit, and we're starting a weekly learn-to-play pickleball night in [town] in January.
+Hi neighbours. I run Echelon Community Athletics, a local not-for-profit, and we're running a weekly pickleball night in [town] this winter.
 
-It's [day]s at [school], [time], starting [date]. Each night is an hour of coaching, then an hour of games. It's meant for people who have never played, so come on your own or bring a friend.
+It's [day]s at [school], [time], starting [date]. Each night is an hour of coaching, then an hour of games. Come on your own or bring a friend.
+
+[Only where the town has a learn-to-play night: It's meant for people who have never played.]
 
 Details and sign-up: [the town's link, with utm_campaign=group]
 
@@ -371,7 +381,7 @@ Create these yourself; you choose the passwords and they should use the hello@ec
 Not-for-profit learn-to-play pickleball in Durham Region, Ontario 🏓
 ```
 
-- **Website:** the TikTok link from section 3. If TikTok doesn't offer a website field on the account yet, add `echeloncommunity.ca/links` to the end of the bio.
+- **Website:** the TikTok link from section 3. If TikTok doesn't offer a website field on the account yet, use this bio instead: `Not-for-profit pickleball in Durham Region 🏓 echeloncommunity.ca/links`
 
 ### LinkedIn
 
@@ -402,7 +412,7 @@ Partner with us: https://echeloncommunity.ca/partner/
 ```text
 Echelon Community Athletics is now on LinkedIn.
 
-We're a Canadian not-for-profit making sport and recreation open to everyone. This winter we're running learn-to-play pickleball in school gyms in seven Durham Region towns: Bowmanville, Courtice, Newcastle, Pickering, Port Perry, Uxbridge and Whitby.
+We're a Canadian not-for-profit making sport and recreation open to everyone. This winter we're running coached pickleball nights in school gyms in seven Durham Region towns: Bowmanville, Courtice, Newcastle, Pickering, Port Perry, Uxbridge and Whitby.
 
 If you run a school, a community space or a local business and want more people active in your town, we'd like to hear from you: https://echeloncommunity.ca/partner/
 ```
@@ -429,5 +439,5 @@ Put next month's time into whichever platform produced registrations, not the on
 - Echelon is a not-for-profit, not a registered charity. Never ask for "donations" or promise tax receipts.
 - Don't state player counts, spots or results you can't show.
 - The site's town list includes Blackstock and Port Hope, but neither was on the live schedule on 18 December. Leave them out of posts until they are.
-- The schedule lists Bowmanville and Newcastle as six nights. The 12 December Bowmanville graphic gives an end date of 22 February, so check which is right before reposting it.
-- Captions avoid level names (Learn to Play, Beginner, Advanced Beginner) because the schedule's names for a slot have changed. Let the schedule say which level a slot is.
+- Bowmanville and Newcastle play six nights spread across the eight weeks, so some weeks are off. Check which nights are on before any post that says "tonight" or names a night.
+- Captions avoid level names (Learn to Play, Beginner, Advanced Beginner) because the schedule's names for a slot have changed. Let the schedule say which level a slot is, and only say "never played" about a learn-to-play night.
