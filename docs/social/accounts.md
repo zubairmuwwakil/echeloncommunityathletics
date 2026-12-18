@@ -12,7 +12,7 @@ Both accounts below exist and are live. Read this before planning social work, s
 - **Facebook has no custom username yet.** The Page is reached by its numeric id. Setting a username (for example `echeloncommunity`) would give it a short link that can go on signs and in the site footer.
 - **Posting to Facebook.** The Page is managed from the owner's personal Facebook profile. Switch into the Page before posting or editing it.
 - **Where the site uses them.** `site.instagram` and `site.facebook` in `src/data/site.ts` drive the footer links, the homepage `sameAs` and the `/links/` page.
-- **Profile links.** The Facebook Page's website link was changed to the tagged `/links/` address on 18 December 2026. Its Links list and intro still carry a direct PB Social schedule link. Instagram's links can only be edited in the phone app and still point at PB Social and echeloncommunity.ca; the link to paste is in section 3 of [playbook.md](playbook.md).
+- **Profile links.** On 18 December 2026 every link on the Facebook Page was pointed at `/links/`: the website link (`utm_campaign=bio`), the "Session schedule and registration" entry (`utm_campaign=bio-schedule`), and the bio text, which says `echeloncommunity.ca/links` with no tag so it stays readable. Instagram's links can only be edited in the phone app and still point at PB Social and echeloncommunity.ca; the link to paste is in section 3 of [playbook.md](playbook.md).
 - **Other platforms.** No TikTok, LinkedIn or YouTube account is recorded here. Add a row when one is created.
 
 ## Snapshot, 18 December 2026
