@@ -11,8 +11,8 @@ Both accounts below exist and are live. Read this before planning social work, s
 
 - **Facebook has no custom username yet.** The Page is reached by its numeric id. Setting a username (for example `echeloncommunity`) would give it a short link that can go on signs and in the site footer.
 - **Posting to Facebook.** The Page is managed from the owner's personal Facebook profile. Switch into the Page before posting or editing it.
-- **Where the site uses them.** The Instagram handle is `site.instagram` in `src/data/site.ts`; it drives the footer link and the homepage `sameAs`. The Facebook Page is not linked from the site.
-- **Profile links.** Both profiles point to the PB Social schedule and echeloncommunity.ca. The Facebook Page also links to Instagram.
+- **Where the site uses them.** `site.instagram` and `site.facebook` in `src/data/site.ts` drive the footer links, the homepage `sameAs` and the `/links/` page.
+- **Profile links.** On 18 December both profiles pointed to the PB Social schedule and echeloncommunity.ca. Each should point to `/links/` with its own tag instead; the exact links are in section 3 of [playbook.md](playbook.md).
 - **Other platforms.** No TikTok, LinkedIn or YouTube account is recorded here. Add a row when one is created.
 
 ## Snapshot, 18 December 2026
@@ -20,4 +20,4 @@ Both accounts below exist and are live. Read this before planning social work, s
 - Instagram: 10 posts, 1 follower.
 - Facebook: 1 follower, intro and links filled in.
 
-The copy and graphics for both accounts are in [kit.md](kit.md).
+The launch copy and graphics are in [kit.md](kit.md). What to post from here on is in [playbook.md](playbook.md).
