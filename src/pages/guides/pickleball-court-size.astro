@@ -1,0 +1,182 @@
+---
+import GuidePage from "../../components/GuidePage.astro";
+import CourtDiagram from "../../components/CourtDiagram.astro";
+---
+<GuidePage
+  slug="pickleball-court-size"
+  title="Pickleball court dimensions, and how to mark a court"
+  description="Pickleball court size in feet and metres: court, kitchen, net and space around it. Plus how to mark a court in a school gym, on a badminton court or on a driveway."
+  h1="Pickleball court dimensions"
+  lede="A pickleball court is 20 feet wide and 44 feet long (6.10 by 13.41 metres), for both singles and doubles, measured to the outside edges of the lines. The kitchen runs 7 feet (2.13 m) back from the net on each side. The net is 36 inches (91 cm) high at the sidelines and 34 inches (86 cm) in the middle. One court needs a clear space of at least 30 by 60 feet (9.14 by 18.29 m)."
+  rules
+>
+  <h2>Every measurement</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">Part</th><th scope="col">Feet and inches</th><th scope="col">Metric</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Whole court</th><td>20 ft wide × 44 ft long</td><td>6.10 × 13.41 m</td></tr>
+        <tr><th scope="row">Each half, net to baseline</th><td>22 ft</td><td>6.71 m</td></tr>
+        <tr><th scope="row">Kitchen (non-volley zone)</th><td>7 ft deep × 20 ft wide, each side of the net</td><td>2.13 × 6.10 m</td></tr>
+        <tr><th scope="row">Each service court</th><td>About 10 ft wide × 15 ft deep, from the kitchen line to the baseline</td><td>About 3.05 × 4.57 m</td></tr>
+        <tr><th scope="row">Lines</th><td>2 in wide, all the same colour</td><td>5 cm</td></tr>
+        <tr><th scope="row">Net height at the sidelines</th><td>36 in</td><td>91 cm</td></tr>
+        <tr><th scope="row">Net height in the middle</th><td>34 in</td><td>86 cm</td></tr>
+        <tr><th scope="row">Net posts</th><td>22 ft apart, inside edge to inside edge: about 1 ft outside each sideline</td><td>6.71 m apart, about 30 cm outside each sideline</td></tr>
+        <tr><th scope="row">Net</th><td>At least 21 ft 9 in long and 30 in from top to bottom</td><td>At least 6.63 m × 76 cm</td></tr>
+        <tr><th scope="row">Space for one court, minimum</th><td>30 × 60 ft</td><td>9.14 × 18.29 m</td></tr>
+        <tr><th scope="row">Space for one court, recommended for new courts and tournaments</th><td>34 × 64 ft</td><td>10.36 × 19.5 m</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <CourtDiagram serve={false} caption="A pickleball court from above. The same lines are used for singles and doubles." />
+
+  <h2>Four things the numbers don't tell you</h2>
+  <ul>
+    <li><strong>Measure to the outside of the lines.</strong> The 20 by 44 feet and the 7-foot kitchen are measured to the outside edges of the boundary and kitchen lines. The lines sit inside those measurements, not outside them.</li>
+    <li><strong>Singles uses the whole court.</strong> Unlike tennis and badminton, there are no separate singles sidelines.</li>
+    <li><strong>The kitchen line belongs to the kitchen.</strong> A foot on it counts as being in the kitchen, and a serve that lands on it is short. During a rally, a ball that lands on any line is in.</li>
+    <li><strong>The net dips in the middle.</strong> It is 2 inches (5 cm) lower at the centre than at the sidelines, which is one reason shots over the middle are safer.</li>
+  </ul>
+
+  <h2>How much space you need around the court</h2>
+  <p>The rulebook's minimum playing surface for one court is 30 by 60 feet (9.14 by 18.29 m). With the court in the middle, that leaves 5 feet (1.52 m) beside each sideline and 8 feet (2.44 m) behind each baseline. New courts are recommended to have 34 by 64 feet (10.36 by 19.5 m).</p>
+  <p>Less space than that doesn't stop a game, but players will run out of room chasing wide and deep balls. Walls, ceilings, lights, bleachers and net posts are all fixed objects under the rules: a shot that hits one before it lands is a fault against the player who hit it.</p>
+
+  <figure class="space">
+    <svg viewBox="0 0 500 550" role="img" aria-labelledby="space-t space-d">
+      <title id="space-t">One pickleball court and the space around it</title>
+      <desc id="space-d">
+        A 20 by 44 foot court centred in a dashed 30 by 60 foot rectangle, the minimum playing surface. That leaves 5 feet
+        beside each sideline and 8 feet behind each baseline. Two diagonal lines cross the court from corner to corner; when
+        the court is square, each measures 48 feet 4 inches, or 14.73 metres. The net posts stand 1 foot outside each sideline,
+        and each kitchen line is 7 feet from the net.
+      </desc>
+      <rect class="surface" x="20" y="30" width="240" height="480" />
+      <rect class="court-fill" x="60" y="94" width="160" height="352" />
+      <line class="diag" x1="60" y1="94" x2="220" y2="446" />
+      <line class="diag" x1="220" y1="94" x2="60" y2="446" />
+      <g class="lines">
+        <rect x="60" y="94" width="160" height="352" />
+        <line x1="60" y1="214" x2="220" y2="214" />
+        <line x1="60" y1="326" x2="220" y2="326" />
+        <line x1="140" y1="94" x2="140" y2="214" />
+        <line x1="140" y1="326" x2="140" y2="446" />
+      </g>
+      <line class="net" x1="52" y1="270" x2="228" y2="270" />
+      <circle class="post" cx="52" cy="270" r="4" />
+      <circle class="post" cx="228" cy="270" r="4" />
+
+      <g class="callouts">
+        <line x1="260" y1="30" x2="276" y2="30" /><text x="282" y="35">Minimum space</text>
+        <text class="note" x="282" y="53">30 × 60 ft (9.14 × 18.29 m)</text>
+        <line x1="220" y1="94" x2="276" y2="94" /><text x="282" y="99">Court corner</text>
+        <text class="note" x="282" y="117">20 × 44 ft (6.10 × 13.41 m),</text>
+        <text class="note" x="282" y="135">to the outside of the lines</text>
+        <line x1="195" y1="150" x2="276" y2="164" /><text x="282" y="169">Diagonals</text>
+        <text class="note" x="282" y="187">Both 48 ft 4 in (14.73 m)</text>
+        <text class="note" x="282" y="205">when the corners are square</text>
+        <line x1="220" y1="214" x2="276" y2="236" /><text x="282" y="241">Kitchen line</text>
+        <text class="note" x="282" y="259">7 ft (2.13 m) from the net</text>
+        <line x1="232" y1="270" x2="276" y2="282" /><text x="282" y="287">Net post</text>
+        <text class="note" x="282" y="305">1 ft (30 cm) outside the sideline</text>
+        <path class="bracket" d="M232 446 h6 V510 h-6" /><text x="282" y="474">8 ft (2.44 m)</text>
+        <text class="note" x="282" y="492">behind each baseline</text>
+        <line x1="238" y1="478" x2="276" y2="478" />
+      </g>
+      <g class="dims">
+        <path class="bracket" d="M20 524 v6 H60 v-6" />
+        <text x="20" y="545">5 ft (1.52 m) beside each sideline</text>
+      </g>
+    </svg>
+    <figcaption>Drawn to scale. Checking that the two diagonals match is the quickest way to make sure a taped court is square.</figcaption>
+  </figure>
+
+  <h2>How to mark a court in a school gym</h2>
+  <p>Echelon's learn-to-play sessions run in school gyms, so this is the setup we think about most. Many gym floors already have lines for other sports, so adding pickleball can be as simple as a few strips of tape and a portable net.</p>
+  <h3>Before you start</h3>
+  <ul>
+    <li><strong>Ask what tape the floor allows.</strong> Schools and facilities often have rules about what can go on a gym floor and how long it can stay. Ask before you buy, and take the tape up the way they ask.</li>
+    <li><strong>Check for a badminton court first.</strong> If the gym has one, you can use most of its lines (see the next section).</li>
+    <li><strong>Bring:</strong> a 100-foot (30 m) tape measure, a roll of 2-inch (5 cm) tape in a colour that stands out from the floor and the other lines, a pencil or small pieces of tape to mark points, a portable pickleball net, and a helper to hold the other end of the tape measure.</li>
+  </ul>
+  <h3>Step by step</h3>
+  <ol>
+    <li><strong>Find the space.</strong> Look for 30 by 60 feet (9.14 by 18.29 m) of clear floor, away from stage edges, doors that swing in and stacked chairs.</li>
+    <li><strong>Mark where the net goes.</strong> Put a mark at each end of a line across the middle of the space. Everything else is measured from this line.</li>
+    <li><strong>Mark the four corners.</strong> On each side of the net line, measure 22 feet (6.71 m) out to the baseline. The two sidelines are 20 feet (6.10 m) apart.</li>
+    <li><strong>Check it's square.</strong> Measure both diagonals, corner to opposite corner. On a square 20 by 44 foot court each is 48 feet 4 inches (14.73 m). If they differ, nudge two corners until they match.</li>
+    <li><strong>Tape the outside lines.</strong> Lay the tape just inside your marks, so the outside edge of the tape is on the measurement.</li>
+    <li><strong>Tape the kitchen lines.</strong> On each side, measure 7 feet (2.13 m) from the net line and lay the tape so its far edge, the edge away from the net, is on the mark.</li>
+    <li><strong>Tape the centrelines.</strong> On each side, run a line from the kitchen line to the baseline, centred 10 feet (3.05 m) from each sideline.</li>
+    <li><strong>Set up the net.</strong> Stand the posts about 1 foot (30 cm) outside each sideline. Measure the height: 36 inches (91 cm) at the sidelines and 34 inches (86 cm) in the middle.</li>
+  </ol>
+  <p>Leave room between neighbouring courts. Two courts side by side, each with the minimum space, have 10 feet (3.05 m) between their sidelines.</p>
+
+  <h2>How to mark a pickleball court on a badminton court</h2>
+  <p>A doubles badminton court is 13.40 by 6.10 metres, within about a centimetre of a pickleball court. That's why so many gyms can host pickleball with very little tape.</p>
+  <table>
+    <thead><tr><th scope="col">Badminton line</th><th scope="col">For pickleball</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Outer boundary (doubles sidelines and back boundary lines)</th><td>Use as the pickleball sidelines and baselines.</td></tr>
+      <tr><th scope="row">Centre line</th><td>Use as is. Like pickleball's, it runs from the line near the net to the back line.</td></tr>
+      <tr><th scope="row">Short service line, 1.98 m from the net to its near edge</th><td>Too close to the net. Add a pickleball kitchen line just behind it (below).</td></tr>
+      <tr><th scope="row">Doubles long service line and singles sidelines</th><td>Ignore them. Pickleball has no lines there.</td></tr>
+    </tbody>
+  </table>
+  <h3>The kitchen line</h3>
+  <p>The badminton short service line's far edge is about 2.02 metres from the net. The pickleball kitchen line's far edge is 2.13 metres (7 feet) from the net, about 11 cm (4½ inches) further back. Lay a strip of tape just behind the badminton line on each side, with its far edge 2.13 m from the net.</p>
+  <p>If you play to the badminton line instead, the kitchen is about 11 cm too shallow. That works for practice, but the kitchen rules play a little differently, so mark the proper line if you can.</p>
+  <h3>The net</h3>
+  <p>A badminton net is 1.524 metres (5 feet) high in the middle, more than 2 feet (about 66 cm) higher than a pickleball net, and its posts stand on the sidelines. Use a portable pickleball net instead, with its posts about 30 cm outside the sidelines.</p>
+  <h3>Space between courts</h3>
+  <p>Badminton courts are often laid out close together. Before you put a game on every one, check how much room there is beside each sideline. If players on neighbouring courts would collide, use every other court.</p>
+
+  <h2>How to mark a pickleball court on a driveway</h2>
+  <ul>
+    <li><strong>Measure first.</strong> A full court needs 20 by 44 feet (6.10 by 13.41 m), plus room to move behind the baselines. Measure the flat, smooth part of the driveway, not the part that slopes to the street.</li>
+    <li><strong>If it fits, mark it like a gym court.</strong> Use sidewalk chalk or outdoor tape, and the same steps: net line, corners, diagonals, then the kitchen lines and centrelines. Chalk washes away; if you want permanent lines, check with whoever owns the surface first.</li>
+    <li><strong>If it doesn't fit, play a kitchen court.</strong> Set up a portable net and mark just the two kitchen lines, 7 feet (2.13 m) either side of it, 20 feet (6.10 m) wide. That's enough to practise the soft game at the net. The <a href="/guides/pickleball-tips-for-beginners/#drills">drills in our tips guide</a> work on it.</li>
+    <li><strong>Keep the street out of play.</strong> Leave room between the court and the road, and agree before you start that nobody chases a ball into the street.</li>
+  </ul>
+
+  <h2>Common questions</h2>
+  <div class="faq">
+    <details>
+      <summary>Is a pickleball court the same size as a badminton court?</summary>
+      <p>The outside lines are almost exactly the same: 6.10 by 13.41 m for pickleball, 6.10 by 13.40 m for doubles badminton. The kitchen is a little deeper than badminton's service line, and the net is much lower.</p>
+    </details>
+    <details>
+      <summary>Is a singles court smaller?</summary>
+      <p>No. Singles and doubles use the same 20 by 44 foot court.</p>
+    </details>
+    <details>
+      <summary>How high is a pickleball net?</summary>
+      <p>36 inches (91 cm) at the sidelines and 34 inches (86 cm) in the middle. The rulebook allows a quarter of an inch either way.</p>
+    </details>
+    <details>
+      <summary>How big is the kitchen?</summary>
+      <p>7 feet (2.13 m) deep and the full 20-foot (6.10 m) width of the court, on each side of the net. The <a href="/guides/pickleball-kitchen-rules/">kitchen rules guide</a> explains what you can and can't do there.</p>
+    </details>
+  </div>
+
+  <p class="sources">Pickleball measurements are from the USA Pickleball Official Rulebook (2026), rules 3.A and 3.B. Badminton measurements are from the Badminton World Federation's Laws of Badminton, Law 1 and its court diagram.</p>
+</GuidePage>
+
+<style>
+  .space { margin: 24px 0 0; max-width: 500px; }
+  .space svg { width: 100%; height: auto; overflow: visible; }
+  .surface { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 6 5; }
+  .court-fill { fill: var(--pickleball-tint); }
+  .lines { fill: none; stroke: var(--ink); stroke-width: 2; }
+  .diag { stroke: var(--leagues); stroke-width: 1.5; stroke-dasharray: 5 4; }
+  .net { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+  .post { fill: var(--ink); }
+  text { font-family: var(--font); fill: var(--ink); font-size: 14px; font-weight: 600; }
+  .callouts line { stroke: var(--ink-3); stroke-width: 1; }
+  .callouts .note { fill: var(--ink-2); font-weight: 400; font-size: 13px; }
+  .bracket { fill: none; stroke: var(--ink-3); stroke-width: 1; }
+  .dims text { fill: var(--ink-3); font-size: 13px; }
+  .space figcaption { margin-top: 10px; font-size: 14px; color: var(--ink-3); }
+  .sources { margin-top: 32px; font-size: 14px; color: var(--ink-3); }
+</style>

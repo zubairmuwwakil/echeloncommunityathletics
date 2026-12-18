@@ -22,6 +22,7 @@ interface Props {
 
 const { slug, title, description, h1, lede, rules = false } = Astro.props;
 const others = guides.filter((g) => g.slug !== slug);
+const published = guides.find((g) => g.slug === slug)?.published ?? guidesPublished;
 
 const url = new URL(guideHref(slug), site.url).href;
 const echelon = { "@type": "SportsOrganization", name: site.legalName, url: site.url };
@@ -35,7 +36,7 @@ const jsonLd = {
       url,
       mainEntityOfPage: url,
       inLanguage: "en-CA",
-      datePublished: guidesPublished,
+      datePublished: published,
       dateModified: guidesModified,
       author: echelon,
       publisher: echelon,

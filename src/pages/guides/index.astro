@@ -4,12 +4,13 @@ import GuideNextStep from "../../components/GuideNextStep.astro";
 import { guides, guideHref, rulesCheckedOn } from "../../data/guides";
 
 const start = ["what-is-pickleball", "how-to-play-pickleball", "pickleball-for-beginners"];
-const reference = ["pickleball-rules", "pickleball-scoring", "pickleball-kitchen-rules"];
+const reference = ["pickleball-rules", "pickleball-serving-rules", "pickleball-scoring", "pickleball-kitchen-rules"];
+const practise = ["pickleball-tips-for-beginners", "pickleball-court-size"];
 const pick = (slugs: string[]) => slugs.map((s) => guides.find((g) => g.slug === s)!);
 ---
 <Layout
   title="Pickleball guides for beginners"
-  description="Plain-language pickleball guides for new players: what the game is, how to play, the rules, scoring and the kitchen. From a Canadian not-for-profit."
+  description="Plain-language pickleball guides for new players: what the game is, how to play, the rules, serving, scoring, the kitchen, court size and first drills. From a Canadian not-for-profit."
 >
   <section class="page-head">
     <div class="wrap">
@@ -30,6 +31,13 @@ const pick = (slugs: string[]) => slugs.map((s) => guides.find((g) => g.slug ===
     <h2 class="h3">Look it up mid-game</h2>
     <ul class="hub-list">
       {pick(reference).map((g) => (
+        <li><a href={guideHref(g.slug)}><b>{g.name}</b><span>{g.blurb}</span></a></li>
+      ))}
+    </ul>
+
+    <h2 class="h3">Practise and set up a court</h2>
+    <ul class="hub-list">
+      {pick(practise).map((g) => (
         <li><a href={guideHref(g.slug)}><b>{g.name}</b><span>{g.blurb}</span></a></li>
       ))}
     </ul>
