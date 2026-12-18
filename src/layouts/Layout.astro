@@ -4,6 +4,7 @@ import BrandMark from "../components/BrandMark.astro";
 import InquiryForm from "../components/InquiryForm.astro";
 import AnalyticsPreference from "../components/AnalyticsPreference.astro";
 import { site, lines, instagramUrl } from "../data/site";
+import { seriesTowns, slugify } from "../data/pickleball-towns";
 
 interface Props {
   title?: string;
@@ -16,6 +17,9 @@ const {
   description = "Community sports and beginner pickleball in Durham Region, Ontario. Echelon is a Canadian nonprofit helping more people get active and connect.",
   jsonLd,
 } = Astro.props;
+
+// Every town page is linked from every page, so search engines find new towns without waiting on the sitemap.
+const pickleballTowns = [...seriesTowns].sort((a, b) => a.localeCompare(b));
 
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · Durham Region sports`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
@@ -96,6 +100,15 @@ const current = (href: string) => (path.startsWith(href) ? "page" : undefined);
               <li><a href="/programs/pickleball/">Pickleball</a></li>
               <li><a href="/guides/">Beginner guides</a></li>
               {lines.slice(1).map((l) => <li><a href={`/programs/?line=${l.id}`}>{l.name}</a></li>)}
+            </ul>
+          </div>
+          <div>
+            <h2>Pickleball lessons</h2>
+            <ul>
+              {pickleballTowns.map((t) => (
+                <li><a href={`/programs/pickleball/${slugify(t)}/`}><span class="visually-hidden">Pickleball lessons in </span>{t}</a></li>
+              ))}
+              <li><a href="/programs/pickleball/">All of Durham Region</a></li>
             </ul>
           </div>
           <div>

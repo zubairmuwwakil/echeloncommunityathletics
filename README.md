@@ -26,7 +26,7 @@ npm test           # form handler tests
 
 ## Review mode
 
-`review: false` in `src/data/site.ts` permits indexing and hides the draft review panel. The layout outputs a `robots=index,follow` tag. `public/robots.txt` allows crawling and points to `public/sitemap.xml`. To pause indexing again while reviewing copy, set `review: true`.
+`review: false` in `src/data/site.ts` permits indexing and hides the draft review panel. The layout outputs a `robots=index,follow` tag. `public/robots.txt` allows crawling and points to the sitemap, which `src/pages/sitemap.xml.ts` builds from the town and guide data. To pause indexing again while reviewing copy, set `review: true`.
 
 ## Before publishing
 

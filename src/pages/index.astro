@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import Glyph from "../components/Glyph.astro";
 import { site, lines, programs, instagramUrl } from "../data/site";
 import { pickleballLocalDate, pickleballSeries } from "../data/pickleball-series";
+import { seriesTowns, slugify } from "../data/pickleball-towns";
 
 const featured = programs.find((p) => p.id === "pickleball-learn")!;
 const where = featured.where;
@@ -174,7 +175,9 @@ const jsonLd = {
         </p>
       </div>
       <ul class="places" data-verify={featured.verify}>
-        {where.map((t) => <li>{t}</li>)}
+        {where.map((t) => (
+          <li>{seriesTowns.includes(t) ? <a href={`/programs/pickleball/${slugify(t)}/`} aria-label={`Pickleball lessons in ${t}`}>{t}</a> : t}</li>
+        ))}
       </ul>
     </div>
   </section>
