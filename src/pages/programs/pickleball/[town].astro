@@ -15,6 +15,7 @@ import {
   levelLabel,
   type ParsedSeries,
 } from "../../../data/pickleball-towns";
+import { venueAddress, formatAddress, venueWithStreet, mapUrl } from "../../../data/pickleball-venues";
 
 export function getStaticPaths() {
   return seriesTowns.map((town) => ({ params: { town: slugify(town) }, props: { town } }));
@@ -78,7 +79,7 @@ const faqs: { q: string; a: string }[] = [
         },
         {
           q: `Where do I play in ${town}?`,
-          a: `Sessions run in school gymnasiums: ${joinList(info.venues)}. Ask about the exact entrance to the gym before your first night.`,
+          a: `Sessions run in school gymnasiums: ${joinList(info.venues.map((v) => venueWithStreet(v, town)))}. Ask about the exact entrance to the gym before your first night.`,
         },
         {
           q: `How much does it cost, and how do I register?`,
@@ -153,7 +154,13 @@ function instance(s: ParsedSeries) {
     location: {
       "@type": "Place",
       name: s.venue,
-      address: { "@type": "PostalAddress", addressLocality: town, addressRegion: "ON", addressCountry: "CA" },
+      address: {
+        "@type": "PostalAddress",
+        ...(venueAddress(s.venue) ? { streetAddress: venueAddress(s.venue)!.street, postalCode: venueAddress(s.venue)!.postalCode } : {}),
+        addressLocality: venueAddress(s.venue)?.locality ?? town,
+        addressRegion: "ON",
+        addressCountry: "CA",
+      },
     },
   };
 }
@@ -216,7 +223,7 @@ const jsonLd = {
         <p class="lede">{hasLearn ? `Learn to play pickleball in ${town}` : `Coached pickleball in ${town}`} with Echelon Community Athletics.{hasCurrent && communities.length > 0 ? ` Also a short drive from ${communitiesText}.` : ""} Registration and payment are handled through PB Social.</p>
       </div>
       <div data-has-current hidden={!hasCurrent}>
-        <SeriesList series={info.current} attrs={{ "data-current-series": true }} />
+        <SeriesList series={info.current} addresses attrs={{ "data-current-series": true }} />
       </div>
       {hasCurrent ? (
         <template data-no-current-template>
@@ -256,7 +263,17 @@ const jsonLd = {
           <div><dt>Fees</dt><dd>{price}</dd></div>
           <div><dt>Days</dt><dd>{joinList(info.days)}</dd></div>
           <div><dt>Levels</dt><dd>{joinList(info.levels.map(levelLabel))}</dd></div>
-          <div class="wide"><dt>{info.venues.length === 1 ? "Venue" : "Venues"}</dt><dd>{joinList(info.venues)}</dd></div>
+          <div class="wide">
+            <dt>{info.venues.length === 1 ? "Venue" : "Venues"}</dt>
+            <dd>
+              <ul class="venue-list">
+                {info.venues.map((v) => {
+                  const a = venueAddress(v);
+                  return <li>{v}{a && <>, <a href={mapUrl(v, a)} rel="noopener">{formatAddress(a)}</a></>}</li>;
+                })}
+              </ul>
+            </dd>
+          </div>
           {communities.length > 0 && (
             <div class="wide"><dt>Convenient from</dt><dd>{communitiesText}</dd></div>
           )}
@@ -319,6 +336,7 @@ const jsonLd = {
 
 <style>
   [data-has-current][hidden], [data-recent-section][hidden] { display: none; }
+  .venue-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .nearby-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
   .nearby-grid .panel p + p { margin-top: 6px; }
   .nearby-grid .h3 a { color: inherit; text-decoration: none; }

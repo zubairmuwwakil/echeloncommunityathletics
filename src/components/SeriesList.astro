@@ -5,20 +5,27 @@
  * after the site was built out of the "open" list.
  */
 import type { Series } from "../data/pickleball-towns";
+import { venueAddress, formatAddress, mapUrl } from "../data/pickleball-venues";
 
 interface Props {
   series: Series[];
   /** Ended sessions: show venue and schedule only, with no fee or registration link. */
   ended?: boolean;
+  /** Show each venue's street address, linked to a map, under its name. */
+  addresses?: boolean;
   attrs?: Record<string, string | boolean>;
 }
-const { series, ended = false, attrs = {} } = Astro.props;
+const { series, ended = false, addresses = false, attrs = {} } = Astro.props;
+const address = (venue: string) => (addresses ? venueAddress(venue) : null);
 ---
 <div class="series-grid" {...attrs}>
   {series.map((s) => (
     <article class="panel" data-series-end={s.endsOn}>
       <h3 class="h3">{s.name}</h3>
       <p>{s.venue}</p>
+      {address(s.venue) && (
+        <p class="venue-address"><a href={mapUrl(s.venue, address(s.venue)!)} rel="noopener">{formatAddress(address(s.venue)!)}</a></p>
+      )}
       <p>{s.schedule}</p>
       {!ended && <p data-series-registration>{s.fee}</p>}
       {!ended && <p class="mt" data-series-registration><a class="more" href={s.url}>{s.action}</a></p>}
@@ -29,4 +36,6 @@ const { series, ended = false, attrs = {} } = Astro.props;
 <style>
   .series-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
   .series-grid .panel p + p { margin-top: 6px; }
+  .venue-address { color: var(--ink-2); font-size: 15px; }
+  .venue-address a { color: inherit; }
 </style>
