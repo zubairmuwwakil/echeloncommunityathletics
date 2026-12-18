@@ -25,10 +25,15 @@ export const site = {
   scheduleUrl: "https://www.pbsocial.ca/eca/schedule",
   /** Instagram handle without the @. Leave "" until the account exists: links stay hidden. */
   instagram: "echeloncommunity.ca",
+  /** Full URL of the Facebook Page. Leave "" to hide its links. The Page has no custom username yet. */
+  facebook: "https://www.facebook.com/profile.php?id=61597377323748",
 };
 
 /** The Instagram profile URL, or null while no handle is set. */
 export const instagramUrl: string | null = site.instagram ? `https://www.instagram.com/${site.instagram}/` : null;
+
+/** The Facebook Page URL, or null while none is set. */
+export const facebookUrl: string | null = site.facebook || null;
 
 export type Who = "kids" | "adults" | "older";
 export type LineId = "pickleball" | "youth" | "active" | "leagues" | "events";

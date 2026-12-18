@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Glyph from "../components/Glyph.astro";
-import { site, lines, programs, instagramUrl } from "../data/site";
+import { site, lines, programs, instagramUrl, facebookUrl } from "../data/site";
 import { pickleballLocalDate, pickleballSeries } from "../data/pickleball-series";
 import { seriesTowns, slugify } from "../data/pickleball-towns";
 
@@ -22,7 +22,7 @@ const jsonLd = {
   nonprofitStatus: "Nonprofit",
   areaServed: { "@type": "AdministrativeArea", name: "Durham Region, Ontario, Canada" },
   sport: ["Pickleball"],
-  ...(instagramUrl ? { sameAs: [instagramUrl] } : {}),
+  ...(instagramUrl || facebookUrl ? { sameAs: [instagramUrl, facebookUrl].filter(Boolean) } : {}),
   founder: {
     "@type": "Person",
     name: "Zubair Muwwakil",

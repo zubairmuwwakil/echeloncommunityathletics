@@ -1,0 +1,68 @@
+---
+/**
+ * The page every social bio points to. Each platform's bio link carries its own
+ * utm_source, so GA4 shows which platform a visit, a click through to PB Social and a
+ * paid registration came from. See docs/social/playbook.md for the links.
+ */
+import Layout from "../layouts/Layout.astro";
+import { site, instagramUrl, facebookUrl } from "../data/site";
+import { seriesTowns, slugify } from "../data/pickleball-towns";
+
+const townsToday = [...seriesTowns].sort((a, b) => a.localeCompare(b));
+---
+<Layout
+  title="Links"
+  description="Echelon Community Athletics in one place: this season's pickleball schedule, sessions by town, beginner guides and how to ask for a program near you."
+>
+  <section class="page-head">
+    <div class="wrap links">
+      <h1 class="links-title">Learn-to-play pickleball in {site.region}.</h1>
+      <p class="links-lede">An hour of coaching, then an hour of games, in a school gym near you. No experience needed.</p>
+
+      <ul class="links-list">
+        <li><a class="btn btn-primary" href={site.scheduleUrl}>See this season's schedule</a></li>
+        <li><a class="btn btn-quiet" href="/programs/pickleball/">Find your town</a></li>
+        <li><a class="btn btn-quiet" href="/guides/pickleball-for-beginners/">New to pickleball? Start here</a></li>
+        <li><a class="btn btn-quiet" href="/programs/request/">Ask for Echelon in your town</a></li>
+      </ul>
+
+      <h2 class="links-sub">Sessions by town</h2>
+      <ul class="links-towns">
+        {townsToday.map((t) => (
+          <li><a href={`/programs/pickleball/${slugify(t)}/`}><span class="visually-hidden">Pickleball lessons in </span>{t}</a></li>
+        ))}
+      </ul>
+
+      {(instagramUrl || facebookUrl) && (
+        <p class="links-follow">
+          Follow along:
+          {instagramUrl && <a href={instagramUrl} rel="noopener">Instagram</a>}
+          {instagramUrl && facebookUrl && <span aria-hidden="true"> · </span>}
+          {facebookUrl && <a href={facebookUrl} rel="noopener">Facebook</a>}
+        </p>
+      )}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .links { max-width: 560px; }
+  .links-title { font-size: clamp(30px, 6vw, 44px); letter-spacing: -0.03em; line-height: 1.08; }
+  .links-lede { margin-top: 14px; font-size: 18px; line-height: 1.45; color: var(--ink-2); }
+  .links-list { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 12px; }
+  .links-list .btn { display: flex; width: 100%; min-height: 56px; justify-content: center; text-align: center; }
+  .links-sub { margin-top: 40px; font-size: 15px; font-weight: 650; color: var(--ink-3); }
+  .links-towns { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .links-towns a {
+    display: block;
+    padding: 10px 16px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--line);
+    color: inherit;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+  }
+  .links-towns a:hover { box-shadow: inset 0 0 0 1px var(--ink-3); }
+  .links-follow { margin-top: 36px; font-size: 15px; color: var(--ink-2); }
+</style>
