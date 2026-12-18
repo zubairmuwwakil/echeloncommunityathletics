@@ -59,7 +59,15 @@ const levelLines = ["Learn-to-Play", "Beginner", "Advanced Beginner"]
 const nearbyNames = joinList(nearby.map((t) => t.town));
 const learnNames = joinList(nearbyLearn.map((t) => t.town));
 const hasLearn = info.levels.includes("Learn-to-Play");
-const communities = nearbyCommunities(town);
+// Communities that host a current venue (Brooklin for Whitby, Sandford for Uxbridge). They are
+// where the gym is, so they are named as that and never as "a short drive" away.
+const venueLocalities = info.venues.map((v) => venueAddress(v)?.locality ?? town);
+const hostCommunities = [...new Set(venueLocalities.filter((l) => l !== town))];
+const allVenuesElsewhere = hasCurrent && venueLocalities.every((l) => l !== town);
+const hostText = allVenuesElsewhere
+  ? `${info.venues.length === 1 ? "The gym is" : "The gyms are"} in ${joinList(hostCommunities)}.`
+  : "";
+const communities = nearbyCommunities(town).filter((c) => !hostCommunities.includes(c));
 const communitiesText = joinList(communities);
 
 const faqs: { q: string; a: string }[] = [
@@ -107,7 +115,7 @@ const faqs: { q: string; a: string }[] = [
     ? [
         {
           q: `I live in ${communitiesText} — can I join?`,
-          a: `Yes. The ${town} venues are a short drive from ${communitiesText}, and anyone is welcome. Register for an open session above on PB Social, or join the interest list with your town if you'd like Echelon to open a gym closer to home.`,
+          a: `Yes. ${allVenuesElsewhere ? `${hostText.slice(0, -1)}, a short drive from ${communitiesText}` : `The ${town} venues are a short drive from ${communitiesText}`}, and anyone is welcome. Register for an open session above on PB Social, or join the interest list with your town if you'd like Echelon to open a gym closer to home.`,
         },
       ]
     : []),
@@ -220,7 +228,7 @@ const jsonLd = {
     <div class="wrap">
       <div class="section-head">
         <h2 class="h2">Pickleball sessions in {town}</h2>
-        <p class="lede">{hasLearn ? `Learn to play pickleball in ${town}` : `Coached pickleball in ${town}`} with Echelon Community Athletics.{hasCurrent && communities.length > 0 ? ` Also a short drive from ${communitiesText}.` : ""} Registration and payment are handled through PB Social.</p>
+        <p class="lede">{hasLearn ? `Learn to play pickleball in ${town}` : `Coached pickleball in ${town}`} with Echelon Community Athletics.{hostText ? ` ${hostText}` : ""}{hasCurrent && communities.length > 0 ? ` ${hostText ? "It is a" : "Also a"} short drive from ${communitiesText}.` : ""} Registration and payment are handled through PB Social.</p>
       </div>
       <div data-has-current hidden={!hasCurrent}>
         <SeriesList series={info.current} addresses attrs={{ "data-current-series": true }} />
