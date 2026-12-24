@@ -6,6 +6,7 @@
  */
 
 import { consentRecord } from "./consent.js";
+import { json } from "./json.js";
 
 const KINDS = new Set(["interest", "request", "partner", "contact"]);
 const EMAIL = /^[^\s@<>"',;:\\]+@[^\s@<>"',;:\\]+\.[a-z]{2,}$/i;
@@ -41,12 +42,6 @@ const LABELS = {
   phone: "Phone",
   message: "Message",
 };
-
-const json = (status, body) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { "content-type": "application/json", "cache-control": "no-store" },
-  });
 
 /** Strips control characters and line breaks so values can't inject headers. */
 const oneLine = (v) => String(v ?? "").replace(/[\u0000-\u001f\u007f]+/g, " ").trim();
