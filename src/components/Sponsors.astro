@@ -1,5 +1,5 @@
 ---
-import { sponsors } from "../data/site";
+import { affiliations, sponsors } from "../data/site";
 ---
 <section class="section-tight reveal" id="our-sponsors">
   <div class="wrap">
@@ -18,6 +18,16 @@ import { sponsors } from "../data/site";
       ))}
     </ul>
     <p class="mt-lg"><a class="more" href="/partner/#sponsors">Become a sponsor</a></p>
+    <h3 class="h3 part-of">Proud to be part of</h3>
+    <ul class="sponsors square">
+      {affiliations.map((a) => (
+        <li>
+          <a href={a.url} target="_blank" rel="noopener">
+            {a.logo && <img src={a.logo.src} alt={a.name} width={a.logo.width} height={a.logo.height} loading="lazy" />}
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
@@ -28,4 +38,7 @@ import { sponsors } from "../data/site";
   .sponsors a:hover { box-shadow: var(--shadow); }
   .sponsors img { width: auto; height: auto; max-width: min(100%, 280px); max-height: 112px; }
   .sponsors span { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+  .part-of { margin: clamp(40px, 6vw, 64px) 0 20px; }
+  .square a { height: 208px; padding: 16px; }
+  .square img { max-height: 176px; }
 </style>

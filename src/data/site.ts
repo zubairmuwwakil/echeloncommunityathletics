@@ -52,6 +52,12 @@ export const sponsors: Sponsor[] = [
   { name: "Skechers Pickleball", url: "https://www.skechers.ca/", logo: { src: "/sponsors/skechers-pickleball.png", width: 355, height: 142 } },
 ];
 
+/** Bodies Echelon belongs to. They are not sponsors, so they are listed separately. */
+export const affiliations: Sponsor[] = [
+  { name: "Pickleball Canada", url: "https://secure.pickleballcanada.org/club/echelon-pickleball-club/50896/", logo: { src: "/sponsors/pickleball-canada.jpg", width: 200, height: 200 } },
+  { name: "DUPR Clubs", url: "https://www.dupr.com/", logo: { src: "/sponsors/dupr-clubs.jpg", width: 480, height: 480 } },
+];
+
 export type Who = "kids" | "adults" | "older";
 export type LineId = "pickleball" | "youth" | "active" | "leagues" | "events";
 
