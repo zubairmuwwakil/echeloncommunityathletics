@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { site } from "../data/site";
+import { locationSavingEnabled, site } from "../data/site";
 ---
 <Layout title="Privacy" description="How Echelon Community Athletics handles personal information on this website and in program registration.">
   <section class="page-head">
@@ -24,6 +24,16 @@ import { site } from "../data/site";
         <p>To turn analytics off, choose Turn off in the notice shown on your first visit, or clear the analytics checkbox in the footer at any time. This stops future collection. You can remove existing cookies in your browser settings.</p>
       </>
     ) : <p>The site uses no analytics or tracking cookies.</p>}
+
+    <h2 id="your-location">Your location</h2>
+    <p>If you tap "Find gyms near me" and allow it, your browser uses your location to sort gyms by distance. This happens on your device.{!locationSavingEnabled && " We don't receive or save your location."}</p>
+    {locationSavingEnabled && (
+      <>
+        <p>If you then choose "Save my location", we store your exact coordinates, how accurate they are and when you saved them, to decide where to run programs. We don't attach your name, email, IP address or Analytics ID. A precise location can still point to a home, so please save it only if you're comfortable with that. This is for adults 18 and over.</p>
+        <p>We delete saved locations after 90 days and keep only monthly totals by town. You can delete yours sooner with "Delete my location" on the <a href="/programs/pickleball/#current-programs">pickleball page</a>, in the browser you used. Deleted entries can remain in our database provider's recovery history for up to 30 more days. If you've cleared your browser data, we can't tell which entry is yours, but it will still expire.</p>
+        <p>Cloudflare stores this data for us and may do so outside Canada. We don't sell it or share it with advertisers or PB Social.</p>
+      </>
+    )}
 
     <h2>Forms</h2>
     <p>If you join a program waitlist or send us a message, we collect what you type: your name, email address and, depending on the form, your town, who the program is for, your organization, phone number and message.</p>

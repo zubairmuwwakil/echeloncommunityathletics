@@ -39,6 +39,13 @@ export const instagramUrl: string | null = site.instagram ? `https://www.instagr
 /** The Facebook Page URL, or null while none is set. */
 export const facebookUrl: string | null = site.facebook || null;
 
+/**
+ * Offers "Save my location" after "Find gyms near me" and shows its section on the privacy page.
+ * Keep it off until the location database exists and the privacy wording has had legal review.
+ * Turning it off again stops new saves only: people who saved can still delete from the pickleball page.
+ */
+export const locationSavingEnabled = false;
+
 export interface Sponsor {
   name: string;
   url: string;

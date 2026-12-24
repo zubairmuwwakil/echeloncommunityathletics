@@ -1,13 +1,17 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
 import Glyph from "../../../components/Glyph.astro";
+import GymFinder from "../../../components/GymFinder.astro";
 import { programs, site } from "../../../data/site";
 import { pickleballLocalDate, pickleballSeries } from "../../../data/pickleball-series";
+import { venueAddress } from "../../../data/pickleball-venues";
 import { seriesTowns, townInfo, joinList, levelLabel } from "../../../data/pickleball-towns";
 
 const p = programs.find((x) => x.id === "pickleball-learn")!;
 const today = pickleballLocalDate();
-const currentSeries = pickleballSeries.filter((series) => series.endsOn >= today);
+const currentSeries = pickleballSeries
+  .filter((series) => series.endsOn >= today)
+  .map((series) => ({ ...series, address: venueAddress(series.venue) }));
 const pastSeries = pickleballSeries.filter((series) => series.endsOn < today);
 const townCards = seriesTowns.map((town) => townInfo(town, today)).sort((a, b) => a.town.localeCompare(b.town));
 const faqs: { q: string; a: string; verify?: string }[] = [
@@ -87,11 +91,13 @@ const jsonLd = {
         <p class="mt"><a class="btn btn-primary" href={site.scheduleUrl}>See the full schedule</a></p>
         <p class="mt"><a class="more" href={site.organizerUrl} rel="noopener">Echelon Community Athletics on PB Social</a></p>
       </div>
-      <div class="series-grid">
+      <GymFinder />
+      <div class="series-grid" data-gym-list>
         {currentSeries.map((series) => (
-          <article class="panel" data-series-end={series.endsOn}>
+          <article class="panel" data-series-end={series.endsOn} data-lat={series.address?.lat} data-lng={series.address?.lng}>
             <h3 class="h3">{series.name}</h3>
             <p>{series.venue}</p>
+            <p class="distance" data-distance hidden></p>
             <p>{series.schedule}</p>
             <p data-series-registration>{series.fee}</p>
             <p class="mt" data-series-registration><a class="more" href={series.url}>{series.action}</a></p>
@@ -236,6 +242,7 @@ const jsonLd = {
 <style>
   .series-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
   .series-grid .panel p + p { margin-top: 6px; }
+  .series-grid .distance { font-weight: 600; }
   .series-grid .h3 a { color: inherit; text-decoration: none; }
   .series-grid .h3 a:hover { text-decoration: underline; }
 </style>

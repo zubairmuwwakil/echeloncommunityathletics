@@ -1,0 +1,48 @@
+---
+/**
+ * "Find gyms near me": sorts the [data-gym-list] cards by distance on the visitor's device.
+ * Saving a location is a separate question, rendered only while `locationSavingEnabled` is on.
+ * The delete control is always rendered, so anyone who saved earlier can still remove their entry.
+ */
+import { locationSavingEnabled } from "../data/site";
+import { LOCATION_CONSENT_TEXT } from "../../worker/location-consent.js";
+---
+<div class="finder" data-gym-finder>
+  <button class="btn btn-quiet" type="button" data-find-gyms>Find gyms near me</button>
+  <p class="small muted">We use your location to sort gyms by distance.</p>
+  <p class="form-status" role="status" data-find-status></p>
+
+  {locationSavingEnabled && (
+    <div class="note-card" data-save-question hidden>
+      <h3>Help us choose where to play next?</h3>
+      <p>{LOCATION_CONSENT_TEXT} <a href="/privacy/#your-location">Privacy</a></p>
+      <p data-replace-note hidden>This replaces the location you saved before.</p>
+      <div class="finder-actions">
+        <button class="btn btn-primary btn-sm" type="button" data-save-location>Save my location</button>
+        <button class="btn btn-quiet btn-sm" type="button" data-decline-save>No thanks</button>
+      </div>
+    </div>
+  )}
+
+  <div class="note-card" data-saved-location hidden>
+    <h3>Saved</h3>
+    <p>We delete saved locations after 90 days. If you delete yours sooner, it can remain in our database provider's recovery history for up to 30 more days.</p>
+    <div class="finder-actions">
+      <button class="btn btn-quiet btn-sm" type="button" data-delete-location>Delete my location</button>
+    </div>
+  </div>
+  <p class="form-status" role="status" tabindex="-1" data-save-status></p>
+</div>
+
+<style>
+  .finder { display: grid; justify-items: start; gap: 12px; margin-bottom: 32px; }
+  .finder .note-card { max-width: 560px; margin-top: 8px; }
+  .finder .note-card[hidden] { display: none; }
+  /* The card is the same colour as a quiet button. */
+  .finder .note-card .btn-quiet { background: var(--surface-3); }
+  .finder-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+</style>
+
+<script>
+  import "../scripts/gym-finder";
+</script>
