@@ -39,6 +39,19 @@ export const instagramUrl: string | null = site.instagram ? `https://www.instagr
 /** The Facebook Page URL, or null while none is set. */
 export const facebookUrl: string | null = site.facebook || null;
 
+export interface Sponsor {
+  name: string;
+  url: string;
+  /** Logo in public/sponsors/. Without one, the name is shown as text. */
+  logo?: { src: string; width: number; height: number };
+}
+
+/** Confirmed sponsors only. Shown on the home and support pages. */
+export const sponsors: Sponsor[] = [
+  { name: "Selkirk Sport", url: "https://www.selkirk.com/", logo: { src: "/sponsors/selkirk.webp", width: 1200, height: 400 } },
+  { name: "Skechers Pickleball", url: "https://www.skechers.ca/", logo: { src: "/sponsors/skechers-pickleball.png", width: 355, height: 142 } },
+];
+
 export type Who = "kids" | "adults" | "older";
 export type LineId = "pickleball" | "youth" | "active" | "leagues" | "events";
 

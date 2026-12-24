@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Glyph from "../components/Glyph.astro";
+import Sponsors from "../components/Sponsors.astro";
 import { site, lines, programs, instagramUrl, facebookUrl } from "../data/site";
 import { pickleballLocalDate, pickleballSeries } from "../data/pickleball-series";
 import { seriesTowns, slugify } from "../data/pickleball-towns";
@@ -181,6 +182,8 @@ const jsonLd = {
       </ul>
     </div>
   </section>
+
+  <Sponsors />
 
   <section class="section-tight reveal">
     <div class="wrap">
