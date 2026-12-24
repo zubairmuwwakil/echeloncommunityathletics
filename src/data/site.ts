@@ -23,6 +23,10 @@ export const site = {
   registerUrl: "/programs/pickleball/#current-programs",
   /** The live session schedule on PB Social: always current, with registration. */
   scheduleUrl: "https://www.pbsocial.ca/eca/schedule",
+  /** Echelon's organizer page on PB Social. */
+  organizerUrl: "https://www.pbsocial.ca/o/eca",
+  /** Social share image in public/: the brand mark and name, no photos of people. */
+  ogImage: "/og.png",
   /** Instagram handle without the @. Leave "" until the account exists: links stay hidden. */
   instagram: "echeloncommunity.ca",
   /** Full URL of the Facebook Page. Leave "" to hide its links. The Page has no custom username yet. */

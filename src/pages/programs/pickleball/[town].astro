@@ -13,8 +13,10 @@ import {
   joinList,
   formatPriceRange,
   levelLabel,
-  type ParsedSeries,
+  pbSocialTownUrl,
 } from "../../../data/pickleball-towns";
+import { seriesEvent } from "../../../data/pickleball-events";
+import { guides, guideHref } from "../../../data/guides";
 import { venueAddress, formatAddress, venueWithStreet, mapUrl } from "../../../data/pickleball-venues";
 
 export function getStaticPaths() {
@@ -33,21 +35,28 @@ const nearby = nearbyTowns(town)
   .filter((t) => t.current.length > 0);
 const nearbyLearn = nearby.filter((t) => t.levels.includes("Learn-to-Play"));
 
-const venueText = info.venues.length === 1 ? info.venues[0] : `${info.venues.length} school gyms`;
 const price = info.priceRange ? formatPriceRange(info.priceRange) : "";
 
-const title = `Pickleball lessons in ${town}`;
+// "Learn-to-Play" first, then up the levels, however the data is ordered.
+const levels = ["Learn-to-Play", "Beginner", "Advanced Beginner"].filter((l) => info.levels.includes(l));
+const levelText = joinList(levels.map(levelLabel));
+const venueText = info.venues.length === 1 ? info.venues[0] : `${info.venues.length} school gyms`;
+const townPage = pbSocialTownUrl(town);
+
+const title = hasCurrent ? `Pickleball in ${town}: Lessons & Leagues` : `Pickleball in ${town}`;
+const heading = hasCurrent ? `Pickleball lessons and leagues in ${town}` : `Pickleball in ${town}`;
+const opening = `Pickleball in ${town}: coached lessons and weekly league nights`;
 const descriptionOptions = hasCurrent
   ? [
-      `Pickleball lessons in ${town}, Ontario: an hour of coaching plus an hour of games at ${venueText}, ${joinList(info.days)}. Fees ${price}. Register on PB Social.`,
-      `Pickleball lessons in ${town}, Ontario: coaching plus games at ${venueText}, ${joinList(info.days)}. Fees ${price}. Register on PB Social.`,
-      `Pickleball lessons in ${town}, Ontario: coaching plus games at ${venueText}, ${joinList(info.days)}. Fees ${price}.`,
+      `${opening} at ${venueText}, ${joinList(info.days)}. ${levelText}, ${price}. Register online.`,
+      `${opening}, ${joinList(info.days)}. ${levelText}, ${price}. Register online.`,
+      `${opening}, ${joinList(info.days)}, ${price}. Register online.`,
     ]
-  : [`Pickleball lessons in ${town}, Ontario: no sessions are open right now. Join Echelon's interest list for the next coached learn-to-play series.`];
+  : [`Pickleball in ${town}: no lessons or league nights are open right now. Join Echelon's interest list and we'll tell you when new dates are set.`];
 const description = descriptionOptions.find((d) => d.length <= 160) ?? descriptionOptions[descriptionOptions.length - 1];
 
 const lede = hasCurrent
-  ? `Coached pickleball classes in ${town}, run by Echelon Community Athletics. ${info.current.length === 1 ? "There is one series" : `There are ${info.current.length} series`} open at ${joinList(info.venues)}, on ${joinList(info.days)}. Each session is an hour of coaching and an hour of games.`
+  ? `Coached pickleball lessons and weekly league nights in ${town}, run by Echelon Community Athletics. ${info.current.length === 1 ? "There is one series" : `There are ${info.current.length} series`} open at ${joinList(info.venues)}, on ${joinList(info.days)}. Every night starts with coaching, then moves into games.`
   : `Echelon has run pickleball sessions in ${town}, but none are open for registration right now. Join the interest list and we'll tell you when new dates are set.`;
 
 // Level options at this town, for the "which session" answer.
@@ -81,6 +90,10 @@ const faqs: { q: string; a: string }[] = [
   },
   ...(hasCurrent
     ? [
+        {
+          q: `Is there a pickleball league in ${town}?`,
+          a: `Yes. Echelon's weekly nights in ${town} are coached leagues: you sign up for the season and play with the same group each week, with coaching before the games. You can register on your own.`,
+        },
         {
           q: `Which pickleball session should I choose in ${town}?`,
           a: `${levelLines.join(". ")}. If you are not sure which fits, contact Echelon before you register.`,
@@ -129,65 +142,8 @@ const faqs: { q: string; a: string }[] = [
     : []),
 ];
 
-// Structured data: a Course with one weekly instance per current series (no fixed premises, so no
-// SportsActivityLocation). Only values that are parseable from the series data are included.
-const MONTHS: Record<string, string> = { Jan: "01", Feb: "02", Mar: "03", Apr: "04", May: "05", Jun: "06", Jul: "07", Aug: "08", Sep: "09", Oct: "10", Nov: "11", Dec: "12" };
-const DAYS: Record<string, string> = { Mondays: "Monday", Tuesdays: "Tuesday", Wednesdays: "Wednesday", Thursdays: "Thursday", Fridays: "Friday", Saturdays: "Saturday", Sundays: "Sunday" };
-const iso = (m: string, d: string, y: string) => `${y}-${MONTHS[m]}-${d.padStart(2, "0")}`;
-const clock = (h: string, min = "00") => `${String(Number(h) + 12).padStart(2, "0")}:${min}`;
-
-function instance(s: ParsedSeries) {
-  const range = /^([A-Z][a-z]{2}) (\d+)–(?:([A-Z][a-z]{2}) )?(\d+), (\d{4})$/.exec(s.dates);
-  const through = /^Through ([A-Z][a-z]{2}) (\d+), (\d{4})$/.exec(s.dates);
-  const time = /^(\d+)(?::(\d+))?–(\d+)(?::(\d+))? p\.m\.$/.exec(s.time);
-  const schedule: Record<string, unknown> = { "@type": "Schedule", repeatFrequency: "P1W", byDay: `https://schema.org/${DAYS[s.day]}` };
-  if (!DAYS[s.day]) return null;
-  if (time) {
-    schedule.startTime = clock(time[1], time[2]);
-    schedule.endTime = clock(time[3], time[4]);
-  }
-  if (range) {
-    schedule.startDate = iso(range[1], range[2], range[5]);
-    schedule.endDate = iso(range[3] ?? range[1], range[4], range[5]);
-  } else if (through) {
-    schedule.endDate = iso(through[1], through[2], through[3]);
-  } else {
-    return null;
-  }
-  return {
-    "@type": "CourseInstance",
-    name: s.name,
-    courseMode: "Onsite",
-    courseSchedule: schedule,
-    location: {
-      "@type": "Place",
-      name: s.venue,
-      address: {
-        "@type": "PostalAddress",
-        ...(venueAddress(s.venue) ? { streetAddress: venueAddress(s.venue)!.street, postalCode: venueAddress(s.venue)!.postalCode } : {}),
-        addressLocality: venueAddress(s.venue)?.locality ?? town,
-        addressRegion: "ON",
-        addressCountry: "CA",
-      },
-    },
-  };
-}
-
-const provider = { "@type": "Organization", name: site.legalName, url: site.url };
-const courses = info.current.flatMap((s) => {
-  const inst = instance(s);
-  if (!inst) return [];
-  return [
-    {
-      "@type": "Course",
-      name: `${s.name} pickleball`,
-      description: `Coached pickleball in ${town}: one hour of coaching and one hour of games. ${levelLabel(s.level)} level.`,
-      url: s.url,
-      provider,
-      hasCourseInstance: [inst],
-    },
-  ];
-});
+// Structured data: one Event per current series (see data/pickleball-events.ts).
+const events = info.current.flatMap((s) => seriesEvent(s) ?? []);
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -197,10 +153,10 @@ const jsonLd = {
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Programs", item: new URL("/programs/", site.url).href },
         { "@type": "ListItem", position: 2, name: "Pickleball", item: new URL("/programs/pickleball/", site.url).href },
-        { "@type": "ListItem", position: 3, name: `Pickleball lessons in ${town}`, item: pageUrl },
+        { "@type": "ListItem", position: 3, name: `Pickleball in ${town}`, item: pageUrl },
       ],
     },
-    ...courses,
+    ...events,
   ],
 };
 ---
@@ -210,7 +166,7 @@ const jsonLd = {
       <div class="detail-hero tone-pickleball">
         <Glyph line="pickleball" />
         <p class="kicker"><a href="/programs/pickleball/">All pickleball towns</a></p>
-        <h1 class="display mt">{title}</h1>
+        <h1 class="display mt">{heading}</h1>
         <p class="lede">{lede}</p>
         <div class="feature-actions">
           {hasCurrent ? (
@@ -227,7 +183,7 @@ const jsonLd = {
   <section class="section-tight" id="sessions">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="h2">Pickleball sessions in {town}</h2>
+        <h2 class="h2">Pickleball lessons and league nights in {town}</h2>
         <p class="lede">{hasLearn ? `Learn to play pickleball in ${town}` : `Coached pickleball in ${town}`} with Echelon Community Athletics.{hostText ? ` ${hostText}` : ""}{hasCurrent && communities.length > 0 ? ` ${hostText ? "It is a" : "Also a"} short drive from ${communitiesText}.` : ""} Registration and payment are handled through PB Social.</p>
       </div>
       <div data-has-current hidden={!hasCurrent}>
@@ -248,6 +204,10 @@ const jsonLd = {
           <p class="mt"><button class="more" type="button" data-interest="pickleball-learn" data-interest-town={town}>Join the interest list</button></p>
         </div>
       )}
+      <ul class="link-list">
+        <li><a href={site.organizerUrl} rel="noopener">Echelon Community Athletics on PB Social: register for our sessions</a></li>
+        {townPage && <li><a href={townPage} rel="noopener">Every place to play pickleball in {town}, on PB Social</a></li>}
+      </ul>
     </div>
   </section>
 
@@ -311,6 +271,20 @@ const jsonLd = {
     </section>
   )}
 
+  <section class="section-tight reveal" id="guides">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h2">New to pickleball?</h2>
+        <p class="lede">These short guides cover what most people wonder about before their first night in {town}.</p>
+      </div>
+      <ul class="link-list guide-links">
+        {guides.map((g) => (
+          <li><a href={guideHref(g.slug)}>{g.name}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <section class="section reveal">
     <div class="wrap split">
       <div>
@@ -344,6 +318,8 @@ const jsonLd = {
 
 <style>
   [data-has-current][hidden], [data-recent-section][hidden] { display: none; }
+  .link-list { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 8px; font-weight: 600; }
+  .guide-links { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); margin-top: 0; }
   .venue-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .nearby-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
   .nearby-grid .panel p + p { margin-top: 6px; }

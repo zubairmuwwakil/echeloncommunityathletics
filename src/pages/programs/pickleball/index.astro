@@ -34,7 +34,7 @@ const faqs: { q: string; a: string; verify?: string }[] = [
 const openTowns = townCards.filter((t) => t.current.length > 0);
 const pageUrl = new URL("/programs/pickleball/", site.url).href;
 const price = p.facts.find((f) => f.label === "Price")?.value ?? "";
-const description = `Pickleball lessons in Durham Region, Ontario: an hour of coaching plus an hour of games in school gyms in ${openTowns.length} towns. Beginners welcome.${price ? ` ${price}.` : ""}`;
+const description = `Pickleball in Durham Region: coached lessons and weekly league nights in school gyms in ${openTowns.length} towns. Beginners welcome.${price ? ` ${price}.` : ""}`;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -43,7 +43,7 @@ const jsonLd = {
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Programs", item: new URL("/programs/", site.url).href },
-        { "@type": "ListItem", position: 2, name: "Pickleball lessons in Durham Region", item: pageUrl },
+        { "@type": "ListItem", position: 2, name: "Pickleball in Durham Region", item: pageUrl },
       ],
     },
     {
@@ -63,13 +63,13 @@ const jsonLd = {
   ],
 };
 ---
-<Layout title="Pickleball lessons in Durham Region" description={description} jsonLd={jsonLd}>
+<Layout title="Durham Region Pickleball: Lessons & Leagues" description={description} jsonLd={jsonLd}>
   <section class="page-head">
     <div class="wrap">
       <div class="detail-hero tone-pickleball">
         <Glyph line="pickleball" />
         <span class="status open">Program information</span>
-        <h1 class="display mt">Pickleball lessons in Durham Region</h1>
+        <h1 class="display mt">Pickleball lessons and leagues in Durham Region</h1>
         <p class="lede">Learn to play pickleball close to home. {p.summary}</p>
         <div class="feature-actions">
           <a class="btn btn-primary" href="#current-programs">See dates and venues</a>
@@ -85,6 +85,7 @@ const jsonLd = {
         <h2 class="h2">Current pickleball programs</h2>
         <p class="lede">Organized by Echelon Community Athletics. Learn-to-play sessions are led by Zubair Muwwakil, a Pickleball Canada–certified coach. Registration and payment are handled through PB Social.</p>
         <p class="mt"><a class="btn btn-primary" href={site.scheduleUrl}>See the full schedule</a></p>
+        <p class="mt"><a class="more" href={site.organizerUrl} rel="noopener">Echelon Community Athletics on PB Social</a></p>
       </div>
       <div class="series-grid">
         {currentSeries.map((series) => (

@@ -71,4 +71,4 @@ export const rulesCheckedOn = "December 2026";
 
 /** ISO dates for structured data. Update `guidesModified` whenever guide content changes. */
 export const guidesPublished = "2026-12-07";
-export const guidesModified = "2026-12-18";
+export const guidesModified = "2026-12-24";

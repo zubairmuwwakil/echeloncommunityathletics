@@ -1,5 +1,13 @@
 ---
 /** The one next step at the end of each guide: local sessions, or the interest list for everyone else. */
+import { pickleballLocalDate } from "../data/pickleball-series";
+import { seriesTowns, townInfo } from "../data/pickleball-towns";
+
+const today = pickleballLocalDate();
+const openTowns = seriesTowns
+  .map((town) => townInfo(town, today))
+  .filter((t) => t.current.length > 0)
+  .sort((a, b) => a.town.localeCompare(b.town));
 ---
 <section class="wrap guide-next" aria-labelledby="next-title">
   <h2 id="next-title" class="h3">Want to learn with a coach?</h2>
@@ -7,6 +15,13 @@
     <div class="note-card">
       <h3>Near Durham Region, Ontario</h3>
       <p>Echelon runs coached learn-to-play pickleball in school gyms across Durham Region: an hour of coaching, then an hour of games.</p>
+      {openTowns.length > 0 && (
+        <ul class="town-links" aria-label="Pickleball by town">
+          {openTowns.map((t) => (
+            <li><a href={`/programs/pickleball/${t.slug}/`}>Pickleball in {t.town}</a></li>
+          ))}
+        </ul>
+      )}
       <p><a class="more" href="/programs/pickleball/">See beginner sessions</a></p>
     </div>
     <div class="note-card">
@@ -21,5 +36,6 @@
   .guide-next { margin-top: clamp(56px, 8vw, 88px); }
   .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; max-width: 900px; }
   .next-grid .note-card p:last-child { margin-top: 14px; }
+  .town-links { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 15px; }
   @media (max-width: 720px) { .next-grid { grid-template-columns: 1fr; } }
 </style>

@@ -118,3 +118,10 @@ export const seriesTowns = unique(parsedSeries.map((s) => s.town));
 
 /** Level names are shown exactly as they appear in the series data. */
 export const levelLabel = (level: string) => level;
+
+/** Towns that have no page on PB Social (it returned 404 when checked in December 2026). */
+const NO_PB_SOCIAL_PAGE = new Set(["Blackstock"]);
+
+/** PB Social's page of every place to play in a town, or null when it has none. */
+export const pbSocialTownUrl = (town: string) =>
+  NO_PB_SOCIAL_PAGE.has(town) ? null : `https://www.pbsocial.ca/play/ontario/${slugify(town)}`;
