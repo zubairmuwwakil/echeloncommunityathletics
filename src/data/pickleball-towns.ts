@@ -113,8 +113,11 @@ export function townInfo(town: string, today: string): TownInfo {
   };
 }
 
-/** Every town with at least one series in the data, in the order it first appears. */
-export const seriesTowns = unique(parsedSeries.map((s) => s.town));
+/** Towns that keep their page while no series is listed, so links to it keep working. */
+const TOWNS_BETWEEN_SERIES = ["Blackstock", "Port Hope"];
+
+/** Every town with a page: those with a series in the data, then those between series. */
+export const seriesTowns = unique([...parsedSeries.map((s) => s.town), ...TOWNS_BETWEEN_SERIES]);
 
 /** Level names are shown exactly as they appear in the series data. */
 export const levelLabel = (level: string) => level;

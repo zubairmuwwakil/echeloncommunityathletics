@@ -100,7 +100,7 @@ export interface Program {
   verify?: string;
 }
 
-const PICKLEBALL_TOWNS = ["Whitby", "Ajax", "Pickering", "Oshawa", "Courtice", "Bowmanville", "Newcastle", "Blackstock", "Port Hope", "Port Perry", "Uxbridge"];
+const PICKLEBALL_TOWNS = ["Whitby", "Ajax", "Pickering", "Oshawa", "Courtice", "Bowmanville", "Newcastle", "Port Perry", "Uxbridge"];
 
 export const programs: Program[] = [
   {
@@ -115,7 +115,7 @@ export const programs: Program[] = [
     where: PICKLEBALL_TOWNS,
     facts: [
       { label: "Format", value: "1 hr coaching + 1 hr games" },
-      { label: "Season", value: "7–8 weekly sessions, Jan–Feb 2027" },
+      { label: "Season", value: "6–8 weekly sessions, Jan–Mar 2027" },
       { label: "Price", value: "$161–$215 per season" },
       { label: "Venue", value: "School gymnasiums" },
     ],

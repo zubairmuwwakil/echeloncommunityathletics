@@ -57,7 +57,7 @@ const description = descriptionOptions.find((d) => d.length <= 160) ?? descripti
 
 const lede = hasCurrent
   ? `Coached pickleball lessons and weekly league nights in ${town}, run by Echelon Community Athletics. ${info.current.length === 1 ? "There is one series" : `There are ${info.current.length} series`} open at ${joinList(info.venues)}, on ${joinList(info.days)}. Every night starts with coaching, then moves into games.`
-  : `Echelon has run pickleball sessions in ${town}, but none are open for registration right now. Join the interest list and we'll tell you when new dates are set.`;
+  : `No pickleball sessions are open for registration in ${town} right now. Join the interest list and we'll tell you when new dates are set.`;
 
 // Level options at this town, for the "which session" answer.
 const levelLines = ["Learn-to-Play", "Beginner", "Advanced Beginner"]
@@ -124,7 +124,7 @@ const faqs: { q: string; a: string }[] = [
     q: "Is Echelon a charity?",
     a: "Echelon Community Athletics Inc. is a federally incorporated not-for-profit. It is not a registered charity, so it can't issue charitable tax receipts.",
   },
-  ...(communities.length > 0
+  ...(hasCurrent && communities.length > 0
     ? [
         {
           q: `I live in ${communitiesText} — can I join?`,
@@ -136,7 +136,7 @@ const faqs: { q: string; a: string }[] = [
     ? [
         {
           q: `I don't live in ${town}. Where else can I play?`,
-          a: `Echelon also has sessions in ${nearbyNames}, which are the closest venues to ${town}. The full list of towns is on the main pickleball page.`,
+          a: `Echelon has sessions in ${nearbyNames}, which are the closest venues to ${town}. The full list of towns is on the main pickleball page.`,
         },
       ]
     : []),
@@ -183,8 +183,10 @@ const jsonLd = {
   <section class="section-tight" id="sessions">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="h2">Pickleball lessons and league nights in {town}</h2>
-        <p class="lede">{hasLearn ? `Learn to play pickleball in ${town}` : `Coached pickleball in ${town}`} with Echelon Community Athletics.{hostText ? ` ${hostText}` : ""}{hasCurrent && communities.length > 0 ? ` ${hostText ? "It is a" : "Also a"} short drive from ${communitiesText}.` : ""} Registration and payment are handled through PB Social.</p>
+        <h2 class="h2">{hasCurrent ? `Pickleball lessons and league nights in ${town}` : `Pickleball sessions in ${town}`}</h2>
+        {hasCurrent && (
+          <p class="lede">{hasLearn ? `Learn to play pickleball in ${town}` : `Coached pickleball in ${town}`} with Echelon Community Athletics.{hostText ? ` ${hostText}` : ""}{communities.length > 0 ? ` ${hostText ? "It is a" : "Also a"} short drive from ${communitiesText}.` : ""} Registration and payment are handled through PB Social.</p>
+        )}
       </div>
       <div data-has-current hidden={!hasCurrent}>
         <SeriesList series={info.current} addresses attrs={{ "data-current-series": true }} />
@@ -205,7 +207,7 @@ const jsonLd = {
         </div>
       )}
       <ul class="link-list">
-        <li><a href={site.organizerUrl} rel="noopener">Echelon Community Athletics on PB Social: register for our sessions</a></li>
+        <li><a href={site.organizerUrl} rel="noopener">Echelon Community Athletics on PB Social{hasCurrent ? ": register for our sessions" : ""}</a></li>
         {townPage && <li><a href={townPage} rel="noopener">Every place to play pickleball in {town}, on PB Social</a></li>}
       </ul>
     </div>
@@ -255,7 +257,7 @@ const jsonLd = {
       <div class="wrap">
         <div class="section-head">
           <h2 class="h2">Pickleball near {town}</h2>
-          <p class="lede">These nearby towns also have pickleball sessions, so you can pick the venue and night that suit you.</p>
+          <p class="lede">These nearby towns have pickleball sessions, so you can pick the venue and night that suit you.</p>
         </div>
         <div class="nearby-grid">
           {nearby.map((t) => (
@@ -275,7 +277,7 @@ const jsonLd = {
     <div class="wrap">
       <div class="section-head">
         <h2 class="h2">New to pickleball?</h2>
-        <p class="lede">These short guides cover what most people wonder about before their first night in {town}.</p>
+        <p class="lede">These short guides cover what most people wonder about before their first night.</p>
       </div>
       <ul class="link-list guide-links">
         {guides.map((g) => (
