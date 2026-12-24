@@ -6,9 +6,10 @@
  */
 import Layout from "../layouts/Layout.astro";
 import { site, instagramUrl, facebookUrl } from "../data/site";
-import { seriesTowns, slugify } from "../data/pickleball-towns";
+import { openTowns, slugify } from "../data/pickleball-towns";
+import { pickleballLocalDate } from "../data/pickleball-series";
 
-const townsToday = [...seriesTowns].sort((a, b) => a.localeCompare(b));
+const townsToday = openTowns(pickleballLocalDate());
 ---
 <Layout
   title="Links"

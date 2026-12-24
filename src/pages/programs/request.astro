@@ -1,10 +1,11 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import InquiryForm from "../../components/InquiryForm.astro";
-import { seriesTowns, slugify } from "../../data/pickleball-towns";
+import { openTowns, slugify } from "../../data/pickleball-towns";
+import { pickleballLocalDate } from "../../data/pickleball-series";
 
-// Towns with a pickleball page today, the same list /programs/pickleball/ links to.
-const townsToday = [...seriesTowns].sort((a, b) => a.localeCompare(b));
+// Only towns with a current series: the page says we run there today.
+const townsToday = openTowns(pickleballLocalDate());
 
 const needs = [
   {
@@ -23,15 +24,15 @@ const needs = [
 ---
 <Layout
   title="Ask for Echelon in your town"
-  description="Echelon runs coached community sport in Durham Region and Port Hope, Ontario. Not in your town yet? Tell us where you are and what you'd play."
+  description="Echelon runs coached community sport in Durham Region, Ontario. Not in your town yet? Tell us where you are and what you'd play."
 >
   <section class="page-head">
     <div class="wrap">
       <h1 class="display">Ask for Echelon in your town.</h1>
-      <p class="lede">Echelon Community Athletics runs coached programs in Durham Region and Port Hope, Ontario. If you live somewhere else, we're not in your town yet. Tell us where you are and what you'd play, and your request counts when we choose where to go next.</p>
+      <p class="lede">Echelon Community Athletics runs coached programs in Durham Region, Ontario. If you live somewhere else, we're not in your town yet. Tell us where you are and what you'd play, and your request counts when we choose where to go next.</p>
       <div class="feature-actions">
         <a class="btn btn-primary" href="#request">Ask for your town</a>
-        <a class="more" href="/programs/pickleball/">Near Durham or Port Hope? See pickleball sessions</a>
+        <a class="more" href="/programs/pickleball/">Near Durham? See pickleball sessions</a>
       </div>
     </div>
   </section>

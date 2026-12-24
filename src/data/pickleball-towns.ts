@@ -119,6 +119,10 @@ const TOWNS_BETWEEN_SERIES = ["Blackstock", "Port Hope"];
 /** Every town with a page: those with a series in the data, then those between series. */
 export const seriesTowns = unique([...parsedSeries.map((s) => s.town), ...TOWNS_BETWEEN_SERIES]);
 
+/** Towns with a series that has not ended, A to Z. Use this wherever the page says we run there. */
+export const openTowns = (today: string) =>
+  seriesTowns.filter((town) => townInfo(town, today).current.length > 0).sort((a, b) => a.localeCompare(b));
+
 /** Level names are shown exactly as they appear in the series data. */
 export const levelLabel = (level: string) => level;
 
