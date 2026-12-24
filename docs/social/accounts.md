@@ -20,4 +20,8 @@ Both accounts below exist and are live. Read this before planning social work, s
 - Instagram: 10 posts, 1 follower.
 - Facebook: 1 follower, intro and links filled in.
 
+## Snapshot, 23 December 2026
+
+- Facebook: 2 followers. The Page still shows "Finish setting up your Page": address, phone number and email are not filled in, and it has no username.
+
 The launch copy and graphics are in [kit.md](kit.md). What to post from here on is in [playbook.md](playbook.md).

@@ -10,20 +10,38 @@ Session facts in this file were read from the live schedule on 18 December 2026.
 
 | Platform | What it's for | Effort |
 |---|---|---|
-| Facebook | Finding players. Events and town community groups reach adults looking for something local. | Highest |
-| Instagram | The shop window. The grid shows who Echelon is; Reels and Stories show the nights. | High |
+| Facebook community groups | Finding new players. One post per town per season from your own profile, written to the rules in section 6. This is what fills a new night. | Highest, for one week before each season |
+| Facebook Page and Instagram | The shop window. People who see a group post look you up; real photos and Reels from the nights show them it is real. | One post or Reel per session week |
 | TikTok | Extra reach. Upload the same video you made for Reels, nothing more. | A few minutes a week |
 | LinkedIn | Funders, sponsors and school boards. One post a month. | 15 minutes a month |
 
-## 2. The week, in about two hours
+### What the numbers say (added 23 December 2026)
+
+- **Group posts filled the fall nights.** The best one (one town, one level, one gym, plain words, a plain text poster, the sign-up link in the post, every comment answered within the hour) drew 28 reactions and 25 comments and filled 18 spots with 30 sign-ups. Posts with emojis, several towns, two levels, or the link moved to a comment did much worse.
+- **Posting often on a Page does not find players.** The nearest competitor posts town graphics with prices and hashtags almost daily to a Page with 1,300 followers and gets one or two reactions a post. Their leagues that sell out are filled by returning players.
+- **The Page had 2 followers and Instagram 1 on 23 December.** More posts will not change that; players following will. See "Followers come from players" below.
+- **Returning players are the long game.** Offer each finishing player next season's spot, same night and gym, a week before any public post.
+
+The full comparison is in the PB Social repository at `docs/proposals/2026-12-23-elevation-athletics-facebook-posting-research.md`.
+
+### Followers come from players
+
+- Ask on the night, when you ask about photos: "we post the photos on our Page, follow us to see them."
+- Put the Page and Instagram links in the registration confirmation and the night recap emails.
+- Tag nobody without asking. Players who share or comment on a photo post reach their own town better than a graphic does.
+- Do not invite strangers or run follower ads. Fifty players who follow are worth more than five hundred who have never been to a night.
+
+## 2. The week, in about an hour
+
+The one post that matters each week is the real photo or Reel from a session night. Everything marked optional can be skipped without losing anything measurable.
 
 | When | What | Time |
 |---|---|---|
-| Monday | Check the schedule, then post Monday's item from the calendar to Instagram and Facebook. | 20 min |
-| One session night | Film five short clips from a shot list in section 5. Post one or two Stories with the link sticker set to the Story link in section 3. | 15 min |
-| The day after | Cut the clips into one 15–30 second video. Post it as a Reel with "Share to Facebook" on, then upload the same file to TikTok. | 40 min |
-| Friday | Post one tip graphic from `posts/`. | 10 min |
-| Every day | Reply to comments and messages. | 5 min |
+| One session night | Film five short clips from a shot list in section 5, and take two or three photos of people who said yes. Post one or two Stories with the link sticker set to the Story link in section 3. | 15 min |
+| The day after | Cut the clips into one 15–30 second video. Post it as a Reel with "Share to Facebook" on, then upload the same file to TikTok. If there is no video, post the photos instead. | 40 min |
+| Monday (optional) | Post Monday's item from the calendar to Instagram and the Page. | 20 min |
+| Friday (optional) | Post one tip graphic from `posts/`. | 10 min |
+| Every day | Reply to comments and messages. In the week your group posts are up, check them every hour you can; see section 6. | 5 min |
 | Once a month | LinkedIn post and the numbers check in section 8. | 30 min |
 
 Edit the video once, in your phone's editor or a free one such as CapCut, and export it. Upload that file to each platform. A video downloaded from Instagram or TikTok carries the other app's watermark.
@@ -43,11 +61,13 @@ Every profile points to the same page on the site with its own tag, so GA4 can t
 
 These replace the link advice in the launch kit, which pointed profiles straight at the schedule. A link that goes straight to PB Social can't be traced back to a platform.
 
-For a Facebook Event or group post, use the town's page with the campaign changed, for example `https://echeloncommunity.ca/programs/pickleball/pickering/?utm_source=facebook&utm_medium=social&utm_campaign=event`.
+For a Facebook Event, use the town's page with the campaign changed, for example `https://echeloncommunity.ca/programs/pickleball/pickering/?utm_source=facebook&utm_medium=social&utm_campaign=event`. A community group post is the exception: it links straight to the session on PB Social (section 6).
 
 ## 4. Calendar
 
-Instagram captions say "link in bio". On Facebook, post the same words and replace that line with the "Inside a Facebook post" link from section 3.
+Instagram captions say "link in bio". On the Facebook Page, post the same words and replace that line with the "Inside a Facebook post" link from section 3.
+
+These captions and graphics are for the Page and Instagram only. Never paste one into a community group: group posts follow section 6. From 23 December, town captions leave the price out, the same as group posts; answer "how much?" in the comments.
 
 ### Before the season: 18 December to 2 January
 
@@ -103,7 +123,6 @@ Newcastle, start your weekend on the court 🏓
 📍 Newcastle Public School
 🗓 Fridays, 6 nights between Jan 8 and Feb 26
 ⏰ 6–8 p.m.
-💲 $161 per season
 
 An hour of coaching, then an hour of real games. You don't need any experience.
 
@@ -120,7 +139,6 @@ Uxbridge, there's a Wednesday night waiting for you 🏓
 📍 Scott Central Public School
 🗓 Wednesdays, 8 nights from Jan 6
 ⏰ 8:15–10 p.m.
-💲 $215 per season
 
 Come on your own or bring a friend.
 
@@ -350,21 +368,39 @@ On 18 December the learn-to-play nights were in Bowmanville (8:15 p.m.), Pickeri
 
 ### Town community groups
 
-Most towns have a community or "what's happening" group. Search Facebook for the town's name plus "community", and read each group's rules before posting; many allow local programs only on set days or in a weekly thread. If the rules are unclear, message an admin and ask. Post from your own profile, once per group per season, and reply to every comment.
+This is where new players come from. The rules below were measured on the 44 group posts from October and November 2026, matched to sign-ups.
 
-```text
-Hi neighbours. I run Echelon Community Athletics, a local not-for-profit, and we're running a weekly pickleball night in [town] this winter.
+**The post that works**
 
-It's [day]s at [school], [time], starting [date]. Each night is an hour of coaching, then an hour of games. Come on your own or bring a friend.
+- One town, one level, one gym. If a town has two levels, post the learn-to-play night and mention the other in your first comment.
+- From your own profile, in your own words, as a neighbour. No emojis, no bold, no capitals for emphasis, no hashtags.
+- Name the town and the gym in the first two lines.
+- A plain text poster with the dates, time, address and "limited to 18 spots". Use a real photo or the plain poster; a picture Facebook labels "AI content" did much worse.
+- The sign-up link in the post itself, going straight to the session on PB Social. Not in a comment, and not through the town page.
+- No price in the text. People ask, and the answer in the comments keeps the post moving.
+- About nine days before the first night, at a time when you can stay near your phone.
+- Answer every comment within the hour. This is the part competitors do badly and the easiest place to win.
 
-[Only where the town has a learn-to-play night: It's meant for people who have never played.]
+**What to avoid**
 
-Details and sign-up: [the town's link, with utm_campaign=group]
+- More than one post per group per season. A repeat inside two weeks did much worse; if a night is still quiet, comment on your own post instead.
+- Several towns or "Durham Region pickleball players" in one post.
+- A list of every night you run. People stop reading and nobody comments.
+- "Comment interested and I'll send the link." It draws comments, but Facebook blocks the link after a few replies and people are left waiting.
+- Opening with "Hi [town], do you play pickleball?" in Uxbridge, Whitby or Port Perry. That is the competitor's usual first line there, and their Uxbridge posts sit at zero reactions.
+- Offering a level the group did not ask for. In Port Perry people have asked for a beginner night in the comments of other organisers' posts since 2024; lead with learn to play there.
 
-Happy to answer any questions here.
-```
+**Before posting**
 
-Use the same town link as the Event with `utm_campaign=group` at the end instead of `event`.
+Read each group's rules; many allow local programs only on set days or in a weekly thread. If the rules are unclear, message an admin and ask.
+
+**The words and the calendar**
+
+The winter 2027 posts, the group for each, the posting day and the ready replies to "cost?" and "what time?" are in the PB Social repository at `docs/proposals/2026-12-23-winter-2027-facebook-posts.md`. Use those rather than writing a new one here. Each post there carries its own PB Social link, and PB Social credits sign-ups to the post, so no `utm` tag is needed.
+
+**After the season**
+
+Match each post to its sign-ups before writing the next season's posts, and change these rules only when the numbers say so.
 
 ## 7. Profiles for the new accounts
 
@@ -438,6 +474,8 @@ Put next month's time into whichever platform produced registrations, not the on
 - Photo and video consent: ask first, post only people who said yes, remove on request.
 - Echelon is a not-for-profit, not a registered charity. Never ask for "donations" or promise tax receipts.
 - Don't state player counts, spots or results you can't show.
+- A group post follows section 6: one town, one level, no emojis or hashtags, no price, link in the post. A Page caption is never a group post.
+- Before a group post goes up, be sure you can answer comments for the next hour or two.
 - The site's town list includes Blackstock and Port Hope, but neither was on the live schedule on 18 December. Leave them out of posts until they are.
 - Bowmanville and Newcastle play six nights spread across the eight weeks, so some weeks are off. Check which nights are on before any post that says "tonight" or names a night.
 - Captions avoid level names (Learn to Play, Beginner, Advanced Beginner) because the schedule's names for a slot have changed. Let the schedule say which level a slot is, and only say "never played" about a learn-to-play night.
