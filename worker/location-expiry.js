@@ -1,11 +1,12 @@
 /**
- * The daily job behind the 90-day promise: each entry older than that adds one to the monthly
- * total for its nearest town, then is deleted.
+ * The daily job behind the 90-day promise: each entry that would pass 90 days before the next run
+ * adds one to the monthly total for its nearest town, then is deleted.
  */
 
 import { nearestTown } from "./towns.js";
 
-const KEEP_MS = 90 * 24 * 60 * 60 * 1000;
+/** A day short of 90, because the job runs once a day, and an hour more in case the next run starts late. */
+const KEEP_MS = (89 * 24 - 1) * 60 * 60 * 1000;
 
 /** Three queries a round, so a full run stays under the 50 per invocation on Cloudflare's free plan. */
 const BATCH_SIZE = 500;

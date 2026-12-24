@@ -1,4 +1,4 @@
--- Opt-in visitor locations, kept for 90 days, and the anonymous monthly totals that outlive them.
+-- Opt-in visitor locations, kept for up to 90 days, and the anonymous monthly totals that outlive them.
 -- Never add an IP address, user agent, Analytics ID, name or email to these tables.
 
 CREATE TABLE locations (

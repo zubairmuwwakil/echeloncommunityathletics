@@ -102,7 +102,7 @@ Entries go in a Cloudflare D1 database with two tables:
 - `locations`: random ID, coordinates, accuracy, consent version and time saved. Nothing else about the visitor is stored, and coordinates are never logged.
 - `town_totals`: a count for each month and nearest town.
 
-Every day at 08:17 UTC the Worker takes entries older than 90 days, adds each to the total for its nearest town and the month it was saved, and deletes it. Because the job runs once a day, an entry can last up to a day past 90 days. Entries that visitors delete themselves are not counted. The towns are listed in `worker/towns.js`; anything more than 15 km from all of them counts as "Outside our area". Months are in UTC.
+Every day at 08:17 UTC the Worker takes entries that would pass 90 days before the next run, adds each to the total for its nearest town and the month it was saved, and deletes it. That means they go when they are about 89 days old. Entries that visitors delete themselves are not counted. The towns are listed in `worker/towns.js`; anything more than 15 km from all of them counts as "Outside our area". Months are in UTC.
 
 ### Turn it on
 
@@ -152,7 +152,7 @@ SELECT month, town, count FROM town_totals ORDER BY month DESC, count DESC;
 Check that the daily deletion is working. This should always be 0:
 
 ```sql
-SELECT COUNT(*) AS overdue FROM locations WHERE created_at < strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-92 days');
+SELECT COUNT(*) AS overdue FROM locations WHERE created_at < strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-90 days');
 ```
 
 Exact coordinates, only when the 1 km squares aren't enough. They can point to someone's home, so avoid exporting them. Delete any export within 90 days of the oldest entry in it:

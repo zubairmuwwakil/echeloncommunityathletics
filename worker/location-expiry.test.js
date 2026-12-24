@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { expireLocations } from "./location-expiry.js";
 import { testD1 } from "./test-d1.js";
 
-const NOW = new Date("2027-03-31T08:00:00.000Z"); // 90 days earlier is 2026-12-31T08:00:00.000Z
+const NOW = new Date("2027-03-31T08:00:00.000Z");
 const OSHAWA = [43.8971, -78.8658];
 const PORT_PERRY = [44.1056, -78.9447];
 const TORONTO = [43.6532, -79.3832];
@@ -19,14 +19,23 @@ function setup(entries) {
   };
 }
 
-test("only entries older than 90 days are removed", async () => {
+test("entries go 25 hours before they reach 90 days, and newer ones stay", async () => {
   const { db, ids } = setup([
-    ["over", OSHAWA, "2026-12-31T07:59:59.999Z"],
-    ["exactly", OSHAWA, "2026-12-31T08:00:00.000Z"],
+    ["due", OSHAWA, "2027-01-01T08:59:59.999Z"],
+    ["not-yet", OSHAWA, "2027-01-01T09:00:00.000Z"],
     ["recent", OSHAWA, "2027-03-30T12:00:00.000Z"],
   ]);
   assert.equal(await expireLocations(db, NOW), 1);
-  assert.deepEqual(ids(), ["exactly", "recent"]);
+  assert.deepEqual(ids(), ["not-yet", "recent"]);
+});
+
+test("an entry that just misses one daily run is gone before 90 days, even if the next run is late", async () => {
+  const { db, ids } = setup([["a", OSHAWA, "2027-01-01T09:00:00.000Z"]]);
+  await expireLocations(db, NOW);
+  assert.deepEqual(ids(), ["a"]);
+  const nextRun = new Date("2027-04-01T08:59:00.000Z"); // 59 minutes late; the entry turns 90 days old at 09:00
+  await expireLocations(db, nextRun);
+  assert.deepEqual(ids(), []);
 });
 
 test("each expired entry adds one to its nearest town for the month it was saved", async () => {
