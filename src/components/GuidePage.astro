@@ -25,7 +25,7 @@ const others = guides.filter((g) => g.slug !== slug);
 const published = guides.find((g) => g.slug === slug)?.published ?? guidesPublished;
 
 const url = new URL(guideHref(slug), site.url).href;
-const echelon = { "@type": "SportsOrganization", name: site.legalName, url: site.url };
+const echelon = { "@type": "SportsOrganization", name: site.name, url: site.url };
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [

@@ -39,6 +39,17 @@ export const instagramUrl: string | null = site.instagram ? `https://www.instagr
 /** The Facebook Page URL, or null while none is set. */
 export const facebookUrl: string | null = site.facebook || null;
 
+/** Echelon's own club page on Pickleball Canada. */
+export const pickleballCanadaUrl = "https://secure.pickleballcanada.org/club/echelon-community-athletics/50896/";
+
+/** Pages elsewhere that are about Echelon itself. They become `sameAs` in the homepage's structured data. */
+export const profileUrls: string[] = [
+  instagramUrl,
+  facebookUrl,
+  pickleballCanadaUrl,
+  "https://www.globalpickleball.network/pickleball-lessons/pickleball-lesson-page/lesson/449-echelon-community-athletics",
+].filter((url): url is string => url !== null);
+
 /**
  * Offers "Save my location" after "Find gyms near me" and shows its section on the privacy page.
  * Keep it off until the location database exists and the privacy wording has had legal review.
@@ -61,7 +72,7 @@ export const sponsors: Sponsor[] = [
 
 /** Bodies Echelon belongs to. They are not sponsors, so they are listed separately. */
 export const affiliations: Sponsor[] = [
-  { name: "Pickleball Canada", url: "https://secure.pickleballcanada.org/club/echelon-pickleball-club/50896/", logo: { src: "/sponsors/pickleball-canada.jpg", width: 200, height: 200 } },
+  { name: "Pickleball Canada", url: pickleballCanadaUrl, logo: { src: "/sponsors/pickleball-canada.jpg", width: 200, height: 200 } },
   { name: "DUPR Clubs", url: "https://www.dupr.com/", logo: { src: "/sponsors/dupr-clubs.jpg", width: 480, height: 480 } },
 ];
 

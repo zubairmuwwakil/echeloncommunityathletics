@@ -50,7 +50,7 @@ export function seriesEvent(series: ParsedSeries) {
   const startTime = clock(time[1], time[2]);
   const endTime = clock(time[3], time[4]);
   const address = venueAddress(series.venue);
-  const organizer = { "@type": "Organization", name: site.legalName, url: site.url };
+  const organizer = { "@type": "Organization", name: site.name, url: site.url };
   return {
     "@type": "Event",
     name: `${series.name} pickleball`,

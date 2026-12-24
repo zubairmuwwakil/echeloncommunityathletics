@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Glyph from "../components/Glyph.astro";
 import Sponsors from "../components/Sponsors.astro";
-import { site, lines, programs, instagramUrl, facebookUrl } from "../data/site";
+import { site, lines, programs, profileUrls } from "../data/site";
 import { pickleballLocalDate, pickleballSeries } from "../data/pickleball-series";
 import { seriesTowns, slugify } from "../data/pickleball-towns";
 
@@ -16,14 +16,14 @@ const homeSeries = openSeries.slice(0, 6);
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SportsOrganization",
-  name: site.legalName,
-  alternateName: site.name,
+  name: site.name,
+  legalName: site.legalName,
   url: site.url,
   description: site.mission,
   nonprofitStatus: "Nonprofit",
   areaServed: { "@type": "AdministrativeArea", name: "Durham Region, Ontario, Canada" },
   sport: ["Pickleball"],
-  ...(instagramUrl || facebookUrl ? { sameAs: [instagramUrl, facebookUrl].filter(Boolean) } : {}),
+  sameAs: profileUrls,
   founder: {
     "@type": "Person",
     name: "Zubair Muwwakil",
